@@ -6,9 +6,9 @@
         "part_id": "led1",
         "kind": "level",
         "wanted": 1,
-        "got": null,
+        "got": 0,
         "ok": false,
-        "detail": "nothing recorded on D4 before 1.00s"
+        "detail": "D4=0"
       }
     ],
     [
@@ -36,11 +36,13 @@
         "part_id": "led1",
         "kind": "level",
         "wanted": 0,
-        "got": 1,
-        "ok": false,
-        "detail": "D4=1"
+        "got": 0,
+        "ok": true,
+        "detail": "D4=0"
       }
     ]
   ],
-  "notes": []
+  "notes": [
+    "the sampler stopped responding: 1 line(s) received, last was 'T 0 D4=0', silent for 30s"
+  ]
 }

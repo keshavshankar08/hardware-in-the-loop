@@ -235,12 +235,45 @@ def _upload_hint(port: str, output: str) -> str:
     return ("\n\n".join(hints) + "\n\n" + tail).strip() if hints else tail
 
 
+def firmware_version() -> str:
+    """The banner string in the firmware source on disk.
+
+    Reported before flashing, because arduino-cli will happily compile and upload a
+    stale file and report success: "uploaded" says nothing about which version.
+    """
+    source = config.FIRMWARE / "sampler.ino"
+    if not source.exists():
+        return ""
+    for line in source.read_text(encoding="utf-8").splitlines():
+        if "READY sampler" in line:
+            start = line.index("READY sampler")
+            return line[start:].split('"')[0].strip()
+    return ""
+
+
 def flash_sampler(port: str) -> tuple[bool, str]:
+    source = config.FIRMWARE / "sampler.ino"
+    if not source.exists():
+        return False, (
+            f"no firmware at {source}. The folder name must match the sketch, so it "
+            f"has to be {config.FIRMWARE.name}/sampler.ino exactly."
+        )
+
+    version = firmware_version()
+    header = f"compiling {source} ({version or 'no banner found'})"
+
     build = compile_sketch(config.FIRMWARE, config.SAMPLER_FQBN)
     if not build.ok:
-        return False, "the sampler firmware did not compile:\n\n" + build.report()
+        return False, header + "\n\nit did not compile:\n\n" + build.report()
+
     # No build dir: the sampler is flashed once, so correctness beats speed here.
-    return upload_sketch(config.FIRMWARE, port, config.SAMPLER_FQBN)
+    ok, note = upload_sketch(config.FIRMWARE, port, config.SAMPLER_FQBN)
+    if not ok:
+        return False, header + "\n\n" + note
+    return True, (
+        f"{header}\nuploaded to {port}\n"
+        f"expect the banner to read {version!r} when you test the sampler"
+    )
 
 
 def ping_sampler(port: str) -> tuple[bool, str]:

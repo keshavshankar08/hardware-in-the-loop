@@ -62,7 +62,16 @@ arduino-cli lib install Servo</pre>
 
 <h2>Sampler firmware</h2>
 <div class="card">
-  <p class="muted">Flashed once and then left alone. The model's code only ever goes to the device.</p>
+  <p class="muted">
+    Flashed once and then left alone. The model's code only ever goes to the device.
+  </p>
+  <p>
+    On disk: <span class="mono">{{ firmware or "no banner found" }}</span>
+    <span class="muted">
+      — after flashing, the banner reported by the test below must match this. If it
+      does not, the file that was compiled is not the one you think.
+    </span>
+  </p>
   <div class="actions">
     <form method="post" action="/boards/flash-sampler">
       <button class="btn go" type="submit">Compile and flash sampler.ino</button>
@@ -114,6 +123,9 @@ arduino-cli lib install Servo</pre>
   </form>
 
   <div class="actions">
+    <form method="post" action="/camera/rescan">
+      <button class="btn" type="submit">Rescan cameras</button>
+    </form>
     <form method="post" action="/camera/preview">
       <button class="btn" type="submit">Capture preview</button>
     </form>

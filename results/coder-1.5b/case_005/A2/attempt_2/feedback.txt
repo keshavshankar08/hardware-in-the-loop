@@ -1,7 +1,7 @@
 The code built and was uploaded to the board, but the circuit did not behave as the task requires.
 
 Measured electrical activity on the board:
-- led1 A: high 3.00-3.01s, low 3.01-3.02s, high 3.02-3.03s, low 3.03-3.04s, high 3.04-3.05s, low 3.05-3.06s, high 3.06-3.07s, low 3.07-3.08s, high 3.08-3.09s, low 3.09-3.10s, and 35 more changes
+- led1 A: low 0.00-3.00s, high 3.00-3.05s, low 3.05-3.10s, high 3.10-7.00s, low 7.00-7.05s, high 7.05-7.10s, low 7.10-11.00s, high 11.00-11.05s, low 11.05-11.10s, high 11.10-11.10s
 - inputs applied during the run: 3.00s D9 PRESS, 7.00s D9 PRESS, 11.00s D9 PRESS
 
 Please revise the sketch so the hardware behaves as the task describes, and give the complete corrected sketch.

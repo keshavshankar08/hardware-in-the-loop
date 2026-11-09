@@ -89,21 +89,53 @@ def prepare(frame, cv2) -> np.ndarray:
     return gray
 
 
-def list_cameras(limit: int = None) -> list[dict]:
-    """Probe indices so the UI can offer a choice.
+_camera_cache: list[dict] | None = None
 
-    A USB camera normally enumerates after the built-in one, so the index is not
-    something to hard-code. macOS prints an error for every index past the last real
-    device, so probing stops after two misses in a row and OpenCV's own logging is
-    silenced for the duration.
+
+class _QuietStderr:
+    """Redirect the real stderr file descriptor for the duration of a block.
+
+    The macOS capture backend prints "out device of bound" straight to stderr from
+    C, so no OpenCV log level silences it. Probing an index past the last device is
+    harmless and unavoidable, but it should not fill the terminal.
     """
+
+    def __enter__(self):
+        import os
+        import sys
+
+        sys.stderr.flush()
+        self._saved = os.dup(2)
+        self._null = os.open(os.devnull, os.O_WRONLY)
+        os.dup2(self._null, 2)
+        return self
+
+    def __exit__(self, *_):
+        import os
+        import sys
+
+        sys.stderr.flush()
+        os.dup2(self._saved, 2)
+        os.close(self._null)
+        os.close(self._saved)
+
+
+def list_cameras(limit: int = None, refresh: bool = False) -> list[dict]:
+    """Which cameras are attached, so the interface can offer a choice.
+
+    Cached for the life of the process: probing opens and closes every device, which
+    is slow and noisy, and cameras do not come and go mid-session. Pass refresh=True
+    after plugging one in.
+    """
+    global _camera_cache
+    if _camera_cache is not None and not refresh:
+        return _camera_cache
+
     cv2 = _cv2()
     limit = config.CAMERA_PROBE_LIMIT if limit is None else limit
-    previous_level = cv2.getLogLevel()
-    cv2.setLogLevel(0)
-
     found, misses = [], 0
-    try:
+
+    with _QuietStderr():
         for index in range(limit):
             capture = cv2.VideoCapture(index)
             if capture.isOpened():
@@ -116,10 +148,11 @@ def list_cameras(limit: int = None) -> list[dict]:
             else:
                 misses += 1
             capture.release()
+            # Indices are contiguous on macOS, so two misses means the end.
             if misses >= 2:
                 break
-    finally:
-        cv2.setLogLevel(previous_level)
+
+    _camera_cache = found
     return found
 
 

@@ -80,12 +80,18 @@ def _boards_page(request: Request, error: str = "", note: str = "",
     except Exception as problem:
         camera_error = str(problem)
 
+    firmware = ""
+    try:
+        firmware = board.firmware_version()
+    except Exception:
+        firmware = ""
+
     preview_path = config.ROOT / "static" / "preview.jpg"
     return render(
         "boards.html", request,
         attached=attached, cameras=cameras, error=error,
         camera_error=camera_error, cli_ok=board.cli_available(),
-        flash_output=note,
+        firmware=firmware, flash_output=note,
         preview_url="/static/preview.jpg" if (preview and preview_path.exists()) else "",
     )
 
@@ -117,6 +123,17 @@ def select_camera(index: int = Form(0), enabled: bool = Form(False),
     config.save_setting("CAMERA_EXPOSURE", int(exposure))
     config.save_setting("BLOCK_CHANGE_FRACTION", max(0.02, min(1.0, float(fraction))))
     return RedirectResponse("/boards", status_code=303)
+
+
+@app.post("/camera/rescan")
+def rescan_cameras(request: Request):
+    import camera
+
+    try:
+        found = camera.list_cameras(refresh=True)
+    except Exception as problem:
+        return _boards_page(request, error=str(problem))
+    return _boards_page(request, note=f"{len(found)} camera(s) found")
 
 
 @app.post("/camera/preview")

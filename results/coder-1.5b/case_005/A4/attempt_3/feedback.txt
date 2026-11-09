@@ -1,11 +1,10 @@
 The code built and was uploaded to the board, but the circuit did not behave as the task requires.
 
 Measured electrical activity on the board:
-- led1 A: high 3.01-3.02s, low 3.02-3.03s, high 3.03-3.04s, low 3.04-3.05s, high 3.05-3.06s, low 3.06-3.07s, high 3.07-3.08s, low 3.08-3.09s, high 3.09-3.10s, low 3.10-3.11s, and 37 more changes
-- inputs applied during the run: 3.00s D9 PRESS, 7.00s D9 PRESS, 11.00s D9 PRESS
+- led1 A: low 0.00-0.00s
 
 Camera observation of the circuit:
-t=0.0s: led1 not lit; k1 not visible
+t=0.0s: k1 not visible; led1 not visible
 
 Please revise the sketch so the hardware behaves as the task describes, and give the complete corrected sketch.
 Note:

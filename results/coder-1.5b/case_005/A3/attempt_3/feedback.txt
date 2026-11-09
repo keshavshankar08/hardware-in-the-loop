@@ -1,7 +1,7 @@
 The code built and was uploaded to the board, but the circuit did not behave as the task requires.
 
 Camera observation of the circuit:
-t=0.0s: led1 not lit; k1 not visible
+t=0.0s: k1 not visible; led1 not visible
 
 Please revise the sketch so the hardware behaves as the task describes, and give the complete corrected sketch.
 Note:

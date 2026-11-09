@@ -1,6 +1,7 @@
 The code built and was uploaded to the board, but the circuit did not behave as the task requires.
 
-Measurement did not complete: observation window was cut short. The board may have stopped responding, which happens when a pin is switched far faster than the task requires.
+Measured electrical activity on the board:
+- led1 A: low 0.00-0.00s
 
 Please revise the sketch so the hardware behaves as the task describes, and give the complete corrected sketch.
 Note:

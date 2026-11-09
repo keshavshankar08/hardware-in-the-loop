@@ -27,7 +27,12 @@
       "role": "READ",
       "part_id": "led1",
       "label": "A",
-      "edges": [],
+      "edges": [
+        [
+          0.0,
+          0
+        ]
+      ],
       "samples": [],
       "overflow_count": 0,
       "min_interval_us": 0
@@ -35,5 +40,5 @@
   },
   "presses": [],
   "timed_from_reset": true,
-  "notes": "observation window was cut short"
+  "notes": "the sampler stopped responding: 1 line(s) received, last was 'T 0 D4=0', silent for 30s"
 }
