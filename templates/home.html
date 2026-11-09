@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Cases · HIL{% endblock %}
+{% block content %}
+<h1>Cases</h1>
+<p class="lede">Pick a circuit, build it, run it. Work down the list.</p>
+
+<div class="actions">
+  <a class="btn {% if which == 'bringup' %}on{% endif %}" href="/?set=bringup">
+    Bring-up ({{ config.BRINGUP_CASES|length }})
+  </a>
+  <a class="btn {% if which == 'eval' %}on{% endif %}" href="/?set=eval">
+    Full set ({{ config.EVAL_CASES|length }})
+  </a>
+</div>
+
+{% if which == 'bringup' %}
+<p class="muted">
+  LEDs and a button only. Enough to prove the whole pipeline works before the parts
+  list grows. On these the camera can only see on and off, which the traces already
+  resolve, so A2 and A3 will tie — that is expected.
+</p>
+{% endif %}
+
+<div class="card">
+<table>
+  <thead><tr>
+    <th>Case</th><th>Components</th><th class="n">Level</th>
+    <th>Expected states</th><th>Done</th><th></th>
+  </tr></thead>
+  <tbody>
+  {% for row in rows %}
+  <tr>
+    <td><a href="/case/{{ row.case.id }}">{{ "%03d"|format(row.case.id) }}</a></td>
+    <td>{{ row.case.summary() }}</td>
+    <td class="n">{{ row.case.level() }}</td>
+    <td>
+      {% if not row.has_expected %}<span class="pill bad">not written</span>
+      {% elif row.problems %}<span class="pill bad">{{ row.problems|length }} problem(s)</span>
+      {% else %}<span class="pill ok">ready</span>{% endif %}
+    </td>
+    <td>
+      {% if row.done %}
+        {% for model, summary in row.done.items() %}
+          <div class="small">
+            <span class="mono">{{ model }}</span>
+            {% for condition in config.CONDITIONS %}
+              {% set entry = summary.get(condition) %}
+              {% if entry %}
+                <span class="pill {% if entry.status == 'solved' %}ok{% else %}bad{% endif %}">{{ condition }}</span>
+              {% else %}<span class="pill">{{ condition }}</span>{% endif %}
+            {% endfor %}
+          </div>
+        {% endfor %}
+      {% else %}<span class="muted">—</span>{% endif %}
+    </td>
+    <td class="right">
+      <a class="btn" href="/case/{{ row.case.id }}">Wire</a>
+      <a class="btn go" href="/run/{{ row.case.id }}">Run</a>
+    </td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

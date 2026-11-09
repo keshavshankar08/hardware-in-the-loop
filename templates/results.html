@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Results · HIL{% endblock %}
+{% block content %}
+<h1>Results</h1>
+<p class="lede">{{ rows|length }} runs recorded.</p>
+
+<div class="actions">
+  <form method="post" action="/results/csv">
+    <button class="btn" type="submit">Write results.csv</button>
+  </form>
+</div>
+
+{% if report %}
+<div class="card"><pre>{{ report }}</pre></div>
+{% else %}
+<div class="card"><p class="muted">Nothing recorded yet.</p></div>
+{% endif %}
+
+{% if rows %}
+<h2>Every run</h2>
+<div class="card">
+<table>
+  <thead><tr>
+    <th>Model</th><th class="n">Case</th><th>Cond</th><th>Status</th>
+    <th class="n">Build</th><th class="n">Behav</th><th class="n">Checks</th>
+    <th>Category</th><th class="n">Time</th>
+  </tr></thead>
+  <tbody>
+  {% for row in rows %}
+  <tr>
+    <td class="mono">{{ row.model }}</td>
+    <td class="n"><a href="/case/{{ row.case }}">{{ "%03d"|format(row.case) }}</a></td>
+    <td>{{ row.condition }}</td>
+    <td><span class="pill {% if row.status == 'solved' %}ok{% else %}bad{% endif %}">{{ row.status|replace('_',' ') }}</span></td>
+    <td class="n">{{ row.get('build_attempts', 0) }}</td>
+    <td class="n">{{ row.get('behaviour_attempts', 0) }}</td>
+    <td class="n">{{ row.get('checks_passed', 0) }}/{{ row.get('checks_total', 0) }}</td>
+    <td>{{ (row.get('category') or '')|replace('_',' ') }}</td>
+    <td class="n">{{ row.get('seconds', 0) }}s</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endif %}
+{% endblock %}

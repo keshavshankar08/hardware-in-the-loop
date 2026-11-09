@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block title %}Run case {{ case.id }} · HIL{% endblock %}
+{% block content %}
+<h1>Run case {{ "%03d"|format(case.id) }}</h1>
+<p class="lede">
+  {{ case.summary() }}. The build gate runs once and every condition starts from
+  the same compiling sketch, so the comparison is paired.
+</p>
+
+{% if problems %}
+<div class="card warn">
+  <strong>The expected states are not ready.</strong>
+  <ul>{% for problem in problems %}<li class="mono">{{ problem }}</li>{% endfor %}</ul>
+</div>
+{% endif %}
+
+<div class="split">
+<div>
+  <form method="post" action="/run/{{ case.id }}/start">
+    <h2>Model</h2>
+    <div class="card">
+      <select name="model">
+        {% for name, path in config.MODELS.items() %}
+        <option value="{{ name }}" {% if name == config.DEFAULT_MODEL %}selected{% endif %}>
+          {{ name }} — {{ path.split('/')[-1] }}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <h2>Conditions</h2>
+    <div class="card">
+      {% for condition in config.CONDITIONS %}
+      <label class="row">
+        <input type="checkbox" name="conditions" value="{{ condition }}" checked>
+        <span><strong>{{ condition }}</strong> — {{ config.CONDITION_LABEL[condition] }}</span>
+      </label>
+      {% endfor %}
+      <label class="row">
+        <input type="checkbox" name="redo" value="true">
+        <span>redo conditions that already finished</span>
+      </label>
+    </div>
+
+    <div class="actions">
+      <button class="btn go" type="submit" id="startButton"
+              {% if state.busy %}disabled{% endif %}>
+        {% if state.busy %}Running…{% else %}Start{% endif %}
+      </button>
+      <a class="btn" href="/case/{{ case.id }}">Wiring</a>
+    </div>
+  </form>
+
+  <form method="post" action="/run/cancel" id="cancelForm">
+    <input type="hidden" name="case_id" value="{{ case.id }}">
+    <button class="btn danger" type="submit" id="cancelButton"
+            {% if not state.busy %}disabled{% endif %}>
+      {% if state.cancelling %}Stopping…{% else %}Cancel run{% endif %}
+    </button>
+    <span class="muted small">
+      Stops at the next stage boundary. Generation and observation both block, so
+      this can take up to a minute. Nothing is recorded for a cancelled condition,
+      so starting again picks it up.
+    </span>
+  </form>
+</div>
+
+<div>
+  <h2>Progress</h2>
+  <div class="log" id="log">{% for line in state.lines %}{{ line }}
+{% endfor %}</div>
+  <div id="outcomes"></div>
+</div>
+</div>
+
+<script>
+let polling = true;
+
+async function poll() {
+  if (!polling) return;
+  try {
+    // Safari caches plain GETs hard enough to freeze this page on one stale
+    // response, so the URL is unique and the cache is bypassed outright.
+    const response = await fetch('/run/status?t=' + Date.now(), { cache: 'no-store' });
+    const data = await response.json();
+
+    const log = document.getElementById('log');
+    log.textContent = data.lines.join('\n');
+    log.scrollTop = log.scrollHeight;
+
+    const cancel = document.getElementById('cancelButton');
+    if (cancel) {
+      cancel.disabled = !data.busy;
+      cancel.textContent = data.cancelling ? 'Stopping…' : 'Cancel run';
+    }
+    const start = document.getElementById('startButton');
+    if (start) {
+      start.disabled = data.busy;
+      start.textContent = data.busy ? 'Running…' : 'Start';
+    }
+
+    if (data.error) {
+      document.getElementById('outcomes').innerHTML =
+        '<div class="card warn"><strong>' + data.error + '</strong></div>';
+    } else if (data.outcomes.length) {
+      const rows = data.outcomes.map(item =>
+        `<tr><td><strong>${item.condition}</strong></td>` +
+        `<td><span class="pill ${item.solved ? 'ok' : 'bad'}">${item.status.replace(/_/g,' ')}</span></td>` +
+        `<td class="n">${item.build_attempts}</td>` +
+        `<td class="n">${item.behaviour_attempts}</td>` +
+        `<td class="n">${item.checks}</td>` +
+        `<td>${(item.category || '').replace(/_/g,' ')}</td>` +
+        `<td class="n">${item.seconds}s</td></tr>`).join('');
+      document.getElementById('outcomes').innerHTML =
+        '<h2>Outcome</h2><div class="card"><table><thead><tr><th>Cond</th><th>Status</th>' +
+        '<th class="n">Build</th><th class="n">Behav</th><th class="n">Checks</th>' +
+        '<th>Category</th><th class="n">Time</th></tr></thead><tbody>' + rows +
+        '</tbody></table></div>';
+    }
+
+    // Keep polling while busy, and for a short while after so the final state and
+    // outcome table land even if the run ended between two polls.
+    if (data.busy) {
+      setTimeout(poll, 1200);
+    } else {
+      setTimeout(() => { polling = false; poll2(); }, 1200);
+    }
+  } catch (error) {
+    // A dropped or stalled request must not end polling for good.
+    setTimeout(poll, 2000);
+  }
+}
+
+async function poll2() { polling = true; await poll(); polling = false; }
+poll();
+</script>
+{% endblock %}

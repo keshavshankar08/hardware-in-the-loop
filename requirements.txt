@@ -1,0 +1,17 @@
+# Web interface. These are the only hard requirements.
+fastapi>=0.115
+uvicorn>=0.30
+jinja2>=3.1
+python-multipart>=0.0.9
+
+# Talking to the sampler board.
+pyserial>=3.5
+
+# Local models on Apple Silicon. MLX rather than transformers plus bitsandbytes,
+# which is CUDA-only and will not quantize on an M1.
+mlx-lm>=0.19
+
+# Conditions A3 and A4. Skip these three if CAMERA_ENABLED stays False.
+opencv-python>=4.9
+numpy>=1.26
+mlx-vlm>=0.1

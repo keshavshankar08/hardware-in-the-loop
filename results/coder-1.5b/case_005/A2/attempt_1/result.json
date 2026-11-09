@@ -1,0 +1,49 @@
+{
+  "case_id": 5,
+  "checks": [
+    [
+      {
+        "part_id": "led1",
+        "kind": "level",
+        "wanted": 1,
+        "got": null,
+        "ok": false,
+        "detail": "nothing recorded on D4 before 1.00s"
+      }
+    ],
+    [
+      {
+        "part_id": "led1",
+        "kind": "level",
+        "wanted": 0,
+        "got": null,
+        "ok": false,
+        "detail": "nothing recorded on D4 before 4.00s"
+      }
+    ],
+    [
+      {
+        "part_id": "led1",
+        "kind": "level",
+        "wanted": 1,
+        "got": null,
+        "ok": false,
+        "detail": "nothing recorded on D4 before 8.00s"
+      }
+    ],
+    [
+      {
+        "part_id": "led1",
+        "kind": "level",
+        "wanted": 0,
+        "got": null,
+        "ok": false,
+        "detail": "nothing recorded on D4 before 12.00s"
+      }
+    ]
+  ],
+  "notes": [
+    "observation window was cut short",
+    "no pin ever changed during the run"
+  ]
+}

@@ -1,0 +1,4 @@
+t=0.0s: k1 not visible; led1 not lit
+t=1.7s: k1 not visible; led1 lit green
+t=5.8s: k1 not visible; led1 lit green
+t=9.7s: k1 not visible; led1 lit green

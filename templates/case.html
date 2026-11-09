@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+{% block title %}Case {{ case.id }} · HIL{% endblock %}
+{% block content %}
+<h1>Case {{ "%03d"|format(case.id) }}</h1>
+<p class="lede">{{ case.summary() }} · complexity level {{ case.level() }}</p>
+
+<div class="actions">
+  <button class="btn" onclick="window.print()">Print wiring</button>
+  <a class="btn go" href="/run/{{ case.id }}">Run this case</a>
+</div>
+
+<h2>Task</h2>
+<div class="card"><pre>{{ case.problem|trim }}</pre></div>
+
+<h2>Build the circuit</h2>
+<div class="card">
+  <table>
+    <thead><tr><th></th><th>Component</th><th>From</th><th>To</th><th></th></tr></thead>
+    <tbody>
+    {% for step in steps %}
+    <tr>
+      <td><input type="checkbox"></td>
+      <td>{{ step.component }}</td>
+      <td class="mono">{{ step.a }}</td>
+      <td class="mono">{{ step.b }}</td>
+      <td>{% if step.note %}<span class="pill">{{ step.note }}</span>{% endif %}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<h2>Connect the sampler</h2>
+<p class="muted">
+  Every board-to-component connection is probed, all of them, so there is no probe
+  selection to make. Buttons and potentiometers are driven by the sampler rather
+  than read, so nothing is ever pressed by hand and nothing moves in the camera
+  frame.
+</p>
+{% set reset = plan.reset_probe() %}
+{% if reset %}
+<div class="card warn">
+  <strong>Reset line — wire this first.</strong>
+  <p>
+    Sampler <span class="mono">{{ reset.signal }}</span> to
+    <span class="mono">{{ reset.node }}</span>. Held high-impedance except during
+    the reset pulse, so it never fights the pull-up already on that line and needs
+    no series resistor.
+  </p>
+  <p class="muted">
+    Without it, sampling starts seconds after the device booted, because the
+    computer has to close the upload port and talk to the sampler first. Any check
+    written as an absolute time would then be measured at the wrong moment.
+  </p>
+</div>
+{% endif %}
+<div class="card">
+  <table>
+    <thead><tr><th></th><th>Sampler pin</th><th>Role</th><th>Attach to</th><th>Component</th></tr></thead>
+    <tbody>
+    {% for probe in plan.probes %}
+    <tr>
+      <td><input type="checkbox"></td>
+      <td class="mono">{{ probe.signal }}</td>
+      <td><span class="pill {% if probe.driven %}warn{% endif %}">{{ probe.role|lower }}</span></td>
+      <td class="mono">{{ probe.node }}</td>
+      <td>{{ probe.part_id }} <span class="muted">{{ probe.label }}</span></td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<h2>Before running</h2>
+<div class="card">
+  <ul class="check">
+    <li><input type="checkbox"> Both boards and the breadboard share a common ground.</li>
+    <li><input type="checkbox"> The reset line is connected.</li>
+    <li><input type="checkbox"> Every LED has its series resistor.</li>
+    <li><input type="checkbox"> The reference sketch was flashed once and worked, confirming the circuit itself is sound.</li>
+  </ul>
+</div>
+
+<h2>Prove the rig</h2>
+<div class="card">
+  <p class="muted">
+    This flashes the benchmark's own reference solution and grades it. The
+    reference passes in the benchmark, so if it fails here the fault is the wiring,
+    the probe plan or the expected states, and no model result would be worth
+    trusting. Do this once per circuit, before running any model.
+  </p>
+  <form method="post" action="/case/{{ case.id }}/reference">
+    <button class="btn go" type="submit">Flash the reference sketch and check</button>
+  </form>
+
+  {% if reference %}
+    {% if reference.get('ok') %}
+      <p><span class="pill ok">rig verified</span> {{ reference.get('summary', '') }}</p>
+    {% else %}
+      <p><span class="pill bad">failed at {{ reference.get('stage', '?') }}</span>
+         {{ reference.get('summary', '') }}</p>
+    {% endif %}
+    {% if reference.get('detail') %}<pre>{{ reference.detail }}</pre>{% endif %}
+    {% if reference.get('checks') %}
+    <table>
+      <thead><tr><th>Moment</th><th>Component</th><th>Wanted</th><th>Measured</th><th></th></tr></thead>
+      <tbody>
+      {% for check in reference.get('checks') %}
+        {% for row in check.rows %}
+        <tr>
+          <td class="mono">{% if loop.first %}{{ check.moment }}{% endif %}</td>
+          <td>{{ row.part }}</td>
+          <td class="mono">{{ row.wanted }}</td>
+          <td class="mono">{{ row.got }} <span class="muted">{{ row.detail }}</span></td>
+          <td>{% if row.ok %}<span class="pill ok">ok</span>{% else %}<span class="pill bad">no</span>{% endif %}</td>
+        </tr>
+        {% endfor %}
+      {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+    {% if reference.get('observed') %}
+      <h3>What the sampler saw</h3>
+      <pre>{{ reference.get('observed') }}</pre>
+    {% endif %}
+  {% endif %}
+</div>
+
+<h2>Expected states</h2>
+<div class="card">
+{% if problems %}
+  <p class="pill bad">{{ problems|length }} problem(s)</p>
+  <ul>{% for problem in problems %}<li class="mono">{{ problem }}</li>{% endfor %}</ul>
+{% endif %}
+{% if entry %}
+  <p class="muted">
+    Observed for {{ entry.seconds }}s.
+    {% if entry.inputs %}{{ entry.inputs|length }} input(s) applied by the sampler.{% endif %}
+  </p>
+  {% for check in entry.checks %}
+  <p>
+    <span class="pill">{% if 'at' in check %}t = {{ check.at }}s{% else %}after input {{ check.after }} + {{ check.get('plus', 0) }}s{% endif %}</span>
+    {% for part_id, spec in check.expect.items() %}
+      <span class="mono">{{ part_id }} {{ spec[0] }} = {{ spec[1] }}</span>
+    {% endfor %}
+    <br><span class="muted">{{ check.prose }}</span>
+  </p>
+  {% endfor %}
+{% else %}
+  <p>Nothing written for this case yet. Add an entry to <code>expected.py</code>.</p>
+{% endif %}
+</div>
+
+<h2>Prompt sent to the model</h2>
+<div class="card"><pre>{{ prompt }}</pre></div>
+{% endblock %}
