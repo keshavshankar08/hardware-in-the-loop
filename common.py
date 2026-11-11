@@ -1,4 +1,4 @@
-"""Types and helpers shared across the harness."""
+"""Shared types and small helpers."""
 
 import json
 from dataclasses import asdict, dataclass, field, is_dataclass
@@ -91,6 +91,9 @@ class PinTrace:
     # Set when the firmware stopped emitting individual edges and counted instead.
     overflow_count: int = 0
     min_interval_us: int = 0
+    # Handler entries during the run. Far above the edge count means the pin was
+    # switching faster than it could be followed.
+    interrupt_entries: int = 0
 
     def value_at(self, seconds: float) -> float | None:
         """The most recent value at or before a moment.
@@ -104,13 +107,21 @@ class PinTrace:
                 latest = float(value)
         return latest
 
-    def intervals(self) -> list[Interval]:
+    def intervals(self, until_s: float = None) -> list[Interval]:
+        """Spans of constant value.
+
+        The last span runs to the end of the observation window rather than to its
+        own start, which would otherwise render as a zero-length "0.00-0.00s".
+        """
         series = sorted(self.edges) if self.edges else sorted(self.samples)
         if not series:
             return []
         spans = []
         for index, (time_s, value) in enumerate(series):
-            end = series[index + 1][0] if index + 1 < len(series) else time_s
+            if index + 1 < len(series):
+                end = series[index + 1][0]
+            else:
+                end = max(time_s, until_s) if until_s is not None else time_s
             spans.append(Interval(start_s=time_s, end_s=end, value=float(value)))
         return spans
 
@@ -157,6 +168,8 @@ class CameraReport:
     events: list[CameraEvent] = field(default_factory=list)
     montage_path: str = ""
     seconds: float = 0.0
+    prompt_tokens: int = 0
+    reply_tokens: int = 0
     note: str = ""
 
     @staticmethod

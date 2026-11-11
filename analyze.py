@@ -1,11 +1,4 @@
-"""Reading the results back and computing the tables.
-
-Everything here is derived after the fact from what the runs wrote, so the analysis
-can be corrected and re-run without touching hardware.
-
-The headline is solve rate by signal class against feedback modality: which kind of
-observation fixes which kind of bug.
-"""
+"""Result tables from recorded runs."""
 
 import csv
 from collections import defaultdict
@@ -57,12 +50,13 @@ def by_condition(rows: list[dict]) -> dict[str, dict]:
     for row in rows:
         entry = stats.setdefault(row["condition"], {
             "runs": 0, "solved": 0, "seconds": 0.0, "attempts": [],
-            "tokens": 0, "categories": defaultdict(int),
+            "tokens": 0, "repeated": 0, "categories": defaultdict(int),
         })
         entry["runs"] += 1
         entry["seconds"] += float(row.get("seconds", 0))
         entry["tokens"] += int(row.get("prompt_tokens", 0)) + int(row.get("reply_tokens", 0))
         entry["categories"][row.get("category") or "unknown"] += 1
+        entry["repeated"] += int(row.get("repeated_sketches", 0))
         if row.get("status") == "solved":
             entry["solved"] += 1
             entry["attempts"].append(attempts_used(row))
@@ -104,7 +98,7 @@ def report(rows: list[dict] = None) -> str:
     stats = by_condition(rows)
     out.append(table(
         "Solve rate by condition",
-        ["cond", "feedback", "runs", "solved", "rate", "attempts", "mean time"],
+        ["cond", "feedback", "runs", "solved", "rate", "attempts", "repeats", "mean time"],
         [[
             condition,
             config.CONDITION_LABEL[condition],
@@ -114,6 +108,8 @@ def report(rows: list[dict] = None) -> str:
             if condition in stats and stats[condition]["runs"] else "-",
             f"{sum(stats[condition]['attempts']) / len(stats[condition]['attempts']):.1f}"
             if condition in stats and stats[condition]["attempts"] else "-",
+            # Revisions that came back unchanged: feedback received and ignored.
+            str(stats[condition]["repeated"]) if condition in stats else "-",
             f"{stats[condition]['seconds'] / stats[condition]['runs']:.0f}s"
             if condition in stats and stats[condition]["runs"] else "-",
         ] for condition in config.CONDITIONS],

@@ -1,10 +1,4 @@
-"""Reading EmbedBench.json and building the prompt EmbedAgent used.
-
-Two quirks in the published data. The diagram field is a JSON string wrapping a
-Python repr, so it needs decoding twice. And the task text says "Arduino (uno)"
-even though the pins are a Mega's, which their own inference script patches with a
-blunt substitution; we do the same so the prompt matches theirs.
-"""
+"""Reading EmbedBench.json and building the Setting 1 prompt."""
 
 import ast
 import json
@@ -275,6 +269,13 @@ def build_prompt(case: Case, wires: tuple[Wire, ...]) -> str:
     for kind, count in zip(COMPONENT_ORDER, case.hardware_vector()):
         if count:
             text += f"---\n{COMPONENT_INFO[kind]}\n"
+
+    try:
+        import reference
+
+        text += reference.notes_for(case)
+    except ImportError:
+        pass
 
     text += "### Connections\n"
     text += "".join(f"{[wire.a, wire.b]}\n" for wire in wires)

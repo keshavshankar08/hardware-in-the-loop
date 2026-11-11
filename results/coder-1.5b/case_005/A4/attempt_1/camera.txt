@@ -1,1 +1,0 @@
-t=0.0s: k1 not visible; led1 not visible

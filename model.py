@@ -1,12 +1,4 @@
-"""Loading and calling the local models.
-
-MLX rather than transformers plus bitsandbytes, because bitsandbytes is CUDA-only
-and will not quantize on Apple Silicon. The mlx-community organisation publishes
-pre-quantized builds of everything in config.MODELS.
-
-Loading is deferred until the first call so the UI can list models without pulling
-several gigabytes of weights.
-"""
+"""Loading and calling the local language and vision models."""
 
 import time
 from dataclasses import dataclass, field
@@ -24,6 +16,7 @@ class Reply:
     # Captured when the model emits a reasoning block, so the analysis can look at
     # whether it spends its budget on the feedback or on re-deriving the task.
     reasoning: str = ""
+    truncated: bool = False
 
     @property
     def total_tokens(self) -> int:
@@ -41,6 +34,9 @@ class LanguageModel:
     def __init__(self, name: str = None) -> None:
         self.name = name or config.DEFAULT_MODEL
         self.model_id = config.MODELS.get(self.name, self.name)
+        self.max_new_tokens = config.MAX_NEW_TOKENS_BY_MODEL.get(
+            self.name, config.MAX_NEW_TOKENS
+        )
         self._model = None
         self._tokenizer = None
 
@@ -58,33 +54,51 @@ class LanguageModel:
                 "pip install mlx-lm"
             ) from error
         self._model, self._tokenizer = load(self.model_id)
+        # Irrelevant at temperature 0, which is pure argmax, but set so that raising
+        # the temperature does not quietly make runs unrepeatable.
+        try:
+            import mlx.core as mx
+
+            mx.random.seed(config.SEED)
+        except ImportError:
+            pass
 
     def generate(self, messages: list[dict]) -> Reply:
         self._load()
         from mlx_lm import generate
         from mlx_lm.sample_utils import make_sampler
 
-        prompt = self._tokenizer.apply_chat_template(
-            messages, tokenize=False, add_generation_prompt=True
-        )
+        # enable_thinking is a Qwen3 template argument; other templates ignore it,
+        # so it is passed only when the template accepts it.
+        template_kwargs = {"tokenize": False, "add_generation_prompt": True}
+        try:
+            prompt = self._tokenizer.apply_chat_template(
+                messages, enable_thinking=config.THINKING_ENABLED, **template_kwargs
+            )
+        except TypeError:
+            prompt = self._tokenizer.apply_chat_template(messages, **template_kwargs)
         started = time.monotonic()
         text = generate(
             self._model,
             self._tokenizer,
             prompt=prompt,
-            max_tokens=config.MAX_NEW_TOKENS,
+            max_tokens=self.max_new_tokens,
             sampler=make_sampler(temp=config.TEMPERATURE),
             verbose=False,
         )
         elapsed = time.monotonic() - started
 
         body, reasoning = _split_reasoning(text)
+        reply_tokens = len(self._tokenizer.encode(text))
         return Reply(
             text=body,
             prompt_tokens=len(self._tokenizer.encode(prompt)),
-            reply_tokens=len(self._tokenizer.encode(text)),
+            reply_tokens=reply_tokens,
             seconds=elapsed,
             reasoning=reasoning,
+            # A reply that stopped at the limit was almost certainly cut off, which
+            # is worth knowing before blaming the model for bad code.
+            truncated=reply_tokens >= self.max_new_tokens - 8,
         )
 
 
@@ -136,7 +150,7 @@ class VisionModel:
             ) from error
         self._model, self._processor = load(self.model_id)
 
-    def describe(self, montage: Path, case) -> str:
+    def describe(self, montage: Path, case) -> Reply:
         """Describe the contact sheet. Feedback text only; never reaches grading."""
         self._load()
         from mlx_vlm import generate
@@ -147,8 +161,15 @@ class VisionModel:
         )
         question = VLM_PROMPT.format(components=components)
         formatted = apply_chat_template(self._processor, self._model.config, question, num_images=1)
+        started = time.monotonic()
         output = generate(
             self._model, self._processor, formatted, [str(montage)],
             max_tokens=512, verbose=False,
         )
-        return (output.text if hasattr(output, "text") else str(output)).strip()
+        text = (output.text if hasattr(output, "text") else str(output)).strip()
+        return Reply(
+            text=text,
+            prompt_tokens=int(getattr(output, "prompt_tokens", 0) or 0),
+            reply_tokens=int(getattr(output, "generation_tokens", 0) or 0),
+            seconds=time.monotonic() - started,
+        )

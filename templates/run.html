@@ -74,64 +74,72 @@
 </div>
 
 <script>
-let polling = true;
+function renderOutcomes(outcomes) {
+  const rows = outcomes.map(item =>
+    `<tr><td><strong>${item.condition}</strong></td>` +
+    `<td><span class="pill ${item.solved ? 'ok' : 'bad'}">${item.status.replace(/_/g,' ')}</span></td>` +
+    `<td class="n">${item.build_attempts}</td>` +
+    `<td class="n">${item.behaviour_attempts}</td>` +
+    `<td class="n">${item.checks}</td>` +
+    `<td>${(item.category || '').replace(/_/g,' ')}</td>` +
+    `<td class="n">${item.seconds}s</td></tr>`).join('');
+  return '<h2>Outcome</h2><div class="card"><table><thead><tr><th>Cond</th><th>Status</th>' +
+    '<th class="n">Build</th><th class="n">Behav</th><th class="n">Checks</th>' +
+    '<th>Category</th><th class="n">Time</th></tr></thead><tbody>' + rows +
+    '</tbody></table></div>';
+}
+
+let idleChecks = 0;
 
 async function poll() {
-  if (!polling) return;
+  let data;
   try {
     // Safari caches plain GETs hard enough to freeze this page on one stale
     // response, so the URL is unique and the cache is bypassed outright.
     const response = await fetch('/run/status?t=' + Date.now(), { cache: 'no-store' });
-    const data = await response.json();
-
-    const log = document.getElementById('log');
-    log.textContent = data.lines.join('\n');
-    log.scrollTop = log.scrollHeight;
-
-    const cancel = document.getElementById('cancelButton');
-    if (cancel) {
-      cancel.disabled = !data.busy;
-      cancel.textContent = data.cancelling ? 'Stopping…' : 'Cancel run';
-    }
-    const start = document.getElementById('startButton');
-    if (start) {
-      start.disabled = data.busy;
-      start.textContent = data.busy ? 'Running…' : 'Start';
-    }
-
-    if (data.error) {
-      document.getElementById('outcomes').innerHTML =
-        '<div class="card warn"><strong>' + data.error + '</strong></div>';
-    } else if (data.outcomes.length) {
-      const rows = data.outcomes.map(item =>
-        `<tr><td><strong>${item.condition}</strong></td>` +
-        `<td><span class="pill ${item.solved ? 'ok' : 'bad'}">${item.status.replace(/_/g,' ')}</span></td>` +
-        `<td class="n">${item.build_attempts}</td>` +
-        `<td class="n">${item.behaviour_attempts}</td>` +
-        `<td class="n">${item.checks}</td>` +
-        `<td>${(item.category || '').replace(/_/g,' ')}</td>` +
-        `<td class="n">${item.seconds}s</td></tr>`).join('');
-      document.getElementById('outcomes').innerHTML =
-        '<h2>Outcome</h2><div class="card"><table><thead><tr><th>Cond</th><th>Status</th>' +
-        '<th class="n">Build</th><th class="n">Behav</th><th class="n">Checks</th>' +
-        '<th>Category</th><th class="n">Time</th></tr></thead><tbody>' + rows +
-        '</tbody></table></div>';
-    }
-
-    // Keep polling while busy, and for a short while after so the final state and
-    // outcome table land even if the run ended between two polls.
-    if (data.busy) {
-      setTimeout(poll, 1200);
-    } else {
-      setTimeout(() => { polling = false; poll2(); }, 1200);
-    }
+    if (!response.ok) throw new Error('status ' + response.status);
+    data = await response.json();
   } catch (error) {
-    // A dropped or stalled request must not end polling for good.
+    // A dropped request must never end polling for good.
+    document.getElementById('log').textContent =
+      'cannot reach /run/status (' + error.message + '), retrying';
     setTimeout(poll, 2000);
+    return;
+  }
+
+  const log = document.getElementById('log');
+  log.textContent = data.lines.join('\n');
+  log.scrollTop = log.scrollHeight;
+
+  const cancel = document.getElementById('cancelButton');
+  if (cancel) {
+    cancel.disabled = !data.busy;
+    cancel.textContent = data.cancelling ? 'Stopping…' : 'Cancel run';
+  }
+  const start = document.getElementById('startButton');
+  if (start) {
+    start.disabled = data.busy;
+    start.textContent = data.busy ? 'Running…' : 'Start';
+  }
+
+  if (data.error) {
+    document.getElementById('outcomes').innerHTML =
+      '<div class="card warn"><strong>' + data.error + '</strong></div>';
+  } else if (data.outcomes.length) {
+    document.getElementById('outcomes').innerHTML = renderOutcomes(data.outcomes);
+  }
+
+  // Keep going while busy, then a few more times so the final lines and the
+  // outcome table still land if the run ended between two polls.
+  if (data.busy) {
+    idleChecks = 0;
+    setTimeout(poll, 1200);
+  } else if (idleChecks < 3) {
+    idleChecks += 1;
+    setTimeout(poll, 1200);
   }
 }
 
-async function poll2() { polling = true; await poll(); polling = false; }
 poll();
 </script>
 {% endblock %}

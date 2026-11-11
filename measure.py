@@ -1,12 +1,4 @@
-"""Turning a trace into component values, and deciding pass or fail.
-
-Grading reads the electrical trace only. The camera never reaches here, so a vision
-model that misreads the board can mislead the agent but can never change a verdict.
-
-This module also writes the feedback text, and deliberately reports only what the
-device did, never which check failed. Telling the model which assertion broke is a
-different and much easier experiment.
-"""
+"""Turning a trace into component values, grading, and feedback text."""
 
 from dataclasses import dataclass, field
 
@@ -140,8 +132,10 @@ def _moment(check: dict, entry: dict, trace: Trace) -> float:
     return observed + float(check.get("plus", 0.0))
 
 
-def grade(case: Case, plan: Plan, trace: Trace) -> Result:
-    entry = expected.for_case(case.id)
+def grade(case: Case, plan: Plan, trace: Trace, entry: dict = None) -> Result:
+    # The entry is passed in because inputs are jittered and scenarios vary per
+    # attempt, so the authored version is not what ran.
+    entry = entry if entry is not None else expected.for_case(case.id)
     if entry is None:
         return Result(case_id=case.id, notes=[f"no expected states for case {case.id}"])
 
@@ -206,14 +200,36 @@ def describe_trace(plan: Plan, trace: Trace) -> str:
             lines.append(f"- {name}: no change observed")
             continue
 
-        if pin.overflow_count:
+        if pin.overflow_count or pin.interrupt_entries:
+            how_often = (
+                f"as little as {pin.min_interval_us}us apart"
+                if pin.min_interval_us else "too fast to measure the interval"
+            )
             lines.append(
-                f"- {name}: changed {pin.overflow_count} times, as little as "
-                f"{pin.min_interval_us}us apart, which is far faster than the task needs"
+                f"- {name}: switched continuously, {how_often}, which is far faster "
+                f"than the task needs. The pin is being written on every pass of "
+                f"loop() rather than once per event."
             )
             continue
 
-        spans = pin.intervals()[:10]
+        all_spans = pin.intervals(until_s=trace.duration_s)
+
+        # A pin that never changed is worth saying plainly: a single span reads as
+        # a range, which looks like something happened when nothing did.
+        if len(all_spans) == 1:
+            only = all_spans[0]
+            if probe.role == PULSE:
+                state = f"a steady {only.value:.0f}us pulse"
+            elif probe.role == READ:
+                state = "high" if only.value else "low"
+            else:
+                state = f"{only.value:.0f}/255"
+            lines.append(
+                f"- {name}: {state} for the whole run, it never changed"
+            )
+            continue
+
+        spans = all_spans[:10]
         if probe.role == PULSE:
             rendered = ", ".join(
                 f"{s.value:.0f}us {s.start_s:.2f}-{s.end_s:.2f}s" for s in spans
@@ -222,8 +238,8 @@ def describe_trace(plan: Plan, trace: Trace) -> str:
             rendered = ", ".join(s.describe(as_level=True) for s in spans)
         else:
             rendered = ", ".join(s.describe(as_level=False) for s in spans)
-        if len(pin.intervals()) > 10:
-            rendered += f", and {len(pin.intervals()) - 10} more changes"
+        if len(all_spans) > 10:
+            rendered += f", and {len(all_spans) - 10} more changes"
         lines.append(f"- {name}: {rendered}")
 
     if trace.presses:
@@ -239,6 +255,22 @@ def describe_camera(report: CameraReport) -> str:
     return "Camera observation of the circuit:\n" + report.description.strip()
 
 
+# Which Arduino libraries each component actually needs. Everything else in this
+# benchmark is built in: a shift register uses shiftOut, a seven-segment display is
+# driven pin by pin, a potentiometer is analogRead.
+LIBRARIES = {"servo": "Servo.h"}
+
+
+def libraries_for(case: Case) -> str:
+    needed = sorted({
+        LIBRARIES[part.kind] for part in case.components if part.kind in LIBRARIES
+    })
+    if not needed:
+        return "No extra libraries are needed; everything this circuit uses is built in."
+    joined = " and ".join(f'"{name}"' for name in needed)
+    return f"The only library you need is {joined}."
+
+
 BUILD_FEEDBACK = """The code failed to build. The compiler reported:
 
 {errors}
@@ -247,26 +279,34 @@ Please fix the error and give the complete corrected sketch.
 Note:
 1. Your code should include void setup() and void loop() functions.
 2. Your code should in code block : ```arduino ```
-3. The package you can use is "Servo.h"
+3. {libraries}
 """
 
+# The closing note matters more than it looks. Without an explicit instruction to
+# change something, a model at temperature 0 will regenerate its previous answer
+# verbatim and the feedback has no effect at all. EmbedAgent carried the same line
+# in their own repair prompt for the same reason.
 BEHAVIOUR_FEEDBACK = """The code built and was uploaded to the board, but the circuit did not behave as the task requires.
 
 {observation}
 
-Please revise the sketch so the hardware behaves as the task describes, and give the complete corrected sketch.
+Compare that against what the task asks for and work out which part of your code produced it. Then give the complete corrected sketch.
 Note:
-1. Your code should include void setup() and void loop() functions.
-2. Your code should in code block : ```arduino ```
-3. The package you can use is "Servo.h"
+1. Your previous sketch was wrong, so do not submit it again unchanged. Change the logic that produced the behaviour above.
+2. Your code should include void setup() and void loop() functions.
+3. Your code should in code block : ```arduino ```
+4. {libraries}
 """
 
 
-def build_feedback(errors: str) -> str:
-    return BUILD_FEEDBACK.format(errors=errors)
+def build_feedback(errors: str, case: Case = None) -> str:
+    libraries = libraries_for(case) if case else 'The only library you need is "Servo.h".'
+    return BUILD_FEEDBACK.format(errors=errors, libraries=libraries)
 
 
-def behaviour_feedback(condition: str, plan: Plan, trace: Trace, camera: CameraReport) -> str:
+def behaviour_feedback(condition: str, plan: Plan, trace: Trace,
+                       camera: CameraReport, case: Case = None,
+                       repeated_last: bool = False) -> str:
     """Compose only the observation this condition is entitled to see."""
     blocks = []
     if condition in ("A2", "A4") and trace is not None:
@@ -275,7 +315,19 @@ def behaviour_feedback(condition: str, plan: Plan, trace: Trace, camera: CameraR
         blocks.append(describe_camera(camera))
     if not blocks:
         blocks.append("No observation of the circuit was available for this attempt.")
-    return BEHAVIOUR_FEEDBACK.format(observation="\n\n".join(blocks))
+    if repeated_last:
+        # Without this the loop reaches a fixed point: the same sketch produces the
+        # same behaviour, which produces the same feedback, which produces the same
+        # sketch. Saying so is information about its own output, not about the tests.
+        blocks.append(
+            "Note that your last reply repeated the previous sketch unchanged, so "
+            "the circuit behaved exactly as before. A different approach is needed, "
+            "not the same one again."
+        )
+    libraries = libraries_for(case) if case else 'The only library you need is "Servo.h".'
+    return BEHAVIOUR_FEEDBACK.format(
+        observation="\n\n".join(blocks), libraries=libraries
+    )
 
 
 def failure_category(case: Case, result: Result, trace: Trace, built: bool) -> str:
@@ -297,8 +349,7 @@ def failure_category(case: Case, result: Result, trace: Trace, built: bool) -> s
 
     has_button = any(part.kind == "pushbutton" for part in case.components)
     bouncing = any(
-        pin.min_interval_us and pin.min_interval_us < 25000 and pin.overflow_count
-        for pin in trace.pins.values()
+        pin.overflow_count or pin.interrupt_entries for pin in trace.pins.values()
     )
     if has_button and bouncing:
         return "debounce"

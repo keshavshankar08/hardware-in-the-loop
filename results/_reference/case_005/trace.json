@@ -10,7 +10,8 @@
       "edges": [],
       "samples": [],
       "overflow_count": 0,
-      "min_interval_us": 0
+      "min_interval_us": 0,
+      "interrupt_entries": 0
     },
     "9": {
       "pin": "9",
@@ -20,7 +21,8 @@
       "edges": [],
       "samples": [],
       "overflow_count": 0,
-      "min_interval_us": 0
+      "min_interval_us": 0,
+      "interrupt_entries": 0
     },
     "4": {
       "pin": "4",
@@ -33,21 +35,22 @@
           1
         ],
         [
-          3.05042,
+          3.050456,
           0
         ],
         [
-          7.050992,
+          7.051036,
           1
         ],
         [
-          11.05054,
+          11.050604,
           0
         ]
       ],
       "samples": [],
       "overflow_count": 0,
-      "min_interval_us": 0
+      "min_interval_us": 0,
+      "interrupt_entries": 0
     }
   },
   "presses": [

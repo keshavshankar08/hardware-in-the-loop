@@ -1,4 +1,4 @@
-"""Talking to the two boards: arduino-cli for the device, serial for the sampler."""
+"""arduino-cli and the sampler serial protocol."""
 
 import json
 import re
@@ -272,7 +272,6 @@ def flash_sampler(port: str) -> tuple[bool, str]:
         return False, header + "\n\n" + note
     return True, (
         f"{header}\nuploaded to {port}\n"
-        f"expect the banner to read {version!r} when you test the sampler"
     )
 
 
@@ -290,7 +289,6 @@ def ping_sampler(port: str) -> tuple[bool, str]:
         if reply.startswith("OK PONG"):
             return True, (
                 f"sampler answered on {port} at {config.SAMPLER_BAUD} baud\n"
-                f"firmware banner: {banner}"
             )
         return False, f"sampler said {reply!r} instead of OK PONG"
     except BoardError as error:
@@ -319,16 +317,31 @@ class Sampler:
         except Exception as error:
             raise BoardError(f"could not open sampler on {self.port}: {error}") from error
 
-        # Opening the port resets the board, so wait for its banner.
-        deadline = time.monotonic() + 10
-        while time.monotonic() < deadline:
-            line = self._read()
-            if line.startswith("READY"):
-                self.banner = line
-                return self
+        # Opening the port pulls DTR and resets the board, and the operating system
+        # may still be holding output from the previous session. Waiting for a
+        # banner is not enough on its own: a stale one would let us start sending
+        # while the board is still booting, and the real banner would then land in
+        # the middle of the command sequence. So wait out the boot, throw away
+        # everything buffered, and prove it is listening with a ping.
+        time.sleep(config.SAMPLER_BOOT_WAIT_S)
+        self._serial.reset_input_buffer()
+        self._serial.reset_output_buffer()
+
+        for _ in range(3):
+            self._write("PING")
+            deadline = time.monotonic() + 2.0
+            while time.monotonic() < deadline:
+                line = self._read()
+                if not line:
+                    continue
+                if line.startswith("READY"):
+                    self.banner = line
+                    continue
+                if line.startswith("OK PONG"):
+                    return self
         raise BoardError(
-            f"sampler on {self.port} never said READY. Is sampler.ino flashed, "
-            f"and is the baud rate {config.SAMPLER_BAUD}?"
+            f"sampler on {self.port} did not answer a ping. Check that sampler.ino "
+            f"is flashed and that the baud rate is {config.SAMPLER_BAUD}."
         )
 
     def __exit__(self, *_) -> None:
@@ -344,9 +357,33 @@ class Sampler:
         return self._serial.readline().decode("ascii", errors="replace").strip()
 
     def _expect_ok(self, sent: str) -> None:
-        reply = self._read()
-        if not reply.startswith("OK"):
-            raise BoardError(f"sampler rejected {sent!r}: {reply or '(no reply)'}")
+        """Wait for an acknowledgement, tolerating leftover chatter.
+
+        A banner here means the board reset mid-conversation, which is worth saying
+        plainly rather than reporting as a rejected command.
+        """
+        deadline = time.monotonic() + 3.0
+        seen = []
+        while time.monotonic() < deadline:
+            reply = self._read()
+            if not reply:
+                continue
+            if reply.startswith("OK"):
+                return
+            if reply.startswith("READY"):
+                raise BoardError(
+                    f"the sampler reset while {sent!r} was being sent. Something is "
+                    "rebooting it mid-run: check that both boards share a ground and "
+                    "that the device under test is not drawing enough current to "
+                    "brown out the hub."
+                )
+            if reply.startswith("ERR"):
+                raise BoardError(f"sampler rejected {sent!r}: {reply}")
+            seen.append(reply)
+        raise BoardError(
+            f"sampler did not acknowledge {sent!r}"
+            + (f"; it said {seen[-3:]} instead" if seen else " and said nothing")
+        )
 
     def run(self, plan: Plan, entry: dict, on_start=None) -> Trace:
         """Configure, schedule inputs, reset the device and collect the trace.
@@ -411,6 +448,7 @@ class Sampler:
 
         deadline = time.monotonic() + seconds + config.OBSERVE_TIMEOUT_S
         last_line, line_count, last_at = "", 0, time.monotonic()
+        last_beat = -1
         while time.monotonic() < deadline:
             reply = self._read()
             if not reply:
@@ -421,15 +459,20 @@ class Sampler:
                 return trace
             if reply.startswith("ERR"):
                 raise BoardError(f"sampler said: {reply}")
+            if reply.startswith("H "):
+                last_beat = int(reply.split()[1])
+                continue
             parse_line(reply, trace)
 
-        # Knowing the last thing the sampler said, and how long ago, is the
-        # difference between diagnosing this and guessing.
+        # Knowing where the sampler got to, and what it last said, is the difference
+        # between diagnosing this and guessing.
         quiet_for = time.monotonic() - last_at
+        reached = f"reached {last_beat / 1000:.0f}s of {seconds:g}s" if last_beat >= 0 else (
+            "never reported a heartbeat, so it stopped within the first second")
         trace.notes = (
-            f"{trace.notes} the sampler stopped responding: {line_count} line(s) "
-            f"received, last was {last_line or '(nothing after START)'!r}, "
-            f"silent for {quiet_for:.0f}s"
+            f"{trace.notes} the sampler stopped responding: {reached}, "
+            f"{line_count} line(s) received, last was "
+            f"{last_line or '(nothing after START)'!r}, silent for {quiet_for:.0f}s"
         ).strip()
         return trace
 
@@ -477,3 +520,4 @@ def parse_line(reply: str, trace: Trace) -> None:
         if pin:
             pin.overflow_count = int(fields.get("edges", 0))
             pin.min_interval_us = int(fields.get("min_interval_us", 0))
+            pin.interrupt_entries = int(fields.get("entries", 0))

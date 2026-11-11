@@ -1,24 +1,4 @@
-"""Watching the circuit with a webcam.
-
-Temporal contrast picks the moments something changed; the natural frames from
-those moments are what the vision model sees. A difference image reads as grey mush
-to a model trained on photographs, so the difference selects and the real frame
-describes.
-
-Three details decide whether this works at all.
-
-Frames are scaled to a fixed width before differencing, and detection looks at the
-most-changed 16x16 block rather than the whole frame. A total pixel count shrinks
-as the camera moves back, so the same LED would read as half the signal from twice
-the distance; one block stays saturated either way.
-
-Frames are blurred first. Sensor grain is single-pixel noise, and a 50-level
-threshold on a blurred frame clears it comfortably while a real change survives.
-
-A frame is kept when motion stops, not when it starts. A servo sweeps for several
-hundred milliseconds, so photographing the moment change begins catches the arm
-mid-sweep and never records where it came to rest.
-"""
+"""Camera capture, event detection, and the contact sheet."""
 
 import threading
 import time
@@ -54,6 +34,20 @@ def temporal_contrast(previous: np.ndarray, current: np.ndarray,
     frame[difference > threshold] = 255
     frame[difference < -threshold] = 0
     return frame
+
+
+def busiest_block_box(contrast: np.ndarray, block: int = None) -> tuple[int, int, int, int]:
+    """Pixel box of the most-changed block, in the analysis frame's coordinates."""
+    block = config.BLOCK_SIZE if block is None else block
+    changed = (contrast != 127).astype(np.uint16)
+    height, width = changed.shape
+    rows, columns = height // block, width // block
+    if rows == 0 or columns == 0:
+        return 0, 0, width, height
+    trimmed = changed[: rows * block, : columns * block]
+    per_block = trimmed.reshape(rows, block, columns, block).sum(axis=(1, 3))
+    row, column = divmod(int(per_block.argmax()), columns)
+    return column * block, row * block, block, block
 
 
 def block_activity(contrast: np.ndarray, block: int = None) -> tuple[float, int, int]:
@@ -208,17 +202,62 @@ class Recorder:
         self.first_frame = None
         self.error = ""
         self.frames_seen = 0
+        self.opened_after_s = 0.0
         self._pending = (0, 0)
+        self._activity: list[tuple[int, int, int, int]] = []
+        self._started_at = 0.0
         self._thread: threading.Thread | None = None
 
     def start(self) -> None:
+        # Timed from here rather than from inside the thread: opening the device and
+        # discarding its settling frames takes most of a second, and that delay
+        # would otherwise shift every timestamp earlier than it really was.
+        self._started_at = time.monotonic()
         self.output_dir.mkdir(parents=True, exist_ok=True)
+        # Frames from a previous run of the same attempt would otherwise sit
+        # alongside this run's and look like they belong to it.
+        for stale in self.output_dir.glob("*.jpg"):
+            stale.unlink()
         self._thread = threading.Thread(target=self._record, daemon=True)
         self._thread.start()
 
     def wait(self, timeout: float = None) -> None:
         if self._thread:
             self._thread.join(timeout if timeout is not None else self.seconds + 15)
+
+    def activity_box(self, frame_shape) -> tuple[int, int, int, int] | None:
+        """A padded box around everything that changed, or None if nothing did.
+
+        Cropping to this is what makes a component legible: an LED is a handful of
+        pixels in a photograph of a whole bench, and no vision model can judge the
+        colour or state of ten pixels.
+        """
+        if not self._activity:
+            return None
+        height, width = frame_shape[:2]
+        left = min(x for x, _, _, _ in self._activity)
+        top = min(y for _, y, _, _ in self._activity)
+        right = max(x + w for x, _, w, _ in self._activity)
+        bottom = max(y + h for _, y, _, h in self._activity)
+
+        # Pad generously so the component is shown in context rather than isolated,
+        # and keep a sane minimum so one small LED does not become a blurry crop.
+        pad = max(int(0.12 * width), 80)
+        left, top = max(0, left - pad), max(0, top - pad)
+        right, bottom = min(width, right + pad), min(height, bottom + pad)
+
+        # Components at opposite corners make the union box nearly the whole frame,
+        # where cropping buys nothing and only distorts the aspect. Keep the frame
+        # whole instead, and keep the fixture compact.
+        if (right - left) * (bottom - top) > 0.7 * width * height:
+            return None
+
+        shortest = min(right - left, bottom - top)
+        if shortest < 160:
+            grow = (160 - shortest) // 2
+            left, top = max(0, left - grow), max(0, top - grow)
+            right, bottom = min(width, right + grow), min(height, bottom + grow)
+        return left, top, right - left, bottom - top
 
     def _record(self) -> None:
         try:
@@ -231,7 +270,8 @@ class Recorder:
         previous = None
         moving = False
         quiet_since = None
-        started = time.monotonic()
+        started = self._started_at or time.monotonic()
+        self.opened_after_s = time.monotonic() - started
 
         try:
             while time.monotonic() - started <= self.seconds:
@@ -255,6 +295,14 @@ class Recorder:
                     moving = True
                     quiet_since = None
                     self._pending = (brightened, darkened)
+                    # Keep where it changed, in full-frame coordinates, so the
+                    # montage can be cropped to the part of the bench that moved.
+                    scale = frame.shape[1] / gray.shape[1]
+                    x, y, w, h = busiest_block_box(contrast)
+                    self._activity.append((
+                        int(x * scale), int(y * scale),
+                        int(w * scale), int(h * scale),
+                    ))
                     continue
 
                 if not moving:
@@ -277,33 +325,51 @@ class Recorder:
             capture.release()
 
 
-def build_montage(first_frame, events: list[CameraEvent], output: Path) -> Path:
+def build_montage(first_frame, events: list[CameraEvent], output: Path,
+                  crop: tuple[int, int, int, int] = None) -> Path:
     """Tile the opening frame and each settled frame into one labelled image.
 
     One contact sheet with timestamps asks far less of a small vision model than a
     sequence of separate images.
     """
     cv2 = _cv2()
+    def framed(image):
+        if crop is None:
+            return image
+        x, y, w, h = crop
+        return image[y:y + h, x:x + w]
+
     tiles = []
     if first_frame is not None:
-        tiles.append((0.0, first_frame))
+        tiles.append((0.0, framed(first_frame)))
     for event in events:
         frame = cv2.imread(event.frame_path)
         if frame is not None:
-            tiles.append((event.time_s, frame))
+            tiles.append((event.time_s, framed(frame)))
     if not tiles:
         raise CameraError("no frames to assemble")
 
     height, width = tiles[0][1].shape[:2]
     scale = min(1.0, 420 / max(width, 1))
     tile_width, tile_height = int(width * scale), int(height * scale)
-    columns = min(3, len(tiles))
-    rows = (len(tiles) + columns - 1) // columns
+    # Near-square, so six frames tile 3x2 rather than 6x1. A long strip forces a
+    # vision model to resolve each tile at a fraction of the image's height.
+    import math
+
+    columns = max(1, math.ceil(math.sqrt(len(tiles))))
+    rows = math.ceil(len(tiles) / columns)
 
     canvas = np.zeros((rows * tile_height, columns * tile_width, 3), dtype=np.uint8)
     for index, (at, frame) in enumerate(tiles):
         tile = cv2.resize(frame, (tile_width, tile_height))
-        cv2.putText(tile, f"t={at:.1f}s", (10, 28), cv2.FONT_HERSHEY_SIMPLEX,
+        label = f"t={at:.1f}s"
+        (text_width, text_height), baseline = cv2.getTextSize(
+            label, cv2.FONT_HERSHEY_SIMPLEX, 0.8, 2)
+        # Filled box behind the text: white alone vanishes against a breadboard and
+        # black vanishes against the bench, so neither is safe on its own.
+        cv2.rectangle(tile, (6, 6), (14 + text_width, 18 + text_height + baseline),
+                      (0, 0, 0), -1)
+        cv2.putText(tile, label, (10, 14 + text_height), cv2.FONT_HERSHEY_SIMPLEX,
                     0.8, (255, 255, 255), 2, cv2.LINE_AA)
         row, column = divmod(index, columns)
         canvas[row * tile_height:(row + 1) * tile_height,
@@ -322,17 +388,22 @@ def describe(recorder: Recorder, case, vlm) -> CameraReport:
         return CameraReport.unavailable("the camera captured no frames")
 
     started = time.monotonic()
+    crop = recorder.activity_box(recorder.first_frame.shape)
     try:
         montage = build_montage(
-            recorder.first_frame, recorder.events, recorder.output_dir / "montage.jpg"
+            recorder.first_frame, recorder.events,
+            recorder.output_dir / "montage.jpg", crop=crop,
         )
     except CameraError as problem:
         return CameraReport.unavailable(str(problem))
 
-    description = vlm.describe(montage, case) if vlm else ""
+    reply = vlm.describe(montage, case) if vlm else None
+    description = reply.text if reply else ""
     return CameraReport(
         available=bool(description),
         description=description,
+        prompt_tokens=reply.prompt_tokens if reply else 0,
+        reply_tokens=reply.reply_tokens if reply else 0,
         events=recorder.events,
         montage_path=str(montage),
         seconds=time.monotonic() - started,

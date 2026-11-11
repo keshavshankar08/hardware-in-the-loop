@@ -1,26 +1,20 @@
-"""What each circuit should actually do, written out so a program can check it.
+"""What each circuit should do, written so a program can check it.
 
-The benchmark ships its tests as English prose and the executable versions are not
-in the public release, so this is the missing half of the benchmark. The prose is
-not gradeable: servo angles appear as 0, '0 degrees' and '0°' in different rows,
-LEDs as 'on', 1 and 'brightness 255', and a quarter of the timestamps are phrases
-like 'after first button press'. Each entry below carries the prose it came from so
-the two can be checked against each other.
+The benchmark ships its tests as prose and the executable versions are not public,
+so these are authored by hand with the prose kept alongside.
 
-Checks:
-    level    pin high or low, 0 or 1
-    duty     PWM duty 0-255, needs tol
-    angle    servo degrees 0-180, needs tol
-    digit    character on a seven-segment display
-    bars     ten 0/1 values for a bar graph
-    rgb      three channel values 0-255, needs tol
+Checks: level (0/1), duty (0-255, needs tol), angle (degrees, needs tol),
+digit (a character), bars (ten 0/1), rgb (three channels, needs tol).
 
-Moments are either `at` seconds from the device's reset, or `after` a press index
-with an optional `plus` offset.
-
-Inputs are applied by the sampler, never by hand: `press` pulls the button's line
-low for 150 ms, `analog` drives a potentiometer node to a 0-1023 level.
+Moments are `at` seconds from reset, or `after` an input index with `plus` offset.
+Inputs are applied by the sampler: `press` pulls a line low, `analog` drives a level.
+A case may define `scenarios` instead of one inputs/checks pair; one is chosen per
+attempt, which matters when an input carries a value as well as a moment.
 """
+
+import random
+
+import config
 
 CASES = {
     19: {
@@ -73,6 +67,59 @@ CASES = {
              "prose": "Third press turns it off, continuing the toggle."},
         ],
     },
+
+    92: {
+        "seconds": 16,
+        "notes": (
+            "Two potentiometers: pot1 sets the LED brightness, pot2 sets a "
+            "threshold, and the LED only lights when pot1 exceeds pot2. The "
+            "benchmark stores this case's tests under pot1_value and pot2_value "
+            "rather than the usual keys, and its values are fractional positions "
+            "from 0 to 1, so 1 means the wiper is at maximum. Three scenarios "
+            "because a fixed pot value would let a model hardcode one brightness "
+            "and never read the pin."
+        ),
+        "scenarios": [
+            {
+                "name": "pot1 above pot2",
+                "inputs": [
+                    {"analog": "pot1", "at": 2, "value": 1023},
+                    {"analog": "pot2", "at": 2, "value": 0},
+                ],
+                "checks": [
+                    {"after": 1, "plus": 1.5,
+                     "expect": {"led1": ("duty", 255, 20)},
+                     "prose": "pot1 at maximum and pot2 at zero: the LED lights at "
+                              "the brightness pot1 sets."},
+                ],
+            },
+            {
+                "name": "pot1 below pot2",
+                "inputs": [
+                    {"analog": "pot1", "at": 2, "value": 250},
+                    {"analog": "pot2", "at": 2, "value": 900},
+                ],
+                "checks": [
+                    {"after": 1, "plus": 1.5,
+                     "expect": {"led1": ("duty", 0, 20)},
+                     "prose": "pot1 below pot2: the LED stays off."},
+                ],
+            },
+            {
+                "name": "pot1 part way above pot2",
+                "inputs": [
+                    {"analog": "pot1", "at": 2, "value": 760},
+                    {"analog": "pot2", "at": 2, "value": 200},
+                ],
+                "checks": [
+                    {"after": 1, "plus": 1.5,
+                     "expect": {"led1": ("duty", 190, 25)},
+                     "prose": "pot1 above pot2 but not at maximum: the LED lights at "
+                              "a proportional brightness, not full."},
+                ],
+            },
+        ],
+    },
 }
 
 
@@ -82,7 +129,69 @@ DEFAULT_TOL = {"duty": 12.0, "angle": 5.0, "rgb": 12.0}
 NEEDS_TOL = {"duty", "angle", "rgb"}
 
 
+def _scenario_for(entry: dict, attempt: int, seed: int) -> dict:
+    scenarios = entry["scenarios"]
+    chosen = scenarios[(seed + attempt - 1) % len(scenarios)]
+    return {
+        "seconds": entry["seconds"],
+        "inputs": list(chosen.get("inputs", [])),
+        "checks": list(chosen.get("checks", [])),
+        "scenario": chosen.get("name", f"scenario {(seed + attempt - 1) % len(scenarios)}"),
+    }
+
+
+def _jittered(inputs: list[dict], seconds: float, attempt: int, seed: int) -> list[dict]:
+    """Shift every input in time, by a different amount each attempt.
+
+    The feedback tells the model when an input was applied, which is fair: someone
+    at the bench sees their own finger press the button. Applying it at the same
+    instant every run is not fair, because a model can then satisfy the checks with
+    a clock and never read the pin at all. Moving it breaks that shortcut while
+    leaving genuine input-reading code untouched.
+    """
+    if not inputs or config.INPUT_JITTER_S <= 0:
+        return list(inputs)
+
+    shuffle = random.Random(f"{seed}:{attempt}")
+    moved = []
+    previous = 0.0
+    for item in inputs:
+        base = float(item["at"])
+        offset = shuffle.uniform(-config.INPUT_JITTER_S, config.INPUT_JITTER_S)
+        # Keep the order and leave room before the end of the window.
+        at = min(max(base + offset, previous + 0.5), seconds - 1.0)
+        previous = at
+        moved.append({**item, "at": round(at, 3)})
+    return moved
+
+
+def resolve(case_id: int, attempt: int = 1, seed: int = 0) -> dict | None:
+    """The concrete inputs and checks for one attempt.
+
+    Picks a scenario when the case has several, then jitters the input times.
+    """
+    entry = CASES.get(case_id)
+    if entry is None:
+        return None
+
+    resolved = (
+        _scenario_for(entry, attempt, seed)
+        if entry.get("scenarios")
+        else {
+            "seconds": entry["seconds"],
+            "inputs": list(entry.get("inputs", [])),
+            "checks": list(entry.get("checks", [])),
+            "scenario": "",
+        }
+    )
+    resolved["inputs"] = _jittered(
+        resolved["inputs"], resolved["seconds"], attempt, seed
+    )
+    return resolved
+
+
 def for_case(case_id: int) -> dict | None:
+    """The case as authored, before a scenario is picked or times are jittered."""
     return CASES.get(case_id)
 
 
@@ -98,10 +207,34 @@ def problems(case_id: int, known_parts: set[str]) -> list[str]:
 
     found: list[str] = []
     seconds = float(entry.get("seconds", 0))
-    inputs = entry.get("inputs", [])
     if seconds <= 0:
         found.append("seconds must be positive")
+
+    if entry.get("scenarios"):
+        for index, scenario in enumerate(entry["scenarios"]):
+            label = scenario.get("name", f"scenario {index}")
+            found.extend(
+                f"{label}: {problem}"
+                for problem in _check_pair(
+                    scenario.get("inputs", []), scenario.get("checks", []),
+                    seconds, known_parts,
+                )
+            )
+        return found
+
+    inputs = entry.get("inputs", [])
     if not entry.get("checks"):
+        found.append("no checks")
+
+    found.extend(_check_pair(inputs, entry.get("checks", []), seconds, known_parts))
+    return found
+
+
+def _check_pair(inputs: list[dict], checks: list[dict], seconds: float,
+                known_parts: set[str]) -> list[str]:
+    """Validate one inputs-and-checks pair, whether top level or a scenario."""
+    found: list[str] = []
+    if not checks:
         found.append("no checks")
 
     for index, item in enumerate(inputs):
@@ -113,7 +246,7 @@ def problems(case_id: int, known_parts: set[str]) -> list[str]:
         if float(item.get("at", -1)) < 0:
             found.append(f"input {index} has no valid time")
 
-    for index, check in enumerate(entry.get("checks", [])):
+    for index, check in enumerate(checks):
         where = check.get("prose") or f"check {index}"
         if "at" not in check and "after" not in check:
             found.append(f"{where}: needs either at or after")

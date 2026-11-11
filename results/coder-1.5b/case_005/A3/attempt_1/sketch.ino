@@ -7,10 +7,6 @@ const int buttonPin = 2;
 // Initialize the LED state
 bool ledState = LOW;
 
-// Debounce variables
-unsigned long lastDebounceTime = 0;
-const unsigned long debounceDelay = 50; // Debounce delay in milliseconds
-
 void setup() {
   // Set the LED pin as an output
   pinMode(ledPin, OUTPUT);
@@ -28,16 +24,10 @@ void loop() {
   
   // If the button is pressed
   if (buttonState == LOW) {
-    // Check if the button has been pressed for at least the debounce delay
-    if ((millis() - lastDebounceTime) > debounceDelay) {
-      // Toggle the LED state
-      ledState = !ledState;
-      
-      // Turn the LED on if it's off, turn it off if it's on
-      digitalWrite(ledPin, ledState);
-      
-      // Update the last debounce time
-      lastDebounceTime = millis();
-    }
+    // Toggle the LED state
+    ledState = !ledState;
+    
+    // Turn the LED on if it's off, turn it off if it's on
+    digitalWrite(ledPin, ledState);
   }
 }

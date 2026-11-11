@@ -1,18 +1,4 @@
-"""Which pins things sit on, and what the sampler watches or drives.
-
-The benchmark reuses the same pin numbers across cases, so a board holding several
-components at once would have them sharing a pin. Harmless electrically, but an
-unrelated LED blinking during a camera run is noise in the one condition that can
-least afford it. "disjoint" gives every component its own pins and rewrites the
-connection list the model sees; "keep" leaves the published pins alone, which is
-what you want for bring-up on an Uno sampler with few pins to spare.
-
-Every board-to-component connection is probed, all of them, so there is no probe
-selection to justify. Two things are not obvious from the netlist: a seven-segment
-display has no board-facing pins at all, so its segments are read at the shift
-register's outputs; and buttons and potentiometers are inputs, so the sampler
-drives them rather than reading them.
-"""
+"""Pin assignment, the sampler probe plan, and the wiring checklist."""
 
 from dataclasses import dataclass
 
@@ -340,8 +326,13 @@ def wiring_steps(case: Case, plan: Plan) -> list[dict]:
             label = subject
         power = pin_a in POWER_PINS or pin_b in POWER_PINS
         grouped.setdefault(subject, []).append({
-            "component": label, "a": wire.a, "b": wire.b,
-            "note": "power rail" if power else "",
+            "component": label,
+            "a": tidy(wire.a),
+            "b": tidy(wire.b),
+            # Only the component side: a board pin called A2 is an analog input,
+            # not the second anode of anything.
+            "explain": explain_pin(wire.b if part_a == case.board else wire.a),
+            "note": "power" if power else "",
         })
 
     steps = []
@@ -350,3 +341,78 @@ def wiring_steps(case: Case, plan: Plan) -> list[dict]:
     for leftover in grouped.values():
         steps.extend(leftover)
     return steps
+
+
+# What a person needs to know to build each component correctly, beyond the
+# netlist. Keyed by component type, so a case shows only the notes that apply to it
+# and a new case needs no extra authoring.
+# What each component pin name means, for the wiring list.
+PIN_MEANING = {
+    "A": "anode, the positive leg",
+    "C": "cathode, the negative leg",
+    "COM": "common, to ground",
+    "SIG": "wiper output",
+    "VCC": "supply, to 5V",
+    "GND": "ground",
+    "PWM": "control signal",
+    "V+": "supply, to 5V",
+    "DS": "serial data in",
+    "SHCP": "shift clock",
+    "STCP": "latch clock",
+    "OE": "output enable, to ground",
+    "MR": "master reset, to 5V",
+    "DP": "decimal point",
+}
+for _segment in "ABCDEFG":
+    PIN_MEANING.setdefault(_segment, f"segment {_segment}")
+for _index in range(1, 11):
+    PIN_MEANING[f"A{_index}"] = f"anode of LED {_index}"
+    PIN_MEANING[f"C{_index}"] = f"cathode of LED {_index}"
+for _index in range(8):
+    PIN_MEANING[f"Q{_index}"] = f"parallel output {_index}"
+
+
+def explain_pin(endpoint: str) -> str:
+    """What the pin half of an "id:pin" endpoint means, or an empty string."""
+    _, _, pin = endpoint.partition(":")
+    base = pin.split(".")[0]
+    return PIN_MEANING.get(pin) or PIN_MEANING.get(base, "")
+
+
+def tidy(endpoint: str) -> str:
+    """Drop the index from numbered ground and supply pins; they are all one net."""
+    part, _, pin = endpoint.partition(":")
+    if pin.split(".")[0] in ("GND", "5V", "3V3", "VIN"):
+        return f"{part}:{pin.split('.')[0]}"
+    return endpoint
+
+
+BUILD_NOTES = {
+    "slide-potentiometer": [
+        "10k resistor from the sampler pin to the board's analog pin, 10uF from "
+        "that analog pin to ground",
+        "Leave the potentiometer's outer legs disconnected",
+    ],
+    "servo": [
+        "A servo can reset the board when it stalls; if a run stops early, that is why",
+    ],
+    "led": [
+        "Series resistor on every LED, 220 ohm",
+    ],
+    "7segment": [
+        "The sampler clips onto the shift register's Q outputs, not the display",
+    ],
+    "pushbutton": [
+        "Never pressed by hand; the sampler drives the line",
+    ],
+}
+
+
+def build_notes(case: Case) -> list[dict]:
+    """Component-specific notes for the case being wired."""
+    kinds = {part.kind for part in case.components}
+    return [
+        {"component": kind, "text": text}
+        for kind in sorted(kinds)
+        for text in BUILD_NOTES.get(kind, [])
+    ]

@@ -1,16 +1,4 @@
-"""The experiment loop.
-
-Two stages. The build gate generates and repairs against compiler errors until the
-sketch compiles; nothing reaches the board before it does. The behavioural loop
-then flashes, exercises the circuit, observes it, and feeds the observation back.
-
-The build gate runs once per case and every condition forks from its output. With
-greedy decoding the first generation is byte-identical anyway, so this costs
-nothing and makes the comparison exactly paired.
-
-Results are written as they happen and a finished condition is never redone, so a
-crashed or interrupted session picks up where it left off.
-"""
+"""The two-stage repair loop."""
 
 import time
 import traceback
@@ -50,6 +38,10 @@ class Outcome:
     category: str = ""
     prompt_tokens: int = 0
     reply_tokens: int = 0
+    # Revisions that came back byte-identical to the previous sketch. A high count
+    # means the feedback was received and ignored, which is a different failure from
+    # feedback that was acted on and still wrong.
+    repeated_sketches: int = 0
     timing: Timing = field(default_factory=Timing)
     note: str = ""
 
@@ -93,7 +85,7 @@ class Cancelled(Exception):
 class Runner:
     def __init__(self, model, model_name: str, ports: tuple[str, str] = None,
                  vlm=None, pin_mode: str = "keep", on_progress=None,
-                 should_stop=None) -> None:
+                 should_stop=None, seed: int = None) -> None:
         self.model = model
         self.model_name = model_name
         self.ports = ports
@@ -101,6 +93,7 @@ class Runner:
         self.pin_mode = pin_mode
         self.on_progress = on_progress or (lambda message: None)
         self.should_stop = should_stop or (lambda: False)
+        self.seed = config.SEED if seed is None else seed
         self.log_path = config.LOGS / f"{model_name}.out"
 
     def say(self, message: str) -> None:
@@ -127,15 +120,40 @@ class Runner:
         except board.BoardError:
             return "", reply
 
+    def _model_record(self, reply, messages: list[dict]) -> dict:
+        """Everything about one call to the language model."""
+        return {
+            "model": self.model.model_id,
+            "prompt_tokens": reply.prompt_tokens,
+            "reply_tokens": reply.reply_tokens,
+            "seconds": round(reply.seconds, 2),
+            "turns_in_context": len(messages),
+            "prompt_sent": messages[-1]["content"] if messages else "",
+            "raw_reply": reply.text,
+            "reasoning": reply.reasoning,
+            "hit_token_limit": reply.truncated,
+        }
+
     def build_gate(self, case: Case, plan: Plan, out: Path) -> Gate:
         messages = initial_messages(case, plan.wires)
         name = f"case_{case.id:03d}"
         gate = Gate(ok=False, messages=messages)
+        gate_records: list[dict] = []
 
         for attempt in range(1, config.BUILD_ATTEMPTS + 1):
             self.checkpoint()
             self.say(f"build gate {attempt}/{config.BUILD_ATTEMPTS}: generating")
             sketch, reply = self._generate(messages)
+            gate_records.append({
+                "attempt": attempt,
+                "llm": self._model_record(reply, messages),
+                "extracted_a_sketch": bool(sketch),
+            })
+            if reply.truncated:
+                self.say(
+                    f"build gate {attempt}: the reply hit the token limit and was "
+                    f"cut off, so the code may be incomplete"
+                )
             gate.generate_s += reply.seconds
             gate.prompt_tokens += reply.prompt_tokens
             gate.reply_tokens += reply.reply_tokens
@@ -153,14 +171,18 @@ class Runner:
 
             (out / "gate").mkdir(parents=True, exist_ok=True)
             (out / "gate" / f"attempt_{attempt}.ino").write_text(sketch, encoding="utf-8")
-            if reply.reasoning:
-                (out / "gate" / f"attempt_{attempt}_reasoning.txt").write_text(
-                    reply.reasoning, encoding="utf-8")
 
             self.say(f"build gate {attempt}: compiling")
             sketch_dir = board.write_sketch(name, sketch)
             result = board.compile_sketch(sketch_dir)
             gate.build_s += result.seconds
+
+            gate_records[-1]["build"] = {
+                "compiled": result.ok,
+                "errors": result.errors[:config.MAX_COMPILER_ERRORS],
+                "seconds": round(result.seconds, 2),
+            }
+            write_json(out / "gate" / "gate.json", gate_records)
 
             if result.ok:
                 self.say(f"build gate passed on attempt {attempt}")
@@ -175,17 +197,30 @@ class Runner:
                 return gate
 
             self.say(f"build gate {attempt}: {len(result.errors)} compiler error(s)")
-            feedback = measure.build_feedback(result.report())
-            (out / "gate" / f"attempt_{attempt}_feedback.txt").write_text(feedback, encoding="utf-8")
+            feedback = measure.build_feedback(result.report(), case)
+            gate_records[-1]["feedback_sent"] = feedback
+            write_json(out / "gate" / "gate.json", gate_records)
             messages = messages + [
                 {"role": "assistant", "content": f"```arduino\n{sketch}\n```"},
                 {"role": "user", "content": feedback},
             ]
 
+        write_json(out / "gate" / "gate.json", gate_records)
         gate.messages = messages
         gate.note = gate.note or "the build budget ran out"
         self.say("build gate never compiled")
         return gate
+
+    def _share_gate_observation(self, condition: str, attempt: int):
+        """A0 and A1 observe the same sketch, so the second reuses the first.
+
+        They differ only in whether compiler repair was allowed, and both end at the
+        gate, so re-flashing and re-observing would only add measurement noise
+        between two conditions that are the same experiment.
+        """
+        if condition not in ("A0", "A1") or attempt != 1:
+            return None
+        return getattr(self, "_gate_observation", None)
 
     def _observe(self, condition: str, case: Case, plan: Plan, entry: dict,
                  out: Path, attempt: int, timing: Timing):
@@ -224,7 +259,6 @@ class Runner:
         return trace, camera
 
     def run_condition(self, condition: str, case: Case, plan: Plan, gate: Gate, out: Path) -> Outcome:
-        entry = expected.for_case(case.id)
         timing = Timing(generate_s=gate.generate_s, build_s=gate.build_s)
         outcome = Outcome(
             condition=condition,
@@ -255,6 +289,8 @@ class Runner:
         messages = list(gate.messages)
         sketch_dir, build_dir = gate.sketch_dir, gate.build_dir
         build_attempts = gate.attempts
+        previous_sketch = gate.sketch
+        repeated = 0
         result = None
         trace = None
 
@@ -264,14 +300,50 @@ class Runner:
 
         for attempt in range(1, budget + 1):
             self.checkpoint()
+            # Resolved per attempt: a scenario is chosen and the input times are
+            # moved, so the same shortcut cannot work twice.
+            entry = expected.resolve(case.id, attempt=attempt, seed=self.seed)
             # Written before the upload so each folder holds what that attempt ran,
             # rather than what the next attempt would run.
             attempt_dir = out / condition / f"attempt_{attempt}"
             attempt_dir.mkdir(parents=True, exist_ok=True)
+            # Files written by an earlier run of this attempt would otherwise sit
+            # alongside the new ones and look current.
+            for stale in attempt_dir.glob("*.json"):
+                stale.unlink()
+            for stale in attempt_dir.glob("*.txt"):
+                stale.unlink()
             flashed = next(Path(sketch_dir).glob("*.ino"), None)
             if flashed is not None:
                 (attempt_dir / "sketch.ino").write_text(
                     flashed.read_text(encoding="utf-8"), encoding="utf-8")
+            shared = self._share_gate_observation(condition, attempt)
+            if shared is not None:
+                trace, result = shared
+                self.say(
+                    f"{condition} reuses the observation from the identical gate "
+                    f"sketch: {result.summary()}"
+                )
+                outcome.behaviour_attempts = 1
+                outcome.checks_passed = result.passed_count
+                outcome.checks_total = result.total
+                write_json(attempt_dir / "attempt.json", {
+                    "condition": condition,
+                    "attempt": 1,
+                    "of": 1,
+                    "passed": result.passed,
+                    "checks_passed": result.passed_count,
+                    "checks_total": result.total,
+                    "trace": trace,
+                    "shared_with": "A0",
+                    "note": "the same gate sketch was observed once and shared",
+                })
+                outcome.status = "solved" if result.passed else "behaviour_failed"
+                outcome.category = measure.failure_category(
+                    case, result, trace, built=True)
+                outcome.timing = timing
+                return outcome
+
             self.say(f"{condition} attempt {attempt}/{budget}: uploading")
             started = time.monotonic()
             uploaded, upload_note = board.upload_sketch(
@@ -286,17 +358,77 @@ class Runner:
 
             self.say(f"{condition} attempt {attempt}: observing for {entry['seconds']}s")
             trace, camera = self._observe(condition, case, plan, entry, out, attempt, timing)
-            result = measure.grade(case, plan, trace)
+            result = measure.grade(case, plan, trace, entry)
+
+            # Some sketches behave differently from one run to the next: a delay
+            # that races the press length is a coin flip at microsecond scale, and
+            # the same sketch has scored 3/4 and 2/4 on consecutive runs. The task
+            # asks for a circuit that works, not one that sometimes works, so a pass
+            # has to hold across repeats before it counts.
+            repeats_disagreed = False
+            if result.passed and config.OBSERVE_REPEATS > 1:
+                for repeat in range(2, config.OBSERVE_REPEATS + 1):
+                    self.say(f"{condition} attempt {attempt}: confirming, run {repeat}")
+                    again, _ = self._observe(
+                        condition, case, plan, entry, out, attempt, timing)
+                    confirm = measure.grade(case, plan, again, entry)
+                    if not confirm.passed:
+                        repeats_disagreed = True
+                        self.say(
+                            f"{condition} attempt {attempt}: passed once but failed on "
+                            f"run {repeat} ({confirm.summary()}), so it is not reliable"
+                        )
+                        trace, result = again, confirm
+                        break
+
             outcome.behaviour_attempts = attempt
             outcome.checks_passed = result.passed_count
             outcome.checks_total = result.total
 
-            write_json(attempt_dir / "trace.json", trace)
-            write_json(attempt_dir / "result.json", result)
-            if camera and camera.description:
-                (attempt_dir / "camera.txt").write_text(camera.description, encoding="utf-8")
+            # One record per attempt: what ran, what the board did, what each model
+            # was asked and answered, and what was sent onward.
+            record = {
+                "condition": condition,
+                "attempt": attempt,
+                "of": budget,
+                "passed": result.passed,
+                "checks_passed": result.passed_count,
+                "checks_total": result.total,
+                "checks": [
+                    [
+                        {"part": c.part_id, "kind": c.kind, "wanted": c.wanted,
+                         "got": c.got, "ok": c.ok, "detail": c.detail}
+                        for c in group
+                    ]
+                    for group in result.checks
+                ],
+                "grader_notes": result.notes,
+                "repeats_disagreed": repeats_disagreed,
+                "scenario": entry.get("scenario", ""),
+                "inputs_applied": entry.get("inputs", []),
+                "trace": trace,
+                "camera": None if camera is None else {
+                    "vlm_model": config.VLM_MODEL,
+                    "available": camera.available,
+                    "raw_caption": camera.description or f"(none: {camera.note})",
+                    "events": [
+                        {"time_s": e.time_s, "brightened": e.brightened,
+                         "darkened": e.darkened} for e in camera.events
+                    ],
+                    "montage": camera.montage_path,
+                    "prompt_tokens": camera.prompt_tokens,
+                    "reply_tokens": camera.reply_tokens,
+                    "seconds": round(camera.seconds, 2),
+                    "note": camera.note,
+                },
+            }
+            write_json(attempt_dir / "attempt.json", record)
+
+            if condition in ("A0", "A1") and attempt == 1:
+                self._gate_observation = (trace, result)
 
             if result.passed:
+                write_json(attempt_dir / "attempt.json", record)
                 self.say(f"{condition} solved on attempt {attempt}")
                 outcome.status = "solved"
                 outcome.category = "solved"
@@ -304,11 +436,15 @@ class Runner:
                 return outcome
 
             self.say(f"{condition} attempt {attempt}: {result.summary()}")
-            if attempt == budget:
-                break
 
-            feedback = measure.behaviour_feedback(condition, plan, trace, camera)
-            (attempt_dir / "feedback.txt").write_text(feedback, encoding="utf-8")
+            feedback = measure.behaviour_feedback(
+                condition, plan, trace, camera, case=case,
+                repeated_last=bool(repeated and record.get("attempt", 0) > 1),
+            )
+            record["feedback_sent"] = feedback
+            if attempt == budget:
+                write_json(attempt_dir / "attempt.json", record)
+                break
             messages = messages + [{"role": "user", "content": feedback}]
 
             self.checkpoint()
@@ -317,14 +453,23 @@ class Runner:
             timing.generate_s += reply.seconds
             outcome.prompt_tokens += reply.prompt_tokens
             outcome.reply_tokens += reply.reply_tokens
+            record["llm"] = self._model_record(reply, messages)
+            record["llm"]["extracted_a_sketch"] = bool(sketch)
+            write_json(attempt_dir / "attempt.json", record)
             if not sketch:
                 outcome.status = "error"
                 outcome.note = "the model produced no code block"
                 break
 
+            record["returned_same_sketch"] = sketch.strip() == previous_sketch.strip()
+            write_json(attempt_dir / "attempt.json", record)
+            if sketch.strip() == previous_sketch.strip():
+                # Worth knowing: feedback that produces an identical sketch had no
+                # effect, which is a different failure from feedback that misled.
+                repeated += 1
+                self.say(f"{condition} attempt {attempt}: the model returned the same sketch")
+            previous_sketch = sketch
             messages = messages + [{"role": "assistant", "content": f"```arduino\n{sketch}\n```"}]
-            if reply.reasoning:
-                (attempt_dir / "reasoning.txt").write_text(reply.reasoning, encoding="utf-8")
 
             # A revision has to clear the build gate again before it can be flashed.
             sketch_dir = board.write_sketch(f"case_{case.id:03d}", sketch)
@@ -336,7 +481,7 @@ class Runner:
                 build_attempts += 1
                 self.say(f"{condition} attempt {attempt}: revision did not compile, repairing")
                 messages = messages + [
-                    {"role": "user", "content": measure.build_feedback(rebuild.report())}
+                    {"role": "user", "content": measure.build_feedback(rebuild.report(), case)}
                 ]
                 sketch, reply = self._generate(messages)
                 timing.generate_s += reply.seconds
@@ -359,6 +504,7 @@ class Runner:
             build_dir = rebuild.build_dir
 
         outcome.status = outcome.status if outcome.status == "error" else "behaviour_failed"
+        outcome.repeated_sketches = repeated
         outcome.build_attempts = build_attempts
         outcome.category = measure.failure_category(case, result, trace, built=True)
         outcome.timing = timing
@@ -380,8 +526,11 @@ class Runner:
 
         write_json(out / "plan.json", plan)
         write_json(out / "expected.json", expected.for_case(case_id))
+        write_json(out / "resolved_first_attempt.json",
+                   expected.resolve(case_id, attempt=1, seed=self.seed))
 
         self.say(f"case {case_id} ({case.summary()}) with {self.model_name}")
+        self._gate_observation = None
         try:
             gate = self.build_gate(case, plan, out)
         except Cancelled:
@@ -416,6 +565,7 @@ class Runner:
                 "category": outcome.category,
                 "prompt_tokens": outcome.prompt_tokens,
                 "reply_tokens": outcome.reply_tokens,
+                "repeated_sketches": outcome.repeated_sketches,
                 "seconds": round(outcome.timing.total_s, 1),
                 "note": outcome.note,
                 "finished": now(),
@@ -423,7 +573,10 @@ class Runner:
             # Written after every condition so an interrupted session resumes here.
             write_json(summary_path, done)
             append_jsonl(config.LOGS / "attempts.jsonl", {
-                "model": self.model_name, "case": case_id, **done[condition]
+                "model": self.model_name,
+                "case": case_id,
+                "condition": condition,
+                **done[condition],
             })
 
         return outcomes
@@ -462,7 +615,7 @@ def check_with_reference(case_id: int, ports: tuple[str, str], pin_mode: str = N
     with board.Sampler(ports[1]) as sampler:
         trace = sampler.run(plan, entry)
 
-    result = measure.grade(case, plan, trace)
+    result = measure.grade(case, plan, trace, entry)
     out = run_dir("_reference", case_id)
     out.mkdir(parents=True, exist_ok=True)
     write_json(out / "trace.json", trace)

@@ -1,9 +1,6 @@
-"""The local web interface. The only thing you need to start.
+"""The web interface.
 
     python app.py
-
-Everything happens here in order: check the boards, pick a case, follow the wiring
-list, run it, read the results.
 """
 
 import threading
@@ -19,7 +16,7 @@ import config
 import expected
 from common import RunState, read_json
 from embedbench import build_prompt, load_case, load_cases
-from fixture import build_plan, wiring_steps
+from fixture import build_notes, build_plan, wiring_steps
 
 app = FastAPI(title="HIL")
 app.mount("/static", StaticFiles(directory=config.ROOT / "static"), name="static")
@@ -50,10 +47,8 @@ def case_status(case_id: int) -> dict:
 
 @app.get("/", response_class=HTMLResponse)
 def home(request: Request):
-    which = request.query_params.get("set", "bringup")
-    case_ids = config.BRINGUP_CASES if which == "bringup" else config.EVAL_CASES
     rows = []
-    for case_id in case_ids:
+    for case_id in config.CASES:
         case = load_case(case_id)
         parts = {part.id for part in case.parts}
         rows.append({
@@ -62,7 +57,7 @@ def home(request: Request):
             "has_expected": expected.has(case_id),
             "done": case_status(case_id),
         })
-    return render("home.html", request, rows=rows, which=which, state=state)
+    return render("home.html", request, rows=rows)
 
 
 def _boards_page(request: Request, error: str = "", note: str = "",
@@ -202,12 +197,18 @@ def ping(request: Request):
 @app.get("/case/{case_id}", response_class=HTMLResponse)
 def case_page(request: Request, case_id: int):
     case = load_case(case_id)
-    plan = build_plan(case, config.PIN_MODE)
+    try:
+        plan = build_plan(case, config.PIN_MODE)
+    except ValueError as problem:
+        return render("case.html", request, case=case, plan=None, steps=[], notes=[],
+                      entry=None, problems=[], prompt="", done={}, reference=None,
+                      plan_error=str(problem))
     parts = {part.id for part in case.parts}
     return render(
         "case.html", request,
-        case=case, plan=plan,
+        case=case, plan=plan, plan_error="",
         steps=wiring_steps(case, plan),
+        notes=build_notes(case),
         entry=expected.for_case(case_id),
         problems=expected.problems(case_id, parts),
         prompt=build_prompt(case, plan.wires),
@@ -228,6 +229,17 @@ def verify_reference(request: Request, case_id: int):
         outcome = {"ok": False, "stage": "boards", "detail": str(problem)}
     reference_checks[case_id] = outcome
     return RedirectResponse(f"/case/{case_id}", status_code=303)
+
+
+@app.post("/run/cancel")
+def cancel_run(case_id: int = Form(0)):
+    state.request_cancel()
+    return RedirectResponse(f"/run/{case_id or state.case_id or ''}", status_code=303)
+
+
+@app.get("/run/status")
+def run_status():
+    return JSONResponse(state.snapshot())
 
 
 @app.get("/run/{case_id}", response_class=HTMLResponse)
@@ -259,30 +271,25 @@ def start_run(case_id: int, model: str = Form(config.DEFAULT_MODEL),
     return RedirectResponse(f"/run/{case_id}", status_code=303)
 
 
-@app.post("/run/cancel")
-def cancel_run(case_id: int = Form(0)):
-    state.request_cancel()
-    return RedirectResponse(f"/run/{case_id or state.case_id or ''}", status_code=303)
-
-
-@app.get("/run/status")
-def run_status():
-    return JSONResponse(state.snapshot())
-
-
 @app.get("/results", response_class=HTMLResponse)
 def results(request: Request):
+    return render("results.html", request, rows=analyze.load_results(),
+                  report="", csv_path="")
+
+
+@app.post("/results/analyze")
+def results_analyze(request: Request):
     rows = analyze.load_results()
-    return render(
-        "results.html", request,
-        rows=rows, report=analyze.report(rows) if rows else "",
-    )
+    return render("results.html", request, rows=rows,
+                  report=analyze.report(rows) if rows else "no runs recorded",
+                  csv_path="")
 
 
 @app.post("/results/csv")
-def results_csv():
-    analyze.write_csv()
-    return RedirectResponse("/results", status_code=303)
+def results_csv(request: Request):
+    path = analyze.write_csv()
+    return render("results.html", request, rows=analyze.load_results(),
+                  report="", csv_path=str(path))
 
 
 def _execute(case_id: int, model_name: str, conditions: list[str], redo: bool) -> None:

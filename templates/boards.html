@@ -2,11 +2,6 @@
 {% block title %}Boards · HIL{% endblock %}
 {% block content %}
 <h1>Boards</h1>
-<p class="lede">
-  Roles are matched by USB serial number, never by port order. With two boards on a
-  hub the port names swap on a replug, and the model's sketch would land on the
-  sampler.
-</p>
 
 {% if not cli_ok %}
 <div class="card warn">
@@ -19,15 +14,8 @@ arduino-cli lib install Servo</pre>
 {% endif %}
 
 {% if error %}<div class="card warn"><strong>{{ error }}</strong></div>{% endif %}
+{% if flash_output %}<div class="card{% if error %} warn{% endif %}"><pre>{{ flash_output }}</pre></div>{% endif %}
 
-{% if flash_output %}
-<div class="card {% if error %}warn{% endif %}">
-  <strong>{% if error %}What arduino-cli reported{% else %}Sampler flashed{% endif %}</strong>
-  <pre>{{ flash_output }}</pre>
-</div>
-{% endif %}
-
-<h2>Attached</h2>
 <div class="card">
 {% if attached %}
 <table>
@@ -39,54 +27,36 @@ arduino-cli lib install Servo</pre>
     <td>{{ item.name or item.fqbn or "unknown" }}</td>
     <td class="mono">{{ item.serial_number or "—" }}</td>
     <td>
-      {% if item.serial_number and item.serial_number == config.DEVICE_SERIAL %}
-        <span class="pill ok">device under test</span>
-      {% elif item.serial_number and item.serial_number == config.SAMPLER_SERIAL %}
-        <span class="pill ok">sampler</span>
+      {% if item.serial_number == config.DEVICE_SERIAL %}<span class="pill ok">device</span>
+      {% elif item.serial_number == config.SAMPLER_SERIAL %}<span class="pill ok">sampler</span>
       {% else %}<span class="pill">unassigned</span>{% endif %}
     </td>
   </tr>
   {% endfor %}
   </tbody>
 </table>
-<p class="muted">
-  Copy the serial numbers into <code>DEVICE_SERIAL</code> and
-  <code>SAMPLER_SERIAL</code> in <code>config.py</code>, then reload.
-  Device is <code>{{ config.DEVICE_FQBN }}</code>, sampler is
-  <code>{{ config.SAMPLER_FQBN }}</code>.
+<p class="muted small">
+  Serial numbers go in <code>DEVICE_SERIAL</code> and <code>SAMPLER_SERIAL</code> in
+  <code>config.py</code>.
 </p>
 {% else %}
-<p>Nothing detected. Plug both boards into the hub and reload.</p>
+<p>Nothing detected.</p>
 {% endif %}
-</div>
 
-<h2>Sampler firmware</h2>
-<div class="card">
-  <p class="muted">
-    Flashed once and then left alone. The model's code only ever goes to the device.
-  </p>
-  <p>
-    On disk: <span class="mono">{{ firmware or "no banner found" }}</span>
-    <span class="muted">
-      — after flashing, the banner reported by the test below must match this. If it
-      does not, the file that was compiled is not the one you think.
-    </span>
-  </p>
-  <div class="actions">
-    <form method="post" action="/boards/flash-sampler">
-      <button class="btn go" type="submit">Compile and flash sampler.ino</button>
-    </form>
-    <form method="post" action="/boards/ping">
-      <button class="btn" type="submit">Test the sampler answers</button>
-    </form>
-  </div>
+<div class="actions">
+  <form method="post" action="/boards/flash-sampler">
+    <button class="btn go" type="submit">Flash sampler</button>
+  </form>
+  <form method="post" action="/boards/ping">
+    <button class="btn" type="submit">Test sampler</button>
+  </form>
+  <span class="muted small">firmware on disk: {{ firmware or "not found" }}</span>
+</div>
 </div>
 
 <h2>Camera</h2>
 <div class="card">
-  {% if camera_error %}
-    <p class="pill bad">{{ camera_error }}</p>
-  {% endif %}
+  {% if camera_error %}<p class="pill bad">{{ camera_error }}</p>{% endif %}
 
   <form method="post" action="/camera/select">
     <div class="actions">
@@ -105,18 +75,15 @@ arduino-cli lib install Servo</pre>
         <input type="checkbox" name="enabled" value="true" {% if config.CAMERA_ENABLED %}checked{% endif %}>
         <span>use for A3 and A4</span>
       </label>
-    </div>
-    <div class="actions">
       <label class="row">
         <span class="muted">exposure</span>
         <input type="number" name="exposure" value="{{ config.CAMERA_EXPOSURE }}"
                min="-13" max="0" step="1" style="width:5rem">
       </label>
       <label class="row">
-        <span class="muted">trigger at</span>
+        <span class="muted">trigger</span>
         <input type="number" name="fraction" value="{{ config.BLOCK_CHANGE_FRACTION }}"
                min="0.02" max="1" step="0.01" style="width:5rem">
-        <span class="muted">of a block</span>
       </label>
       <button class="btn" type="submit">Save</button>
     </div>
@@ -124,31 +91,19 @@ arduino-cli lib install Servo</pre>
 
   <div class="actions">
     <form method="post" action="/camera/rescan">
-      <button class="btn" type="submit">Rescan cameras</button>
+      <button class="btn" type="submit">Rescan</button>
     </form>
     <form method="post" action="/camera/preview">
-      <button class="btn" type="submit">Capture preview</button>
+      <button class="btn" type="submit">Preview</button>
     </form>
     <form method="post" action="/camera/test">
       <input type="hidden" name="seconds" value="6">
-      <button class="btn" type="submit">Test detection (6s)</button>
+      <button class="btn" type="submit">Test detection</button>
     </form>
-    <span class="muted">
-      threshold {{ config.TEMPORAL_CONTRAST_THRESHOLD }},
-      block {{ config.BLOCK_SIZE }}px at {{ "%.0f"|format(config.BLOCK_CHANGE_FRACTION * 100) }}%
-    </span>
   </div>
 
-  <p class="muted">
-    Aim the camera with the preview first. Then run the detection test and make
-    something on the board change, by hand if nothing is flashed. It reports how many
-    events it saw, which is the quickest way to know the camera path works before a
-    real run depends on it.
-  </p>
-  <p class="muted">
-    Exposure is in stops: less negative is brighter. Raise it if the board is too
-    dark for the vision model to describe. Lower the trigger fraction if real changes
-    are being missed, raise it if grain is firing events.
+  <p class="muted small">
+    Exposure: less negative = brighter.     Trigger: lower if events missed, raise if noise is event.
   </p>
 
   {% if preview_url %}
