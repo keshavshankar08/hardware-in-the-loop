@@ -287,9 +287,12 @@ class Runner:
             return outcome
 
         messages = list(gate.messages)
+        messages = list(gate.messages)
         sketch_dir, build_dir = gate.sketch_dir, gate.build_dir
         build_attempts = gate.attempts
         previous_sketch = gate.sketch
+
+        
         repeated = 0
         result = None
         trace = None
@@ -593,7 +596,7 @@ def check_with_reference(case_id: int, ports: tuple[str, str], pin_mode: str = N
     say = on_progress or (lambda message: None)
     case = load_case(case_id)
     plan = build_plan(case, pin_mode or config.PIN_MODE)
-    entry = expected.for_case(case_id)
+    entry = expected.resolve(case_id)
     if entry is None:
         return {"ok": False, "stage": "expected", "detail": f"no expected states for case {case_id}"}
     if not case.reference_sketch.strip():

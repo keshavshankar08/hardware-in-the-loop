@@ -1,0 +1,68 @@
+{
+  "seconds": 14,
+  "notes": "Slide potentiometer mapped to 0-99 displayed on two seven-segment displays via daisy-chained 74HC595 shift registers. sevseg1 shows the tens digit, sevseg2 shows the units digit. Three pot values are tested in a single run: minimum (00), maximum (99), and a mid value (47).",
+  "inputs": [
+    {
+      "analog": "pot1",
+      "at": 2,
+      "value": 0
+    },
+    {
+      "analog": "pot1",
+      "at": 6,
+      "value": 1023
+    },
+    {
+      "analog": "pot1",
+      "at": 10,
+      "value": 483
+    }
+  ],
+  "checks": [
+    {
+      "after": 0,
+      "plus": 1.5,
+      "expect": {
+        "sevseg1": [
+          "digit",
+          "0"
+        ],
+        "sevseg2": [
+          "digit",
+          "0"
+        ]
+      },
+      "prose": "Pot at minimum: both displays show 0, reading 00."
+    },
+    {
+      "after": 1,
+      "plus": 1.5,
+      "expect": {
+        "sevseg1": [
+          "digit",
+          "9"
+        ],
+        "sevseg2": [
+          "digit",
+          "9"
+        ]
+      },
+      "prose": "Pot at maximum: both displays show 9, reading 99."
+    },
+    {
+      "after": 2,
+      "plus": 1.5,
+      "expect": {
+        "sevseg1": [
+          "digit",
+          "4"
+        ],
+        "sevseg2": [
+          "digit",
+          "6"
+        ]
+      },
+      "prose": "Pot at mid-range (~483/1023): displays show 46."
+    }
+  ]
+}

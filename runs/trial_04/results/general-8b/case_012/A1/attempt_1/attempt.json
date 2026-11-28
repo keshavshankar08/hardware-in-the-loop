@@ -1,0 +1,170 @@
+{
+  "condition": "A1",
+  "attempt": 1,
+  "of": 1,
+  "passed": false,
+  "checks_passed": 0,
+  "checks_total": 5,
+  "trace": {
+    "case_id": 12,
+    "duration_s": 20.0,
+    "pins": {
+      "36": {
+        "pin": "36",
+        "role": "RESET",
+        "part_id": "mega",
+        "label": "reset line",
+        "edges": [],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A8": {
+        "pin": "A8",
+        "role": "READ",
+        "part_id": "sevseg1",
+        "label": "segment A",
+        "edges": [
+          [
+            0.0,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A9": {
+        "pin": "A9",
+        "role": "READ",
+        "part_id": "sevseg1",
+        "label": "segment B",
+        "edges": [
+          [
+            0.0,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A10": {
+        "pin": "A10",
+        "role": "READ",
+        "part_id": "sevseg1",
+        "label": "segment C",
+        "edges": [
+          [
+            0.0,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A11": {
+        "pin": "A11",
+        "role": "READ",
+        "part_id": "sevseg1",
+        "label": "segment D",
+        "edges": [
+          [
+            0.0,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A12": {
+        "pin": "A12",
+        "role": "READ",
+        "part_id": "sevseg1",
+        "label": "segment E",
+        "edges": [
+          [
+            0.0,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A13": {
+        "pin": "A13",
+        "role": "READ",
+        "part_id": "sevseg1",
+        "label": "segment F",
+        "edges": [
+          [
+            0.0,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A14": {
+        "pin": "A14",
+        "role": "READ",
+        "part_id": "sevseg1",
+        "label": "segment G",
+        "edges": [
+          [
+            0.0,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "33": {
+        "pin": "33",
+        "role": "PRESS",
+        "part_id": "btn1",
+        "label": "press line",
+        "edges": [],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      }
+    },
+    "presses": [
+      [
+        2.503,
+        "D33 PRESS"
+      ],
+      [
+        6.542,
+        "D33 PRESS"
+      ],
+      [
+        11.379,
+        "D33 PRESS"
+      ],
+      [
+        15.203,
+        "D33 PRESS"
+      ]
+    ],
+    "timed_from_reset": true,
+    "notes": ""
+  },
+  "shared_with": "A0",
+  "note": "the same gate sketch was observed once and shared"
+}

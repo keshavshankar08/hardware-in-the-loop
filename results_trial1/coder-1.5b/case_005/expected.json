@@ -1,0 +1,62 @@
+{
+  "seconds": 14,
+  "inputs": [
+    {
+      "press": "k1",
+      "at": 3
+    },
+    {
+      "press": "k1",
+      "at": 7
+    },
+    {
+      "press": "k1",
+      "at": 11
+    }
+  ],
+  "checks": [
+    {
+      "at": 1,
+      "expect": {
+        "led1": [
+          "level",
+          1
+        ]
+      },
+      "prose": "led1 on, k1 not pressed. The LED starts in the on state."
+    },
+    {
+      "after": 0,
+      "plus": 1,
+      "expect": {
+        "led1": [
+          "level",
+          0
+        ]
+      },
+      "prose": "led1 off, k1 pressed once. First press turns it off."
+    },
+    {
+      "after": 1,
+      "plus": 1,
+      "expect": {
+        "led1": [
+          "level",
+          1
+        ]
+      },
+      "prose": "led1 on, k1 pressed twice. Second press turns it on."
+    },
+    {
+      "after": 2,
+      "plus": 1,
+      "expect": {
+        "led1": [
+          "level",
+          0
+        ]
+      },
+      "prose": "Third press turns it off, continuing the toggle."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "seconds": 20,
+  "inputs": [
+    {
+      "press": "btn1",
+      "at": 2.503
+    },
+    {
+      "press": "btn1",
+      "at": 6.542
+    },
+    {
+      "press": "btn1",
+      "at": 11.379
+    },
+    {
+      "press": "btn1",
+      "at": 15.203
+    }
+  ],
+  "checks": [
+    {
+      "at": 1,
+      "expect": {
+        "sevseg1": [
+          "digit",
+          "0"
+        ]
+      },
+      "prose": "Display starts at 0 before any button press."
+    },
+    {
+      "after": 0,
+      "plus": 1,
+      "expect": {
+        "sevseg1": [
+          "digit",
+          "3"
+        ]
+      },
+      "prose": "First press increments by 3: display shows 3."
+    },
+    {
+      "after": 1,
+      "plus": 1,
+      "expect": {
+        "sevseg1": [
+          "digit",
+          "6"
+        ]
+      },
+      "prose": "Second press increments by 3: display shows 6."
+    },
+    {
+      "after": 2,
+      "plus": 1,
+      "expect": {
+        "sevseg1": [
+          "digit",
+          "9"
+        ]
+      },
+      "prose": "Third press increments by 3: display shows 9."
+    },
+    {
+      "after": 3,
+      "plus": 1,
+      "expect": {
+        "sevseg1": [
+          "digit",
+          "2"
+        ]
+      },
+      "prose": "Fourth press increments by 3 and wraps: (9+3)%10 = 2."
+    }
+  ],
+  "scenario": ""
+}

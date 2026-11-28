@@ -1,0 +1,46 @@
+{
+  "seconds": 8,
+  "inputs": [],
+  "checks": [
+    {
+      "at": 0.5,
+      "expect": {
+        "sevseg1": [
+          "digit",
+          "0"
+        ]
+      },
+      "prose": "Display 0 during the first two seconds."
+    },
+    {
+      "at": 2.5,
+      "expect": {
+        "sevseg1": [
+          "digit",
+          "A"
+        ]
+      },
+      "prose": "Display A during the next two seconds."
+    },
+    {
+      "at": 4.5,
+      "expect": {
+        "sevseg1": [
+          "digit",
+          "P"
+        ]
+      },
+      "prose": "Display P during the final two seconds."
+    },
+    {
+      "at": 6.5,
+      "expect": {
+        "sevseg1": [
+          "digit",
+          "0"
+        ]
+      },
+      "prose": "Repeat the sequence, starting with 0."
+    }
+  ]
+}

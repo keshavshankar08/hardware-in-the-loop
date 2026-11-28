@@ -1,0 +1,74 @@
+{
+  "seconds": 16,
+  "inputs": [
+    {
+      "analog": "pot1",
+      "at": 1.503,
+      "value": 1023
+    },
+    {
+      "analog": "pot2",
+      "at": 2.003,
+      "value": 0
+    },
+    {
+      "analog": "pot1",
+      "at": 7.379,
+      "value": 760
+    },
+    {
+      "analog": "pot2",
+      "at": 7.879,
+      "value": 200
+    },
+    {
+      "analog": "pot1",
+      "at": 12.058,
+      "value": 250
+    },
+    {
+      "analog": "pot2",
+      "at": 12.558,
+      "value": 900
+    }
+  ],
+  "checks": [
+    {
+      "after": 0,
+      "plus": 1.5,
+      "expect": {
+        "led1": [
+          "duty",
+          255,
+          20
+        ]
+      },
+      "prose": "pot1 at maximum and pot2 at zero: the LED lights at the brightness pot1 sets."
+    },
+    {
+      "after": 2,
+      "plus": 1.5,
+      "expect": {
+        "led1": [
+          "duty",
+          190,
+          25
+        ]
+      },
+      "prose": "pot1 above pot2 but not at maximum: the LED lights at a proportional brightness, not full."
+    },
+    {
+      "after": 4,
+      "plus": 1.5,
+      "expect": {
+        "led1": [
+          "duty",
+          0,
+          20
+        ]
+      },
+      "prose": "pot1 below pot2: the LED stays off."
+    }
+  ],
+  "scenario": ""
+}

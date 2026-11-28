@@ -1,0 +1,99 @@
+{
+  "case_id": 21,
+  "mode": "keep",
+  "assignments": [
+    {
+      "part_id": "servo1",
+      "kind": "servo",
+      "component_pin": "PWM",
+      "board_pin": "2",
+      "original_pin": "2"
+    },
+    {
+      "part_id": "servo2",
+      "kind": "servo",
+      "component_pin": "PWM",
+      "board_pin": "3",
+      "original_pin": "3"
+    },
+    {
+      "part_id": "servo3",
+      "kind": "servo",
+      "component_pin": "PWM",
+      "board_pin": "4",
+      "original_pin": "4"
+    }
+  ],
+  "wires": [
+    {
+      "a": "mega:2",
+      "b": "servo1:PWM"
+    },
+    {
+      "a": "mega:5V",
+      "b": "servo1:V+"
+    },
+    {
+      "a": "mega:GND.1",
+      "b": "servo1:GND"
+    },
+    {
+      "a": "mega:3",
+      "b": "servo2:PWM"
+    },
+    {
+      "a": "mega:5V",
+      "b": "servo2:V+"
+    },
+    {
+      "a": "mega:GND.1",
+      "b": "servo2:GND"
+    },
+    {
+      "a": "mega:4",
+      "b": "servo3:PWM"
+    },
+    {
+      "a": "mega:5V",
+      "b": "servo3:V+"
+    },
+    {
+      "a": "mega:GND.1",
+      "b": "servo3:GND"
+    }
+  ],
+  "probes": [
+    {
+      "sampler_pin": "36",
+      "role": "RESET",
+      "part_id": "mega",
+      "node": "mega:RESET",
+      "channel": 0,
+      "label": "reset line"
+    },
+    {
+      "sampler_pin": "30",
+      "role": "PULSE",
+      "part_id": "servo1",
+      "node": "mega:2",
+      "channel": 0,
+      "label": "control pulse"
+    },
+    {
+      "sampler_pin": "31",
+      "role": "PULSE",
+      "part_id": "servo2",
+      "node": "mega:3",
+      "channel": 0,
+      "label": "control pulse"
+    },
+    {
+      "sampler_pin": "32",
+      "role": "PULSE",
+      "part_id": "servo3",
+      "node": "mega:4",
+      "channel": 0,
+      "label": "control pulse"
+    }
+  ]
+}

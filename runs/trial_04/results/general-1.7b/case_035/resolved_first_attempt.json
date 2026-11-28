@@ -1,0 +1,68 @@
+{
+  "seconds": 14,
+  "inputs": [
+    {
+      "analog": "pot1",
+      "at": 1.503,
+      "value": 0
+    },
+    {
+      "analog": "pot1",
+      "at": 5.542,
+      "value": 1023
+    },
+    {
+      "analog": "pot1",
+      "at": 10.379,
+      "value": 483
+    }
+  ],
+  "checks": [
+    {
+      "after": 0,
+      "plus": 1.5,
+      "expect": {
+        "sevseg1": [
+          "digit",
+          "0"
+        ],
+        "sevseg2": [
+          "digit",
+          "0"
+        ]
+      },
+      "prose": "Pot at minimum: both displays show 0, reading 00."
+    },
+    {
+      "after": 1,
+      "plus": 1.5,
+      "expect": {
+        "sevseg1": [
+          "digit",
+          "9"
+        ],
+        "sevseg2": [
+          "digit",
+          "9"
+        ]
+      },
+      "prose": "Pot at maximum: both displays show 9, reading 99."
+    },
+    {
+      "after": 2,
+      "plus": 1.5,
+      "expect": {
+        "sevseg1": [
+          "digit",
+          "4"
+        ],
+        "sevseg2": [
+          "digit",
+          "6"
+        ]
+      },
+      "prose": "Pot at mid-range (~483/1023): displays show 46."
+    }
+  ],
+  "scenario": ""
+}

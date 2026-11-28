@@ -1,0 +1,164 @@
+{
+  "case_id": 11,
+  "duration_s": 8.0,
+  "pins": {
+    "36": {
+      "pin": "36",
+      "role": "RESET",
+      "part_id": "mega",
+      "label": "reset line",
+      "edges": [],
+      "samples": [],
+      "overflow_count": 0,
+      "min_interval_us": 0,
+      "interrupt_entries": 0
+    },
+    "A8": {
+      "pin": "A8",
+      "role": "READ",
+      "part_id": "sevseg1",
+      "label": "segment A",
+      "edges": [
+        [
+          0.0,
+          0
+        ]
+      ],
+      "samples": [],
+      "overflow_count": 0,
+      "min_interval_us": 0,
+      "interrupt_entries": 0
+    },
+    "A9": {
+      "pin": "A9",
+      "role": "READ",
+      "part_id": "sevseg1",
+      "label": "segment B",
+      "edges": [
+        [
+          0.0,
+          0
+        ]
+      ],
+      "samples": [],
+      "overflow_count": 0,
+      "min_interval_us": 0,
+      "interrupt_entries": 0
+    },
+    "A10": {
+      "pin": "A10",
+      "role": "READ",
+      "part_id": "sevseg1",
+      "label": "segment C",
+      "edges": [
+        [
+          0.0,
+          0
+        ],
+        [
+          3.900848,
+          1
+        ],
+        [
+          5.900232,
+          0
+        ]
+      ],
+      "samples": [],
+      "overflow_count": 0,
+      "min_interval_us": 0,
+      "interrupt_entries": 0
+    },
+    "A11": {
+      "pin": "A11",
+      "role": "READ",
+      "part_id": "sevseg1",
+      "label": "segment D",
+      "edges": [
+        [
+          0.0,
+          0
+        ],
+        [
+          1.901464,
+          1
+        ],
+        [
+          5.900232,
+          0
+        ],
+        [
+          7.899624,
+          1
+        ]
+      ],
+      "samples": [],
+      "overflow_count": 0,
+      "min_interval_us": 0,
+      "interrupt_entries": 0
+    },
+    "A12": {
+      "pin": "A12",
+      "role": "READ",
+      "part_id": "sevseg1",
+      "label": "segment E",
+      "edges": [
+        [
+          0.0,
+          0
+        ]
+      ],
+      "samples": [],
+      "overflow_count": 0,
+      "min_interval_us": 0,
+      "interrupt_entries": 0
+    },
+    "A13": {
+      "pin": "A13",
+      "role": "READ",
+      "part_id": "sevseg1",
+      "label": "segment F",
+      "edges": [
+        [
+          0.0,
+          0
+        ]
+      ],
+      "samples": [],
+      "overflow_count": 0,
+      "min_interval_us": 0,
+      "interrupt_entries": 0
+    },
+    "A14": {
+      "pin": "A14",
+      "role": "READ",
+      "part_id": "sevseg1",
+      "label": "segment G",
+      "edges": [
+        [
+          0.0,
+          1
+        ],
+        [
+          1.901464,
+          0
+        ],
+        [
+          5.900232,
+          1
+        ],
+        [
+          7.899624,
+          0
+        ]
+      ],
+      "samples": [],
+      "overflow_count": 0,
+      "min_interval_us": 0,
+      "interrupt_entries": 0
+    }
+  },
+  "presses": [],
+  "timed_from_reset": true,
+  "notes": ""
+}

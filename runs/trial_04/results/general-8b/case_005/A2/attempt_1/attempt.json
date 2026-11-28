@@ -1,0 +1,140 @@
+{
+  "condition": "A2",
+  "attempt": 1,
+  "of": 5,
+  "passed": true,
+  "checks_passed": 4,
+  "checks_total": 4,
+  "checks": [
+    [
+      {
+        "part": "led1",
+        "kind": "level",
+        "wanted": 1,
+        "got": 1,
+        "ok": true,
+        "detail": "A8=1"
+      }
+    ],
+    [
+      {
+        "part": "led1",
+        "kind": "level",
+        "wanted": 0,
+        "got": 0,
+        "ok": true,
+        "detail": "A8=0"
+      }
+    ],
+    [
+      {
+        "part": "led1",
+        "kind": "level",
+        "wanted": 1,
+        "got": 1,
+        "ok": true,
+        "detail": "A8=1"
+      }
+    ],
+    [
+      {
+        "part": "led1",
+        "kind": "level",
+        "wanted": 0,
+        "got": 0,
+        "ok": true,
+        "detail": "A8=0"
+      }
+    ]
+  ],
+  "grader_notes": [],
+  "repeats_disagreed": false,
+  "scenario": "",
+  "inputs_applied": [
+    {
+      "press": "k1",
+      "at": 2.503
+    },
+    {
+      "press": "k1",
+      "at": 6.542
+    },
+    {
+      "press": "k1",
+      "at": 11.379
+    }
+  ],
+  "trace": {
+    "case_id": 5,
+    "duration_s": 14.0,
+    "pins": {
+      "36": {
+        "pin": "36",
+        "role": "RESET",
+        "part_id": "mega",
+        "label": "reset line",
+        "edges": [],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "33": {
+        "pin": "33",
+        "role": "PRESS",
+        "part_id": "k1",
+        "label": "press line",
+        "edges": [],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A8": {
+        "pin": "A8",
+        "role": "READ",
+        "part_id": "led1",
+        "label": "A",
+        "edges": [
+          [
+            0.0,
+            1
+          ],
+          [
+            2.503532,
+            0
+          ],
+          [
+            6.542192,
+            1
+          ],
+          [
+            11.379568,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      }
+    },
+    "presses": [
+      [
+        2.503,
+        "D33 PRESS"
+      ],
+      [
+        6.542,
+        "D33 PRESS"
+      ],
+      [
+        11.379,
+        "D33 PRESS"
+      ]
+    ],
+    "timed_from_reset": true,
+    "notes": ""
+  },
+  "camera": null
+}

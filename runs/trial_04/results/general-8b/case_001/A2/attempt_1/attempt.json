@@ -1,0 +1,155 @@
+{
+  "condition": "A2",
+  "attempt": 1,
+  "of": 5,
+  "passed": true,
+  "checks_passed": 4,
+  "checks_total": 4,
+  "checks": [
+    [
+      {
+        "part": "led1",
+        "kind": "level",
+        "wanted": 0,
+        "got": 0,
+        "ok": true,
+        "detail": "A8=0"
+      },
+      {
+        "part": "led2",
+        "kind": "level",
+        "wanted": 0,
+        "got": 0,
+        "ok": true,
+        "detail": "A9=0"
+      }
+    ],
+    [
+      {
+        "part": "led1",
+        "kind": "level",
+        "wanted": 1,
+        "got": 1,
+        "ok": true,
+        "detail": "A8=1"
+      },
+      {
+        "part": "led2",
+        "kind": "level",
+        "wanted": 0,
+        "got": 0,
+        "ok": true,
+        "detail": "A9=0"
+      }
+    ],
+    [
+      {
+        "part": "led1",
+        "kind": "level",
+        "wanted": 1,
+        "got": 1,
+        "ok": true,
+        "detail": "A8=1"
+      },
+      {
+        "part": "led2",
+        "kind": "level",
+        "wanted": 1,
+        "got": 1,
+        "ok": true,
+        "detail": "A9=1"
+      }
+    ],
+    [
+      {
+        "part": "led1",
+        "kind": "level",
+        "wanted": 0,
+        "got": 0,
+        "ok": true,
+        "detail": "A8=0"
+      },
+      {
+        "part": "led2",
+        "kind": "level",
+        "wanted": 0,
+        "got": 0,
+        "ok": true,
+        "detail": "A9=0"
+      }
+    ]
+  ],
+  "grader_notes": [],
+  "repeats_disagreed": false,
+  "scenario": "",
+  "inputs_applied": [],
+  "trace": {
+    "case_id": 1,
+    "duration_s": 22.0,
+    "pins": {
+      "36": {
+        "pin": "36",
+        "role": "RESET",
+        "part_id": "mega",
+        "label": "reset line",
+        "edges": [],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A8": {
+        "pin": "A8",
+        "role": "READ",
+        "part_id": "led1",
+        "label": "A",
+        "edges": [
+          [
+            0.0,
+            0
+          ],
+          [
+            4.900156,
+            1
+          ],
+          [
+            14.896516,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A9": {
+        "pin": "A9",
+        "role": "READ",
+        "part_id": "led2",
+        "label": "A",
+        "edges": [
+          [
+            0.0,
+            0
+          ],
+          [
+            9.898336,
+            1
+          ],
+          [
+            14.896516,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      }
+    },
+    "presses": [],
+    "timed_from_reset": true,
+    "notes": ""
+  },
+  "camera": null
+}

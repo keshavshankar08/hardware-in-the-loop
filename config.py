@@ -4,20 +4,24 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DATASET = ROOT / "data" / "EmbedBench.json"
-RESULTS = ROOT / "results"
-LOGS = ROOT / "logs"
-WORKSPACE = ROOT / "logs" / "workspace"
+
+# Change this identifier for each new experimental trial.
+TRIAL = "trial_04"
+
+RESULTS = ROOT / "runs" / TRIAL / "results"
+LOGS = ROOT / "runs" / TRIAL / "logs"
+WORKSPACE = LOGS / "workspace"
 FIRMWARE = ROOT / "firmware" / "sampler"
 
 
 # Runs the model's code. Named in the prompt, so it stays a Mega.
 DEVICE_FQBN = "arduino:avr:mega"
 # Does the probing. Any board; an Uno is enough for small circuits.
-SAMPLER_FQBN = "arduino:avr:uno"
+SAMPLER_FQBN = "arduino:avr:mega"
 
 # Matched by USB serial number, never by port order. Read these off the Boards page.
-DEVICE_SERIAL = "955363338303517160A1"
-SAMPLER_SERIAL = "55632313838351B0B1E1"
+DEVICE_SERIAL = "14533303731351F08191"
+SAMPLER_SERIAL = "955363338303517160A1"
 
 SAMPLER_BAUD = 500000
 # Time for the sampler to boot after opening the port resets it.
@@ -94,7 +98,7 @@ CAMERA_PROBE_LIMIT = 6
 ANALYSIS_WIDTH = 640
 BLUR_KERNEL = 3
 # Per-pixel intensity change counted as an event, above sensor grain.
-TEMPORAL_CONTRAST_THRESHOLD = 50
+TEMPORAL_CONTRAST_THRESHOLD = 25 #original 50
 BLOCK_SIZE = 16
 # Fraction of the busiest block that must change to count as an event.
 BLOCK_CHANGE_FRACTION = 0.15

@@ -1,0 +1,45 @@
+{
+  "case_id": 20,
+  "mode": "keep",
+  "assignments": [
+    {
+      "part_id": "servo1",
+      "kind": "servo",
+      "component_pin": "PWM",
+      "board_pin": "2",
+      "original_pin": "2"
+    }
+  ],
+  "wires": [
+    {
+      "a": "mega:2",
+      "b": "servo1:PWM"
+    },
+    {
+      "a": "mega:5V",
+      "b": "servo1:V+"
+    },
+    {
+      "a": "mega:GND.1",
+      "b": "servo1:GND"
+    }
+  ],
+  "probes": [
+    {
+      "sampler_pin": "36",
+      "role": "RESET",
+      "part_id": "mega",
+      "node": "mega:RESET",
+      "channel": 0,
+      "label": "reset line"
+    },
+    {
+      "sampler_pin": "30",
+      "role": "PULSE",
+      "part_id": "servo1",
+      "node": "mega:2",
+      "channel": 0,
+      "label": "control pulse"
+    }
+  ]
+}

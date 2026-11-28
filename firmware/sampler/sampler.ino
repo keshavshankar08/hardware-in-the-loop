@@ -185,7 +185,9 @@ static void applyRole(Channel& channel) {
       channel.portReg = portInputRegister(digitalPinToPort(channel.pin));
       channel.bitMask = digitalPinToBitMask(channel.pin);
       channel.lastLevel = digitalRead(channel.pin);
-      enablePinChange(channel.pin);
+      // Pin-change interrupts are enabled in handleGo, not here. Enabled at CONFIG,
+      // a device already toggling its outputs floods this board while the host is
+      // still sending STIM/ARM/GO, and the serial bytes are dropped.
       break;
     case R_PULSE:
     case R_DUTY:
@@ -269,7 +271,6 @@ static void handleArm(char* arguments) {
     channels[i].lastReported = -1;
     if (channels[i].role == R_READ) {
       channels[i].lastLevel = digitalRead(channels[i].pin);
-      enablePinChange(channels[i].pin);
     }
   }
   ringHead = ringTail = 0;
@@ -387,6 +388,12 @@ static void handleGo() {
   ringTail = 0;
   isrEntries = 0;
   floodStopped = false;
+  // Start watching pins only now, after every command has been received. Masks
+  // left over from earlier runs are cleared so only this run's READ pins fire.
+  PCICR = 0;
+  PCMSK0 = 0;
+  PCMSK1 = 0;
+  PCMSK2 = 0;
   for (uint8_t i = 0; i < channelCount; i++) {
     Channel& channel = channels[i];
     if (channel.role != R_READ) continue;
@@ -394,6 +401,7 @@ static void handleGo() {
     channel.edgeCount = 0;
     channel.lastEdgeUs = 0;
     channel.minIntervalUs = 0;
+    enablePinChange(channel.pin);
   }
   interrupts();
 

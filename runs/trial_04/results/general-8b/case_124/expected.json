@@ -1,0 +1,82 @@
+{
+  "seconds": 17,
+  "notes": "Seven-segment display via a 74HC595, two buttons and an LED. btn1 increments 0-9 with wrap, btn2 decrements with wrap, the LED is on for even numbers. The task text says the LED is off at power-on, but also that it is on for even numbers; EmbedBench's own test note resolves this as on, and the reference sketch lights it, so the initial check expects on. The benchmark presses three times within about two seconds; presses here are spaced 2 s apart, with a 4 s gap between the btn1 and btn2 groups so input jitter cannot reorder a check, and held 400 ms because the reference debounce is 150 ms.",
+  "inputs": [
+    {
+      "press": "btn1",
+      "at": 2,
+      "hold_ms": 400
+    },
+    {
+      "press": "btn1",
+      "at": 4,
+      "hold_ms": 400
+    },
+    {
+      "press": "btn1",
+      "at": 6,
+      "hold_ms": 400
+    },
+    {
+      "press": "btn2",
+      "at": 10,
+      "hold_ms": 400
+    },
+    {
+      "press": "btn2",
+      "at": 12,
+      "hold_ms": 400
+    },
+    {
+      "press": "btn2",
+      "at": 14,
+      "hold_ms": 400
+    }
+  ],
+  "checks": [
+    {
+      "at": 1.0,
+      "expect": {
+        "sevseg1": [
+          "digit",
+          "0"
+        ],
+        "led1": [
+          "level",
+          1
+        ]
+      },
+      "prose": "Initialization: display shows 0; 0 is even so the LED is on."
+    },
+    {
+      "after": 2,
+      "plus": 1.0,
+      "expect": {
+        "sevseg1": [
+          "digit",
+          "3"
+        ],
+        "led1": [
+          "level",
+          0
+        ]
+      },
+      "prose": "After three btn1 increments: display shows 3, odd, LED off."
+    },
+    {
+      "after": 5,
+      "plus": 1.0,
+      "expect": {
+        "sevseg1": [
+          "digit",
+          "0"
+        ],
+        "led1": [
+          "level",
+          1
+        ]
+      },
+      "prose": "After three btn2 decrements: display shows 0, even, LED on."
+    }
+  ]
+}

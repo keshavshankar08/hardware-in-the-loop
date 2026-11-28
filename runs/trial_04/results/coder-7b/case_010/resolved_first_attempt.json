@@ -1,0 +1,109 @@
+{
+  "seconds": 14,
+  "inputs": [
+    {
+      "analog": "pot1",
+      "at": 1.503,
+      "value": 256
+    },
+    {
+      "press": "btn1",
+      "at": 4.542
+    },
+    {
+      "analog": "pot1",
+      "at": 8.379,
+      "value": 1023
+    }
+  ],
+  "checks": [
+    {
+      "at": 1.0,
+      "expect": {
+        "bargraph1": [
+          "bars",
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "prose": "Initial: all LEDs off."
+    },
+    {
+      "after": 0,
+      "plus": 1.5,
+      "expect": {
+        "bargraph1": [
+          "bars",
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ]
+        ]
+      },
+      "prose": "Pot low: two LEDs lit from the A10 end, A1 (first bar) off."
+    },
+    {
+      "after": 1,
+      "plus": 1.0,
+      "expect": {
+        "bargraph1": [
+          "bars",
+          [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "prose": "After button press: order reversed, two LEDs from the A1 end, A10 (last bar) off."
+    },
+    {
+      "after": 2,
+      "plus": 3.0,
+      "expect": {
+        "bargraph1": [
+          "bars",
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "prose": "Pot at maximum: all LEDs on regardless of order."
+    }
+  ],
+  "scenario": ""
+}

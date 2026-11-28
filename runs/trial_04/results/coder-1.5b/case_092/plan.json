@@ -1,0 +1,95 @@
+{
+  "case_id": 92,
+  "mode": "keep",
+  "assignments": [
+    {
+      "part_id": "led1",
+      "kind": "led",
+      "component_pin": "A",
+      "board_pin": "2",
+      "original_pin": "2"
+    },
+    {
+      "part_id": "pot1",
+      "kind": "slide-potentiometer",
+      "component_pin": "SIG",
+      "board_pin": "A3",
+      "original_pin": "A3"
+    },
+    {
+      "part_id": "pot2",
+      "kind": "slide-potentiometer",
+      "component_pin": "SIG",
+      "board_pin": "A4",
+      "original_pin": "A4"
+    }
+  ],
+  "wires": [
+    {
+      "a": "mega:GND.1",
+      "b": "led1:C"
+    },
+    {
+      "a": "led1:A",
+      "b": "mega:2"
+    },
+    {
+      "a": "pot1:GND",
+      "b": "mega:GND.1"
+    },
+    {
+      "a": "pot1:VCC",
+      "b": "mega:5V"
+    },
+    {
+      "a": "pot1:SIG",
+      "b": "mega:A3"
+    },
+    {
+      "a": "pot2:GND",
+      "b": "mega:GND.1"
+    },
+    {
+      "a": "pot2:VCC",
+      "b": "mega:5V"
+    },
+    {
+      "a": "pot2:SIG",
+      "b": "mega:A4"
+    }
+  ],
+  "probes": [
+    {
+      "sampler_pin": "36",
+      "role": "RESET",
+      "part_id": "mega",
+      "node": "mega:RESET",
+      "channel": 0,
+      "label": "reset line"
+    },
+    {
+      "sampler_pin": "22",
+      "role": "DUTY",
+      "part_id": "led1",
+      "node": "mega:2",
+      "channel": 0,
+      "label": "A"
+    },
+    {
+      "sampler_pin": "44",
+      "role": "ANALOG",
+      "part_id": "pot1",
+      "node": "mega:A3",
+      "channel": 0,
+      "label": "wiper"
+    },
+    {
+      "sampler_pin": "45",
+      "role": "ANALOG",
+      "part_id": "pot2",
+      "node": "mega:A4",
+      "channel": 0,
+      "label": "wiper"
+    }
+  ]
+}

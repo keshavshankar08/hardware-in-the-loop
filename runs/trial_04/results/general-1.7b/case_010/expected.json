@@ -1,0 +1,109 @@
+{
+  "seconds": 14,
+  "notes": "Ten LEDs, a slide potentiometer and a button. The pot sets how many LEDs are lit; the button reverses which end they light from. Bars are indexed A1 (pin 2) first to A10 (pin 11) last. The prose tests only say 'first LED off' / 'last LED off'; those hold with bar index 0 = A1 under the reference sketch. The low pot value is 256 (0.25) rather than the prose 0.2, because 0.2 x 1023 = 205 sits exactly on the 1-to-2 LED boundary of map(v, 0, 1023, 0, 10); 256 is mid-band and gives two LEDs for any common rounding.",
+  "inputs": [
+    {
+      "analog": "pot1",
+      "at": 2,
+      "value": 256
+    },
+    {
+      "press": "btn1",
+      "at": 5
+    },
+    {
+      "analog": "pot1",
+      "at": 8,
+      "value": 1023
+    }
+  ],
+  "checks": [
+    {
+      "at": 1.0,
+      "expect": {
+        "bargraph1": [
+          "bars",
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "prose": "Initial: all LEDs off."
+    },
+    {
+      "after": 0,
+      "plus": 1.5,
+      "expect": {
+        "bargraph1": [
+          "bars",
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ]
+        ]
+      },
+      "prose": "Pot low: two LEDs lit from the A10 end, A1 (first bar) off."
+    },
+    {
+      "after": 1,
+      "plus": 1.0,
+      "expect": {
+        "bargraph1": [
+          "bars",
+          [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "prose": "After button press: order reversed, two LEDs from the A1 end, A10 (last bar) off."
+    },
+    {
+      "after": 2,
+      "plus": 3.0,
+      "expect": {
+        "bargraph1": [
+          "bars",
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "prose": "Pot at maximum: all LEDs on regardless of order."
+    }
+  ]
+}

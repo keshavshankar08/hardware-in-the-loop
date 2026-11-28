@@ -1,0 +1,72 @@
+{
+  "A0": {
+    "status": "build_failed",
+    "build_attempts": 3,
+    "behaviour_attempts": 0,
+    "checks_passed": 0,
+    "checks_total": 0,
+    "category": "build_failure",
+    "prompt_tokens": 5462,
+    "reply_tokens": 9865,
+    "repeated_sketches": 0,
+    "seconds": 127.6,
+    "note": "the first generation did not compile and A0 does not repair",
+    "finished": "2026-11-27 14:01:37"
+  },
+  "A1": {
+    "status": "build_failed",
+    "build_attempts": 3,
+    "behaviour_attempts": 0,
+    "checks_passed": 0,
+    "checks_total": 0,
+    "category": "build_failure",
+    "prompt_tokens": 5462,
+    "reply_tokens": 9865,
+    "repeated_sketches": 0,
+    "seconds": 127.6,
+    "note": "the model produced no code block",
+    "finished": "2026-11-27 14:01:37"
+  },
+  "A2": {
+    "status": "build_failed",
+    "build_attempts": 3,
+    "behaviour_attempts": 0,
+    "checks_passed": 0,
+    "checks_total": 0,
+    "category": "build_failure",
+    "prompt_tokens": 5462,
+    "reply_tokens": 9865,
+    "repeated_sketches": 0,
+    "seconds": 127.6,
+    "note": "the model produced no code block",
+    "finished": "2026-11-27 14:01:37"
+  },
+  "A3": {
+    "status": "build_failed",
+    "build_attempts": 3,
+    "behaviour_attempts": 0,
+    "checks_passed": 0,
+    "checks_total": 0,
+    "category": "build_failure",
+    "prompt_tokens": 5462,
+    "reply_tokens": 9865,
+    "repeated_sketches": 0,
+    "seconds": 127.6,
+    "note": "the model produced no code block",
+    "finished": "2026-11-27 14:01:37"
+  },
+  "A4": {
+    "status": "build_failed",
+    "build_attempts": 3,
+    "behaviour_attempts": 0,
+    "checks_passed": 0,
+    "checks_total": 0,
+    "category": "build_failure",
+    "prompt_tokens": 5462,
+    "reply_tokens": 9865,
+    "repeated_sketches": 0,
+    "seconds": 127.6,
+    "note": "the model produced no code block",
+    "finished": "2026-11-27 14:01:37"
+  }
+}

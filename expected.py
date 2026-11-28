@@ -46,7 +46,18 @@ CASES = {
              "prose": "16: both off. Both turn off together at fifteen seconds."},
         ],
     },
-
+        8: {
+        "seconds": 7,
+        "inputs": [],
+        "checks": [
+            {"at": 0.5, "expect": {"bargraph1": ("bars", [0,1,0,1,0,1,0,1,0,1])},
+             "prose": "Initially, LEDs 2, 4, 6, 8, 10 are on."},
+            {"at": 3, "expect": {"bargraph1": ("bars", [1,0,1,0,1,0,1,0,1,0])},
+             "prose": "After 2 seconds, LEDs 1, 3, 5, 7, 9 are on."},
+            {"at": 5, "expect": {"bargraph1": ("bars", [0,1,0,1,0,1,0,1,0,1])},
+             "prose": "After 4 seconds, the original pattern returns."},
+        ],
+    },
     5: {
         "seconds": 14,
         # Three presses, spaced wide enough that a 2 s hold requirement is met
@@ -65,6 +76,95 @@ CASES = {
              "prose": "led1 on, k1 pressed twice. Second press turns it on."},
             {"after": 2, "plus": 1, "expect": {"led1": ("level", 0)},
              "prose": "Third press turns it off, continuing the toggle."},
+        ],
+    },
+    11: {
+    "seconds": 8,
+    "inputs": [],
+    "checks": [
+        {"at": 0.5, "expect": {"sevseg1": ("digit", "0")},
+         "prose": "Display 0 during the first two seconds."},
+
+        {"at": 2.5, "expect": {"sevseg1": ("digit", "A")},
+         "prose": "Display A during the next two seconds."},
+
+        {"at": 4.5, "expect": {"sevseg1": ("digit", "P")},
+         "prose": "Display P during the final two seconds."},
+
+        {"at": 6.5, "expect": {"sevseg1": ("digit", "0")},
+         "prose": "Repeat the sequence, starting with 0."},
+    ],
+    },
+    12: {
+    "seconds": 20,
+    "inputs": [
+        {"press": "btn1", "at": 3},
+        {"press": "btn1", "at": 7},
+        {"press": "btn1", "at": 11},
+        {"press": "btn1", "at": 15},
+    ],
+    "checks": [
+        {"at": 1, "expect": {"sevseg1": ("digit", "0")},
+         "prose": "Display starts at 0 before any button press."},
+
+        {"after": 0, "plus": 1, "expect": {"sevseg1": ("digit", "3")},
+         "prose": "First press increments by 3: display shows 3."},
+
+        {"after": 1, "plus": 1, "expect": {"sevseg1": ("digit", "6")},
+         "prose": "Second press increments by 3: display shows 6."},
+
+        {"after": 2, "plus": 1, "expect": {"sevseg1": ("digit", "9")},
+         "prose": "Third press increments by 3: display shows 9."},
+
+        {"after": 3, "plus": 1, "expect": {"sevseg1": ("digit", "2")},
+         "prose": "Fourth press increments by 3 and wraps: (9+3)%10 = 2."},
+    ],
+    },
+    20: {
+    "seconds": 16,
+    "inputs": [],
+    "checks": [
+        {"at": 1.0, "expect": {"servo1": ("angle", 0)},
+         "prose": "Servo starts at 0 degrees."},
+        {"at": 3.0, "expect": {"servo1": ("angle", 10)},
+         "prose": "After first 2s hold, moved to 10 degrees."},
+        {"at": 5.0, "expect": {"servo1": ("angle", 20)},
+         "prose": "After second 2s hold, moved to 20 degrees."},
+        {"at": 9.0, "expect": {"servo1": ("angle", 40)},
+         "prose": "Continuing sweep at 40 degrees."},
+        {"at": 15.0, "expect": {"servo1": ("angle", 70)},
+         "prose": "Later in sweep at 70 degrees, confirms ongoing increments."},
+    ], 
+    },
+        21: {
+        "seconds": 14,
+        "inputs": [],
+        "checks": [
+            {"at": 1.0, "expect": {
+                "servo1": ("angle", 0),
+                "servo2": ("angle", 0),
+                "servo3": ("angle", 0)},
+             "prose": "All servos at 0 degrees during initialization hold."},
+            {"at": 3.0, "expect": {
+                "servo1": ("angle", 0),
+                "servo2": ("angle", 45),
+                "servo3": ("angle", 90)},
+             "prose": "Sequence step 2: servo1=0, servo2=45, servo3=90."},
+            {"at": 5.0, "expect": {
+                "servo1": ("angle", 45),
+                "servo2": ("angle", 90),
+                "servo3": ("angle", 135)},
+             "prose": "Sequence step 3: servo1=45, servo2=90, servo3=135."},
+            {"at": 7.0, "expect": {
+                "servo1": ("angle", 90),
+                "servo2": ("angle", 135),
+                "servo3": ("angle", 180)},
+             "prose": "Sequence step 4: servo1=90, servo2=135, servo3=180."},
+            {"at": 9.0, "expect": {
+                "servo1": ("angle", 135),
+                "servo2": ("angle", 180),
+                "servo3": ("angle", 0)},
+             "prose": "Sequence step 5: servo1=135, servo2=180, servo3 wraps to 0."},
         ],
     },
 
@@ -94,18 +194,6 @@ CASES = {
                 ],
             },
             {
-                "name": "pot1 below pot2",
-                "inputs": [
-                    {"analog": "pot1", "at": 2, "value": 250},
-                    {"analog": "pot2", "at": 2, "value": 900},
-                ],
-                "checks": [
-                    {"after": 1, "plus": 1.5,
-                     "expect": {"led1": ("duty", 0, 20)},
-                     "prose": "pot1 below pot2: the LED stays off."},
-                ],
-            },
-            {
                 "name": "pot1 part way above pot2",
                 "inputs": [
                     {"analog": "pot1", "at": 2, "value": 760},
@@ -118,6 +206,175 @@ CASES = {
                               "a proportional brightness, not full."},
                 ],
             },
+            {
+                "name": "pot1 below pot2",
+                "inputs": [
+                    {"analog": "pot1", "at": 2, "value": 250},
+                    {"analog": "pot2", "at": 2, "value": 900},
+                ],
+                "checks": [
+                    {"after": 1, "plus": 1.5,
+                     "expect": {"led1": ("duty", 0, 20)},
+                     "prose": "pot1 below pot2: the LED stays off."},
+                ],
+            },
+        ],
+    },
+    35: {
+        "seconds": 14,
+        "notes": (
+            "Slide potentiometer mapped to 0-99 displayed on two seven-segment "
+            "displays via daisy-chained 74HC595 shift registers. sevseg1 shows "
+            "the tens digit, sevseg2 shows the units digit. Three pot values "
+            "are tested in a single run: minimum (00), maximum (99), and a mid "
+            "value (47)."
+        ),
+        "inputs": [
+            {"analog": "pot1", "at": 2, "value": 0},
+            {"analog": "pot1", "at": 6, "value": 1023},
+            {"analog": "pot1", "at": 10, "value": 483},
+        ],
+        "checks": [
+            {"after": 0, "plus": 1.5,
+             "expect": {"sevseg1": ("digit", "0"), "sevseg2": ("digit", "0")},
+             "prose": "Pot at minimum: both displays show 0, reading 00."},
+            {"after": 1, "plus": 1.5,
+             "expect": {"sevseg1": ("digit", "9"), "sevseg2": ("digit", "9")},
+             "prose": "Pot at maximum: both displays show 9, reading 99."},
+            {"after": 2, "plus": 1.5,
+             "expect": {"sevseg1": ("digit", "4"), "sevseg2": ("digit", "6")},
+             "prose": "Pot at mid-range (~483/1023): displays show 46."},
+        ],
+    },
+    77: {
+        "seconds": 18,
+        "notes": (
+            "Button press increments a counter 0-9 displayed on a seven-segment "
+            "display via a 74HC595 shift register. Two servos move to 0 degrees "
+            "when the counter is even and 90 degrees when odd. Three presses are "
+            "tested: 0->1 (odd, 90), 1->2 (even, 0), 2->3 (odd, 90)."
+        ),
+        "inputs": [
+            {"press": "btn1", "at": 3, "hold_ms": 400},
+            {"press": "btn1", "at": 7, "hold_ms": 400},
+            {"press": "btn1", "at": 11, "hold_ms": 400},
+        ],
+        "checks": [
+            {"at": 1,
+             "expect": {"sevseg1": ("digit", "0"),
+                        "servo1": ("angle", 0), "servo2": ("angle", 0)},
+             "prose": "Init: display shows 0, both servos at 0 degrees (even)."},
+            {"after": 0, "plus": 1.5,
+             "expect": {"sevseg1": ("digit", "1"),
+                        "servo1": ("angle", 90), "servo2": ("angle", 90)},
+             "prose": "First press: display shows 1, servos move to 90 degrees (odd)."},
+            {"after": 1, "plus": 1.5,
+             "expect": {"sevseg1": ("digit", "2"),
+                        "servo1": ("angle", 0), "servo2": ("angle", 0)},
+             "prose": "Second press: display shows 2, servos return to 0 degrees (even)."},
+            {"after": 2, "plus": 1.5,
+             "expect": {"sevseg1": ("digit", "3"),
+                        "servo1": ("angle", 90), "servo2": ("angle", 90)},
+             "prose": "Third press: display shows 3, servos move to 90 degrees (odd)."},
+        ],
+    },
+    90: {
+        "seconds": 30,
+        "notes": (
+            "Three LEDs and two servos in a synchronized pattern. "
+            "Phase 1: LED1 on while servo1 sweeps 0 to 180 degrees in 30-degree "
+            "steps (2 s each). Phase 2: LED2 on while servo2 sweeps 180 to 0 "
+            "degrees in 30-degree steps (2 s each). Phase 3: LED3 on for 2 s. "
+            "Servos reset and the cycle repeats."
+        ),
+        "inputs": [],
+        "checks": [
+            {"at": 0.7,
+             "expect": {"led1": ("level", 1),
+                        "led2": ("level", 0),
+                        "led3": ("level", 0),
+                        "servo1": ("angle", 0),
+                        "servo2": ("angle", 180)},
+             "prose": "Phase 1 start: LED1 on, servo1 at 0 degrees, servo2 still at 180."},
+            {"at": 13.0,
+             "expect": {"led1": ("level", 0),
+                        "led2": ("level", 1),
+                        "led3": ("level", 0),
+                        "servo1": ("angle", 180),
+                        "servo2": ("angle", 180)},
+             "prose": "Phase 2 start: servo1 reached 180, LED2 on as servo2 begins sweep down."},
+            {"at": 24.5,
+             "expect": {"led1": ("level", 0),
+                        "led2": ("level", 0),
+                        "led3": ("level", 1),
+                        "servo1": ("angle", 180),
+                        "servo2": ("angle", 0)},
+             "prose": "Phase 3: both sweeps done, LED3 on for 2 seconds."},
+        ],
+    },
+    10: {
+        "seconds": 14,
+        "notes": (
+            "Ten LEDs, a slide potentiometer and a button. The pot sets how many "
+            "LEDs are lit; the button reverses which end they light from. Bars are "
+            "indexed A1 (pin 2) first to A10 (pin 11) last. The prose tests only "
+            "say 'first LED off' / 'last LED off'; those hold with bar index 0 = A1 "
+            "under the reference sketch. The low pot value is 256 (0.25) rather "
+            "than the prose 0.2, because 0.2 x 1023 = 205 sits exactly on the "
+            "1-to-2 LED boundary of map(v, 0, 1023, 0, 10); 256 is mid-band and "
+            "gives two LEDs for any common rounding."
+        ),
+        "inputs": [
+            {"analog": "pot1", "at": 2, "value": 256},
+            {"press": "btn1", "at": 5},
+            {"analog": "pot1", "at": 8, "value": 1023},
+        ],
+        "checks": [
+            {"at": 1.0,
+             "expect": {"bargraph1": ("bars", [0,0,0,0,0,0,0,0,0,0])},
+             "prose": "Initial: all LEDs off."},
+            {"after": 0, "plus": 1.5,
+             "expect": {"bargraph1": ("bars", [0,0,0,0,0,0,0,0,1,1])},
+             "prose": "Pot low: two LEDs lit from the A10 end, A1 (first bar) off."},
+            {"after": 1, "plus": 1.0,
+             "expect": {"bargraph1": ("bars", [1,1,0,0,0,0,0,0,0,0])},
+             "prose": "After button press: order reversed, two LEDs from the A1 end, A10 (last bar) off."},
+            {"after": 2, "plus": 3.0,
+             "expect": {"bargraph1": ("bars", [1,1,1,1,1,1,1,1,1,1])},
+             "prose": "Pot at maximum: all LEDs on regardless of order."},
+        ],
+    },
+    124: {
+        "seconds": 17,
+        "notes": (
+            "Seven-segment display via a 74HC595, two buttons and an LED. btn1 "
+            "increments 0-9 with wrap, btn2 decrements with wrap, the LED is on "
+            "for even numbers. The task text says the LED is off at power-on, but "
+            "also that it is on for even numbers; EmbedBench's own test note "
+            "resolves this as on, and the reference sketch lights it, so the "
+            "initial check expects on. The benchmark presses three times within "
+            "about two seconds; presses here are spaced 2 s apart, with a 4 s gap "
+            "between the btn1 and btn2 groups so input jitter cannot reorder a "
+            "check, and held 400 ms because the reference debounce is 150 ms."
+        ),
+        "inputs": [
+            {"press": "btn1", "at": 2, "hold_ms": 400},
+            {"press": "btn1", "at": 4, "hold_ms": 400},
+            {"press": "btn1", "at": 6, "hold_ms": 400},
+            {"press": "btn2", "at": 10, "hold_ms": 400},
+            {"press": "btn2", "at": 12, "hold_ms": 400},
+            {"press": "btn2", "at": 14, "hold_ms": 400},
+        ],
+        "checks": [
+            {"at": 1.0,
+             "expect": {"sevseg1": ("digit", "0"), "led1": ("level", 1)},
+             "prose": "Initialization: display shows 0; 0 is even so the LED is on."},
+            {"after": 2, "plus": 1.0,
+             "expect": {"sevseg1": ("digit", "3"), "led1": ("level", 0)},
+             "prose": "After three btn1 increments: display shows 3, odd, LED off."},
+            {"after": 5, "plus": 1.0,
+             "expect": {"sevseg1": ("digit", "0"), "led1": ("level", 1)},
+             "prose": "After three btn2 decrements: display shows 0, even, LED on."},
         ],
     },
 }

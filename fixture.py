@@ -227,7 +227,11 @@ def _roles_from_expected(case_id: int) -> dict[str, str]:
     if entry is None:
         return {}
     roles: dict[str, str] = {}
-    for check in entry.get("checks", []):
+    all_checks = entry.get("checks", [])
+    if not all_checks:
+        for scenario in entry.get("scenarios", []):
+            all_checks.extend(scenario.get("checks", []))
+    for check in all_checks:
         for part_id, spec in check.get("expect", {}).items():
             role = ROLE_FOR_CHECK.get(spec[0])
             if role:

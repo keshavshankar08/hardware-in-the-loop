@@ -1,0 +1,147 @@
+{
+  "case_id": 92,
+  "duration_s": 16.0,
+  "pins": {
+    "36": {
+      "pin": "36",
+      "role": "RESET",
+      "part_id": "mega",
+      "label": "reset line",
+      "edges": [],
+      "samples": [],
+      "overflow_count": 0,
+      "min_interval_us": 0,
+      "interrupt_entries": 0
+    },
+    "22": {
+      "pin": "22",
+      "role": "DUTY",
+      "part_id": "led1",
+      "label": "A",
+      "edges": [],
+      "samples": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.6,
+          82.0
+        ],
+        [
+          1.8,
+          178.0
+        ],
+        [
+          2.0,
+          217.0
+        ],
+        [
+          2.2,
+          235.0
+        ],
+        [
+          2.4,
+          244.0
+        ],
+        [
+          2.6,
+          249.0
+        ],
+        [
+          3.6,
+          255.0
+        ],
+        [
+          7.4,
+          248.0
+        ],
+        [
+          7.6,
+          215.0
+        ],
+        [
+          7.8,
+          202.0
+        ],
+        [
+          8.0,
+          194.0
+        ],
+        [
+          8.6,
+          189.0
+        ],
+        [
+          12.2,
+          130.0
+        ],
+        [
+          12.4,
+          93.0
+        ],
+        [
+          12.6,
+          76.0
+        ],
+        [
+          12.8,
+          0.0
+        ]
+      ],
+      "overflow_count": 0,
+      "min_interval_us": 0,
+      "interrupt_entries": 0
+    },
+    "44": {
+      "pin": "44",
+      "role": "ANALOG",
+      "part_id": "pot1",
+      "label": "wiper",
+      "edges": [],
+      "samples": [],
+      "overflow_count": 0,
+      "min_interval_us": 0,
+      "interrupt_entries": 0
+    },
+    "45": {
+      "pin": "45",
+      "role": "ANALOG",
+      "part_id": "pot2",
+      "label": "wiper",
+      "edges": [],
+      "samples": [],
+      "overflow_count": 0,
+      "min_interval_us": 0,
+      "interrupt_entries": 0
+    }
+  },
+  "presses": [
+    [
+      1.503,
+      "D44 ANALOG"
+    ],
+    [
+      2.005,
+      "D45 ANALOG"
+    ],
+    [
+      7.379,
+      "D44 ANALOG"
+    ],
+    [
+      7.879,
+      "D45 ANALOG"
+    ],
+    [
+      12.058,
+      "D44 ANALOG"
+    ],
+    [
+      12.558,
+      "D45 ANALOG"
+    ]
+  ],
+  "timed_from_reset": true,
+  "notes": ""
+}

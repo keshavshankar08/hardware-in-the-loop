@@ -1,0 +1,46 @@
+{
+  "case_id": 11,
+  "checks": [
+    [
+      {
+        "part_id": "sevseg1",
+        "kind": "digit",
+        "wanted": "0",
+        "got": "0",
+        "ok": true,
+        "detail": "segments ABCDEF"
+      }
+    ],
+    [
+      {
+        "part_id": "sevseg1",
+        "kind": "digit",
+        "wanted": "A",
+        "got": "A",
+        "ok": true,
+        "detail": "segments ABCEFG"
+      }
+    ],
+    [
+      {
+        "part_id": "sevseg1",
+        "kind": "digit",
+        "wanted": "P",
+        "got": "P",
+        "ok": true,
+        "detail": "segments ABEFG"
+      }
+    ],
+    [
+      {
+        "part_id": "sevseg1",
+        "kind": "digit",
+        "wanted": "0",
+        "got": "0",
+        "ok": true,
+        "detail": "segments ABCDEF"
+      }
+    ]
+  ],
+  "notes": []
+}

@@ -1,0 +1,225 @@
+{
+  "condition": "A1",
+  "attempt": 1,
+  "of": 1,
+  "passed": false,
+  "checks_passed": 1,
+  "checks_total": 4,
+  "trace": {
+    "case_id": 10,
+    "duration_s": 14.0,
+    "pins": {
+      "36": {
+        "pin": "36",
+        "role": "RESET",
+        "part_id": "mega",
+        "label": "reset line",
+        "edges": [],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A8": {
+        "pin": "A8",
+        "role": "READ",
+        "part_id": "bargraph1",
+        "label": "A1",
+        "edges": [
+          [
+            0.0,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A9": {
+        "pin": "A9",
+        "role": "READ",
+        "part_id": "bargraph1",
+        "label": "A2",
+        "edges": [
+          [
+            0.0,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A10": {
+        "pin": "A10",
+        "role": "READ",
+        "part_id": "bargraph1",
+        "label": "A3",
+        "edges": [
+          [
+            0.0,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A11": {
+        "pin": "A11",
+        "role": "READ",
+        "part_id": "bargraph1",
+        "label": "A4",
+        "edges": [
+          [
+            0.0,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A12": {
+        "pin": "A12",
+        "role": "READ",
+        "part_id": "bargraph1",
+        "label": "A5",
+        "edges": [
+          [
+            0.0,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A13": {
+        "pin": "A13",
+        "role": "READ",
+        "part_id": "bargraph1",
+        "label": "A6",
+        "edges": [
+          [
+            0.0,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A14": {
+        "pin": "A14",
+        "role": "READ",
+        "part_id": "bargraph1",
+        "label": "A7",
+        "edges": [
+          [
+            0.0,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A15": {
+        "pin": "A15",
+        "role": "READ",
+        "part_id": "bargraph1",
+        "label": "A8",
+        "edges": [
+          [
+            0.0,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "53": {
+        "pin": "53",
+        "role": "READ",
+        "part_id": "bargraph1",
+        "label": "A9",
+        "edges": [
+          [
+            0.0,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "52": {
+        "pin": "52",
+        "role": "READ",
+        "part_id": "bargraph1",
+        "label": "A10",
+        "edges": [
+          [
+            0.0,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "44": {
+        "pin": "44",
+        "role": "ANALOG",
+        "part_id": "pot1",
+        "label": "wiper",
+        "edges": [],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "33": {
+        "pin": "33",
+        "role": "PRESS",
+        "part_id": "btn1",
+        "label": "press line",
+        "edges": [],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      }
+    },
+    "presses": [
+      [
+        1.503,
+        "D44 ANALOG"
+      ],
+      [
+        4.542,
+        "D33 PRESS"
+      ],
+      [
+        8.379,
+        "D44 ANALOG"
+      ]
+    ],
+    "timed_from_reset": true,
+    "notes": ""
+  },
+  "shared_with": "A0",
+  "note": "the same gate sketch was observed once and shared"
+}

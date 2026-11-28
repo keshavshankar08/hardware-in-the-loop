@@ -1,0 +1,85 @@
+{
+  "seconds": 30,
+  "notes": "Three LEDs and two servos in a synchronized pattern. Phase 1: LED1 on while servo1 sweeps 0 to 180 degrees in 30-degree steps (2 s each). Phase 2: LED2 on while servo2 sweeps 180 to 0 degrees in 30-degree steps (2 s each). Phase 3: LED3 on for 2 s. Servos reset and the cycle repeats.",
+  "inputs": [],
+  "checks": [
+    {
+      "at": 0.7,
+      "expect": {
+        "led1": [
+          "level",
+          1
+        ],
+        "led2": [
+          "level",
+          0
+        ],
+        "led3": [
+          "level",
+          0
+        ],
+        "servo1": [
+          "angle",
+          0
+        ],
+        "servo2": [
+          "angle",
+          180
+        ]
+      },
+      "prose": "Phase 1 start: LED1 on, servo1 at 0 degrees, servo2 still at 180."
+    },
+    {
+      "at": 13.0,
+      "expect": {
+        "led1": [
+          "level",
+          0
+        ],
+        "led2": [
+          "level",
+          1
+        ],
+        "led3": [
+          "level",
+          0
+        ],
+        "servo1": [
+          "angle",
+          180
+        ],
+        "servo2": [
+          "angle",
+          180
+        ]
+      },
+      "prose": "Phase 2 start: servo1 reached 180, LED2 on as servo2 begins sweep down."
+    },
+    {
+      "at": 24.5,
+      "expect": {
+        "led1": [
+          "level",
+          0
+        ],
+        "led2": [
+          "level",
+          0
+        ],
+        "led3": [
+          "level",
+          1
+        ],
+        "servo1": [
+          "angle",
+          180
+        ],
+        "servo2": [
+          "angle",
+          0
+        ]
+      },
+      "prose": "Phase 3: both sweeps done, LED3 on for 2 seconds."
+    }
+  ]
+}

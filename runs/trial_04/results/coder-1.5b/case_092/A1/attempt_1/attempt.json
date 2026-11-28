@@ -1,0 +1,93 @@
+{
+  "condition": "A1",
+  "attempt": 1,
+  "of": 1,
+  "passed": false,
+  "checks_passed": 1,
+  "checks_total": 3,
+  "trace": {
+    "case_id": 92,
+    "duration_s": 16.0,
+    "pins": {
+      "36": {
+        "pin": "36",
+        "role": "RESET",
+        "part_id": "mega",
+        "label": "reset line",
+        "edges": [],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "22": {
+        "pin": "22",
+        "role": "DUTY",
+        "part_id": "led1",
+        "label": "A",
+        "edges": [],
+        "samples": [
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "44": {
+        "pin": "44",
+        "role": "ANALOG",
+        "part_id": "pot1",
+        "label": "wiper",
+        "edges": [],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "45": {
+        "pin": "45",
+        "role": "ANALOG",
+        "part_id": "pot2",
+        "label": "wiper",
+        "edges": [],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      }
+    },
+    "presses": [
+      [
+        1.503,
+        "D44 ANALOG"
+      ],
+      [
+        2.007,
+        "D45 ANALOG"
+      ],
+      [
+        7.379,
+        "D44 ANALOG"
+      ],
+      [
+        7.879,
+        "D45 ANALOG"
+      ],
+      [
+        12.058,
+        "D44 ANALOG"
+      ],
+      [
+        12.558,
+        "D45 ANALOG"
+      ]
+    ],
+    "timed_from_reset": true,
+    "notes": ""
+  },
+  "shared_with": "A0",
+  "note": "the same gate sketch was observed once and shared"
+}

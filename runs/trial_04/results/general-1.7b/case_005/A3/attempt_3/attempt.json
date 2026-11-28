@@ -1,0 +1,334 @@
+{
+  "condition": "A3",
+  "attempt": 3,
+  "of": 5,
+  "passed": true,
+  "checks_passed": 4,
+  "checks_total": 4,
+  "checks": [
+    [
+      {
+        "part": "led1",
+        "kind": "level",
+        "wanted": 1,
+        "got": 1,
+        "ok": true,
+        "detail": "A8=1"
+      }
+    ],
+    [
+      {
+        "part": "led1",
+        "kind": "level",
+        "wanted": 0,
+        "got": 0,
+        "ok": true,
+        "detail": "A8=0"
+      }
+    ],
+    [
+      {
+        "part": "led1",
+        "kind": "level",
+        "wanted": 1,
+        "got": 1,
+        "ok": true,
+        "detail": "A8=1"
+      }
+    ],
+    [
+      {
+        "part": "led1",
+        "kind": "level",
+        "wanted": 0,
+        "got": 0,
+        "ok": true,
+        "detail": "A8=0"
+      }
+    ]
+  ],
+  "grader_notes": [],
+  "repeats_disagreed": false,
+  "scenario": "",
+  "inputs_applied": [
+    {
+      "press": "k1",
+      "at": 2.715
+    },
+    {
+      "press": "k1",
+      "at": 6.857
+    },
+    {
+      "press": "k1",
+      "at": 10.613
+    }
+  ],
+  "trace": {
+    "case_id": 5,
+    "duration_s": 14.0,
+    "pins": {
+      "36": {
+        "pin": "36",
+        "role": "RESET",
+        "part_id": "mega",
+        "label": "reset line",
+        "edges": [],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "33": {
+        "pin": "33",
+        "role": "PRESS",
+        "part_id": "k1",
+        "label": "press line",
+        "edges": [],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A8": {
+        "pin": "A8",
+        "role": "READ",
+        "part_id": "led1",
+        "label": "A",
+        "edges": [
+          [
+            0.0,
+            1
+          ],
+          [
+            2.72558,
+            0
+          ],
+          [
+            2.7356,
+            1
+          ],
+          [
+            2.745628,
+            0
+          ],
+          [
+            2.755652,
+            1
+          ],
+          [
+            2.765676,
+            0
+          ],
+          [
+            2.775696,
+            1
+          ],
+          [
+            2.785716,
+            0
+          ],
+          [
+            2.79574,
+            1
+          ],
+          [
+            2.80576,
+            0
+          ],
+          [
+            2.815784,
+            1
+          ],
+          [
+            2.825804,
+            0
+          ],
+          [
+            2.835824,
+            1
+          ],
+          [
+            2.845844,
+            0
+          ],
+          [
+            2.855864,
+            1
+          ],
+          [
+            2.865888,
+            0
+          ],
+          [
+            6.867672,
+            1
+          ],
+          [
+            6.877692,
+            0
+          ],
+          [
+            6.887712,
+            1
+          ],
+          [
+            6.897736,
+            0
+          ],
+          [
+            6.907756,
+            1
+          ],
+          [
+            6.91778,
+            0
+          ],
+          [
+            6.927796,
+            1
+          ],
+          [
+            6.937816,
+            0
+          ],
+          [
+            6.947836,
+            1
+          ],
+          [
+            6.957864,
+            0
+          ],
+          [
+            6.967888,
+            1
+          ],
+          [
+            6.977912,
+            0
+          ],
+          [
+            6.987932,
+            1
+          ],
+          [
+            6.997948,
+            0
+          ],
+          [
+            7.007972,
+            1
+          ],
+          [
+            10.623692,
+            0
+          ],
+          [
+            10.633712,
+            1
+          ],
+          [
+            10.643732,
+            0
+          ],
+          [
+            10.653752,
+            1
+          ],
+          [
+            10.663772,
+            0
+          ],
+          [
+            10.673796,
+            1
+          ],
+          [
+            10.68382,
+            0
+          ],
+          [
+            10.69384,
+            1
+          ],
+          [
+            10.70386,
+            0
+          ],
+          [
+            10.71388,
+            1
+          ],
+          [
+            10.723904,
+            0
+          ],
+          [
+            10.733924,
+            1
+          ],
+          [
+            10.743944,
+            0
+          ],
+          [
+            10.753964,
+            1
+          ],
+          [
+            10.763984,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      }
+    },
+    "presses": [
+      [
+        2.715,
+        "D33 PRESS"
+      ],
+      [
+        6.857,
+        "D33 PRESS"
+      ],
+      [
+        10.613,
+        "D33 PRESS"
+      ]
+    ],
+    "timed_from_reset": true,
+    "notes": ""
+  },
+  "camera": {
+    "vlm_model": "mlx-community/Qwen3-VL-4B-Instruct-4bit",
+    "available": true,
+    "raw_caption": "t=0.0s: led1 lit green; k1 not visible\nt=3.0s: led1 lit green; k1 not visible\nt=7.1s: led1 lit green; k1 not visible\nt=10.9s: led1 lit green; k1 not visible",
+    "events": [
+      {
+        "time_s": 2.986,
+        "brightened": 0,
+        "darkened": 311
+      },
+      {
+        "time_s": 7.149,
+        "brightened": 0,
+        "darkened": 33
+      },
+      {
+        "time_s": 10.908,
+        "brightened": 0,
+        "darkened": 309
+      }
+    ],
+    "montage": "/Users/neil/hardware-in-the-loop-new/runs/trial_04/results/general-1.7b/case_005/A3/attempt_3/frames/montage.jpg",
+    "prompt_tokens": 1273,
+    "reply_tokens": 69,
+    "seconds": 6.09,
+    "note": ""
+  }
+}

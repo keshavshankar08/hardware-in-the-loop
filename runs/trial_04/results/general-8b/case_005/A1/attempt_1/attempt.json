@@ -1,0 +1,82 @@
+{
+  "condition": "A1",
+  "attempt": 1,
+  "of": 1,
+  "passed": true,
+  "checks_passed": 4,
+  "checks_total": 4,
+  "trace": {
+    "case_id": 5,
+    "duration_s": 14.0,
+    "pins": {
+      "36": {
+        "pin": "36",
+        "role": "RESET",
+        "part_id": "mega",
+        "label": "reset line",
+        "edges": [],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "33": {
+        "pin": "33",
+        "role": "PRESS",
+        "part_id": "k1",
+        "label": "press line",
+        "edges": [],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A8": {
+        "pin": "A8",
+        "role": "READ",
+        "part_id": "led1",
+        "label": "A",
+        "edges": [
+          [
+            0.0,
+            1
+          ],
+          [
+            2.502976,
+            0
+          ],
+          [
+            6.541636,
+            1
+          ],
+          [
+            11.379012,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      }
+    },
+    "presses": [
+      [
+        2.503,
+        "D33 PRESS"
+      ],
+      [
+        6.542,
+        "D33 PRESS"
+      ],
+      [
+        11.379,
+        "D33 PRESS"
+      ]
+    ],
+    "timed_from_reset": true,
+    "notes": ""
+  },
+  "shared_with": "A0",
+  "note": "the same gate sketch was observed once and shared"
+}

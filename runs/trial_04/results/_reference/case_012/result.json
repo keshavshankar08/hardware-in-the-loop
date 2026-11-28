@@ -1,0 +1,56 @@
+{
+  "case_id": 12,
+  "checks": [
+    [
+      {
+        "part_id": "sevseg1",
+        "kind": "digit",
+        "wanted": "0",
+        "got": "0",
+        "ok": true,
+        "detail": "segments ABCDEF"
+      }
+    ],
+    [
+      {
+        "part_id": "sevseg1",
+        "kind": "digit",
+        "wanted": "3",
+        "got": "3",
+        "ok": true,
+        "detail": "segments ABCDG"
+      }
+    ],
+    [
+      {
+        "part_id": "sevseg1",
+        "kind": "digit",
+        "wanted": "6",
+        "got": "6",
+        "ok": true,
+        "detail": "segments ACDEFG"
+      }
+    ],
+    [
+      {
+        "part_id": "sevseg1",
+        "kind": "digit",
+        "wanted": "9",
+        "got": "9",
+        "ok": true,
+        "detail": "segments ABCDFG"
+      }
+    ],
+    [
+      {
+        "part_id": "sevseg1",
+        "kind": "digit",
+        "wanted": "2",
+        "got": "2",
+        "ok": true,
+        "detail": "segments ABDEG"
+      }
+    ]
+  ],
+  "notes": []
+}

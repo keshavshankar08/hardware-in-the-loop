@@ -1,0 +1,236 @@
+{
+  "condition": "A4",
+  "attempt": 1,
+  "of": 5,
+  "passed": true,
+  "checks_passed": 3,
+  "checks_total": 3,
+  "checks": [
+    [
+      {
+        "part": "led1",
+        "kind": "duty",
+        "wanted": 255,
+        "got": 252.0,
+        "ok": true,
+        "detail": "D22 duty=252/255"
+      }
+    ],
+    [
+      {
+        "part": "led1",
+        "kind": "duty",
+        "wanted": 190,
+        "got": 191.0,
+        "ok": true,
+        "detail": "D22 duty=191/255"
+      }
+    ],
+    [
+      {
+        "part": "led1",
+        "kind": "duty",
+        "wanted": 0,
+        "got": 0.0,
+        "ok": true,
+        "detail": "D22 duty=0/255"
+      }
+    ]
+  ],
+  "grader_notes": [],
+  "repeats_disagreed": false,
+  "scenario": "",
+  "inputs_applied": [
+    {
+      "analog": "pot1",
+      "at": 1.503,
+      "value": 1023
+    },
+    {
+      "analog": "pot2",
+      "at": 2.003,
+      "value": 0
+    },
+    {
+      "analog": "pot1",
+      "at": 7.379,
+      "value": 760
+    },
+    {
+      "analog": "pot2",
+      "at": 7.879,
+      "value": 200
+    },
+    {
+      "analog": "pot1",
+      "at": 12.058,
+      "value": 250
+    },
+    {
+      "analog": "pot2",
+      "at": 12.558,
+      "value": 900
+    }
+  ],
+  "trace": {
+    "case_id": 92,
+    "duration_s": 16.0,
+    "pins": {
+      "36": {
+        "pin": "36",
+        "role": "RESET",
+        "part_id": "mega",
+        "label": "reset line",
+        "edges": [],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "22": {
+        "pin": "22",
+        "role": "DUTY",
+        "part_id": "led1",
+        "label": "A",
+        "edges": [],
+        "samples": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.6,
+            70.0
+          ],
+          [
+            1.8,
+            162.0
+          ],
+          [
+            2.0,
+            214.0
+          ],
+          [
+            2.2,
+            234.0
+          ],
+          [
+            2.4,
+            244.0
+          ],
+          [
+            2.801,
+            252.0
+          ],
+          [
+            7.601,
+            221.0
+          ],
+          [
+            7.801,
+            202.0
+          ],
+          [
+            8.001,
+            196.0
+          ],
+          [
+            8.201,
+            191.0
+          ],
+          [
+            12.201,
+            144.0
+          ],
+          [
+            12.401,
+            93.0
+          ],
+          [
+            12.601,
+            77.0
+          ],
+          [
+            12.801,
+            0.0
+          ]
+        ],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "44": {
+        "pin": "44",
+        "role": "ANALOG",
+        "part_id": "pot1",
+        "label": "wiper",
+        "edges": [],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "45": {
+        "pin": "45",
+        "role": "ANALOG",
+        "part_id": "pot2",
+        "label": "wiper",
+        "edges": [],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      }
+    },
+    "presses": [
+      [
+        1.503,
+        "D44 ANALOG"
+      ],
+      [
+        2.005,
+        "D45 ANALOG"
+      ],
+      [
+        7.379,
+        "D44 ANALOG"
+      ],
+      [
+        7.879,
+        "D45 ANALOG"
+      ],
+      [
+        12.059,
+        "D44 ANALOG"
+      ],
+      [
+        12.558,
+        "D45 ANALOG"
+      ]
+    ],
+    "timed_from_reset": true,
+    "notes": ""
+  },
+  "camera": {
+    "vlm_model": "mlx-community/Qwen3-VL-4B-Instruct-4bit",
+    "available": true,
+    "raw_caption": "t=0.0s: led1 not lit; pot1 not visible; pot2 not visible\nt=1.6s: led1 lit green; pot1 not visible; pot2 not visible\nt=12.8s: led1 lit green; pot1 not visible; pot2 not visible",
+    "events": [
+      {
+        "time_s": 1.64,
+        "brightened": 335,
+        "darkened": 0
+      },
+      {
+        "time_s": 12.762,
+        "brightened": 0,
+        "darkened": 380
+      }
+    ],
+    "montage": "/Users/neil/hardware-in-the-loop-new/runs/trial_04/results/general-8b/case_092/A4/attempt_1/frames/montage.jpg",
+    "prompt_tokens": 881,
+    "reply_tokens": 67,
+    "seconds": 4.44,
+    "note": ""
+  }
+}

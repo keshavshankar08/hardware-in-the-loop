@@ -1,0 +1,145 @@
+{
+  "condition": "A0",
+  "attempt": 1,
+  "of": 1,
+  "passed": false,
+  "checks_passed": 2,
+  "checks_total": 4,
+  "checks": [
+    [
+      {
+        "part": "led1",
+        "kind": "level",
+        "wanted": 1,
+        "got": 1,
+        "ok": true,
+        "detail": "A8=1"
+      }
+    ],
+    [
+      {
+        "part": "led1",
+        "kind": "level",
+        "wanted": 0,
+        "got": 0,
+        "ok": true,
+        "detail": "A8=0"
+      }
+    ],
+    [
+      {
+        "part": "led1",
+        "kind": "level",
+        "wanted": 1,
+        "got": 0,
+        "ok": false,
+        "detail": "A8=0"
+      }
+    ],
+    [
+      {
+        "part": "led1",
+        "kind": "level",
+        "wanted": 0,
+        "got": 1,
+        "ok": false,
+        "detail": "A8=1"
+      }
+    ]
+  ],
+  "grader_notes": [],
+  "repeats_disagreed": false,
+  "scenario": "",
+  "inputs_applied": [
+    {
+      "press": "k1",
+      "at": 2.503
+    },
+    {
+      "press": "k1",
+      "at": 6.542
+    },
+    {
+      "press": "k1",
+      "at": 11.379
+    }
+  ],
+  "trace": {
+    "case_id": 5,
+    "duration_s": 14.0,
+    "pins": {
+      "36": {
+        "pin": "36",
+        "role": "RESET",
+        "part_id": "mega",
+        "label": "reset line",
+        "edges": [],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "33": {
+        "pin": "33",
+        "role": "PRESS",
+        "part_id": "k1",
+        "label": "press line",
+        "edges": [],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A8": {
+        "pin": "A8",
+        "role": "READ",
+        "part_id": "led1",
+        "label": "A",
+        "edges": [
+          [
+            0.0,
+            1
+          ],
+          [
+            2.652036,
+            0
+          ],
+          [
+            6.690668,
+            1
+          ],
+          [
+            6.840632,
+            0
+          ],
+          [
+            11.528052,
+            1
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      }
+    },
+    "presses": [
+      [
+        2.503,
+        "D33 PRESS"
+      ],
+      [
+        6.542,
+        "D33 PRESS"
+      ],
+      [
+        11.379,
+        "D33 PRESS"
+      ]
+    ],
+    "timed_from_reset": true,
+    "notes": ""
+  },
+  "camera": null,
+  "feedback_sent": "The code built and was uploaded to the board, but the circuit did not behave as the task requires.\n\nNo observation of the circuit was available for this attempt.\n\nCompare that against what the task asks for and work out which part of your code produced it. Then give the complete corrected sketch.\nNote:\n1. Your previous sketch was wrong, so do not submit it again unchanged. Change the logic that produced the behaviour above.\n2. Your code should include void setup() and void loop() functions.\n3. Your code should in code block : ```arduino ```\n4. No extra libraries are needed; everything this circuit uses is built in.\n"
+}

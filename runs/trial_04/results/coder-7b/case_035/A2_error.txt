@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/Users/neil/hardware-in-the-loop-new/experiment.py", line 550, in run_case
+    outcome = self.run_condition(condition, case, plan, gate, out)
+  File "/Users/neil/hardware-in-the-loop-new/experiment.py", line 363, in run_condition
+    trace, camera = self._observe(condition, case, plan, entry, out, attempt, timing)
+                    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/neil/hardware-in-the-loop-new/experiment.py", line 246, in _observe
+    trace = sampler.run(plan, entry, on_start=recorder.start if recorder else None)
+  File "/Users/neil/hardware-in-the-loop-new/board.py", line 412, in run
+    self._expect_ok(command)
+    ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/neil/hardware-in-the-loop-new/board.py", line 381, in _expect_ok
+    raise BoardError(f"sampler rejected {sent!r}: {reply}")
+board.BoardError: sampler rejected 'STIM 1503 D44 ANALOG 0': ERR unknown ST3

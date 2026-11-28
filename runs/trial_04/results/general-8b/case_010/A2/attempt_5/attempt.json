@@ -1,0 +1,646 @@
+{
+  "condition": "A2",
+  "attempt": 5,
+  "of": 5,
+  "passed": false,
+  "checks_passed": 0,
+  "checks_total": 4,
+  "checks": [
+    [
+      {
+        "part": "bargraph1",
+        "kind": "bars",
+        "wanted": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "got": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "ok": false,
+        "detail": "pattern [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]"
+      }
+    ],
+    [
+      {
+        "part": "bargraph1",
+        "kind": "bars",
+        "wanted": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "got": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "ok": false,
+        "detail": "pattern [0, 0, 1, 1, 1, 1, 1, 1, 1, 1]"
+      }
+    ],
+    [
+      {
+        "part": "bargraph1",
+        "kind": "bars",
+        "wanted": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "got": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "ok": false,
+        "detail": "pattern [1, 1, 1, 1, 1, 1, 1, 1, 0, 0]"
+      }
+    ],
+    [
+      {
+        "part": "bargraph1",
+        "kind": "bars",
+        "wanted": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "got": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ok": false,
+        "detail": "pattern [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]"
+      }
+    ]
+  ],
+  "grader_notes": [],
+  "repeats_disagreed": false,
+  "scenario": "",
+  "inputs_applied": [
+    {
+      "analog": "pot1",
+      "at": 1.619,
+      "value": 256
+    },
+    {
+      "press": "btn1",
+      "at": 4.353
+    },
+    {
+      "analog": "pot1",
+      "at": 8.411,
+      "value": 1023
+    }
+  ],
+  "trace": {
+    "case_id": 10,
+    "duration_s": 14.0,
+    "pins": {
+      "36": {
+        "pin": "36",
+        "role": "RESET",
+        "part_id": "mega",
+        "label": "reset line",
+        "edges": [],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A8": {
+        "pin": "A8",
+        "role": "READ",
+        "part_id": "bargraph1",
+        "label": "A1",
+        "edges": [
+          [
+            0.0,
+            1
+          ],
+          [
+            1.744772,
+            0
+          ],
+          [
+            4.36526,
+            1
+          ],
+          [
+            10.476456,
+            0
+          ],
+          [
+            10.486692,
+            1
+          ],
+          [
+            10.496928,
+            0
+          ],
+          [
+            10.507164,
+            1
+          ],
+          [
+            10.5174,
+            0
+          ],
+          [
+            10.527636,
+            1
+          ],
+          [
+            10.558344,
+            0
+          ],
+          [
+            10.56858,
+            1
+          ],
+          [
+            10.57882,
+            0
+          ],
+          [
+            10.589056,
+            1
+          ],
+          [
+            10.599292,
+            0
+          ],
+          [
+            10.609528,
+            1
+          ],
+          [
+            10.619764,
+            0
+          ],
+          [
+            10.63,
+            1
+          ],
+          [
+            10.640236,
+            0
+          ],
+          [
+            10.650472,
+            1
+          ],
+          [
+            10.660708,
+            0
+          ],
+          [
+            10.670944,
+            1
+          ],
+          [
+            10.68118,
+            0
+          ],
+          [
+            10.691416,
+            1
+          ],
+          [
+            10.701652,
+            0
+          ],
+          [
+            10.711888,
+            1
+          ],
+          [
+            10.722124,
+            0
+          ],
+          [
+            10.732364,
+            1
+          ],
+          [
+            10.7426,
+            0
+          ],
+          [
+            10.752836,
+            1
+          ],
+          [
+            10.763072,
+            0
+          ],
+          [
+            10.773308,
+            1
+          ],
+          [
+            10.783544,
+            0
+          ],
+          [
+            10.79378,
+            1
+          ],
+          [
+            10.804016,
+            0
+          ],
+          [
+            10.814252,
+            1
+          ],
+          [
+            10.824488,
+            0
+          ],
+          [
+            10.834724,
+            1
+          ],
+          [
+            10.84496,
+            0
+          ],
+          [
+            10.855196,
+            1
+          ],
+          [
+            10.865432,
+            0
+          ],
+          [
+            10.875668,
+            1
+          ],
+          [
+            10.885904,
+            0
+          ],
+          [
+            10.90638,
+            1
+          ],
+          [
+            10.916616,
+            0
+          ],
+          [
+            10.937088,
+            1
+          ],
+          [
+            10.947324,
+            0
+          ],
+          [
+            10.967796,
+            1
+          ],
+          [
+            10.978032,
+            0
+          ],
+          [
+            10.988268,
+            1
+          ],
+          [
+            10.998504,
+            0
+          ],
+          [
+            11.018976,
+            1
+          ],
+          [
+            11.029212,
+            0
+          ],
+          [
+            11.049684,
+            1
+          ],
+          [
+            11.059924,
+            0
+          ],
+          [
+            11.100868,
+            1
+          ],
+          [
+            11.111104,
+            0
+          ],
+          [
+            11.17252,
+            1
+          ],
+          [
+            11.182756,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A9": {
+        "pin": "A9",
+        "role": "READ",
+        "part_id": "bargraph1",
+        "label": "A2",
+        "edges": [
+          [
+            0.0,
+            1
+          ],
+          [
+            2.041632,
+            0
+          ],
+          [
+            4.36526,
+            1
+          ],
+          [
+            8.930792,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A10": {
+        "pin": "A10",
+        "role": "READ",
+        "part_id": "bargraph1",
+        "label": "A3",
+        "edges": [
+          [
+            0.0,
+            1
+          ],
+          [
+            8.746548,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A11": {
+        "pin": "A11",
+        "role": "READ",
+        "part_id": "bargraph1",
+        "label": "A4",
+        "edges": [
+          [
+            0.0,
+            1
+          ],
+          [
+            8.633956,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A12": {
+        "pin": "A12",
+        "role": "READ",
+        "part_id": "bargraph1",
+        "label": "A5",
+        "edges": [
+          [
+            0.0,
+            1
+          ],
+          [
+            8.562312,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A13": {
+        "pin": "A13",
+        "role": "READ",
+        "part_id": "bargraph1",
+        "label": "A6",
+        "edges": [
+          [
+            0.0,
+            1
+          ],
+          [
+            8.511104,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A14": {
+        "pin": "A14",
+        "role": "READ",
+        "part_id": "bargraph1",
+        "label": "A7",
+        "edges": [
+          [
+            0.0,
+            1
+          ],
+          [
+            8.470168,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A15": {
+        "pin": "A15",
+        "role": "READ",
+        "part_id": "bargraph1",
+        "label": "A8",
+        "edges": [
+          [
+            0.0,
+            1
+          ],
+          [
+            8.4292,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "53": {
+        "pin": "53",
+        "role": "READ",
+        "part_id": "bargraph1",
+        "label": "A9",
+        "edges": [
+          [
+            0.0,
+            1
+          ],
+          [
+            4.365316,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "52": {
+        "pin": "52",
+        "role": "READ",
+        "part_id": "bargraph1",
+        "label": "A10",
+        "edges": [
+          [
+            0.0,
+            1
+          ],
+          [
+            4.365316,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "44": {
+        "pin": "44",
+        "role": "ANALOG",
+        "part_id": "pot1",
+        "label": "wiper",
+        "edges": [],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "33": {
+        "pin": "33",
+        "role": "PRESS",
+        "part_id": "btn1",
+        "label": "press line",
+        "edges": [],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      }
+    },
+    "presses": [
+      [
+        1.619,
+        "D44 ANALOG"
+      ],
+      [
+        4.353,
+        "D33 PRESS"
+      ],
+      [
+        8.411,
+        "D44 ANALOG"
+      ]
+    ],
+    "timed_from_reset": true,
+    "notes": ""
+  },
+  "camera": null,
+  "feedback_sent": "The code built and was uploaded to the board, but the circuit did not behave as the task requires.\n\nMeasured electrical activity on the board:\n- bargraph1 A1: high 0.00-1.74s, low 1.74-4.37s, high 4.37-10.48s, low 10.48-10.49s, high 10.49-10.50s, low 10.50-10.51s, high 10.51-10.52s, low 10.52-10.53s, high 10.53-10.56s, low 10.56-10.57s, and 48 more changes\n- bargraph1 A2: high 0.00-2.04s, low 2.04-4.37s, high 4.37-8.93s, low 8.93-14.00s\n- bargraph1 A3: high 0.00-8.75s, low 8.75-14.00s\n- bargraph1 A4: high 0.00-8.63s, low 8.63-14.00s\n- bargraph1 A5: high 0.00-8.56s, low 8.56-14.00s\n- bargraph1 A6: high 0.00-8.51s, low 8.51-14.00s\n- bargraph1 A7: high 0.00-8.47s, low 8.47-14.00s\n- bargraph1 A8: high 0.00-8.43s, low 8.43-14.00s\n- bargraph1 A9: high 0.00-4.37s, low 4.37-14.00s\n- bargraph1 A10: high 0.00-4.37s, low 4.37-14.00s\n- inputs applied during the run: 1.62s D44 ANALOG, 4.35s D33 PRESS, 8.41s D44 ANALOG\n\nNote that your last reply repeated the previous sketch unchanged, so the circuit behaved exactly as before. A different approach is needed, not the same one again.\n\nCompare that against what the task asks for and work out which part of your code produced it. Then give the complete corrected sketch.\nNote:\n1. Your previous sketch was wrong, so do not submit it again unchanged. Change the logic that produced the behaviour above.\n2. Your code should include void setup() and void loop() functions.\n3. Your code should in code block : ```arduino ```\n4. No extra libraries are needed; everything this circuit uses is built in.\n"
+}

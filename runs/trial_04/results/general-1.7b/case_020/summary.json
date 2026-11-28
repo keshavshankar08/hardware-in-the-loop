@@ -1,0 +1,72 @@
+{
+  "A0": {
+    "status": "build_failed",
+    "build_attempts": 3,
+    "behaviour_attempts": 0,
+    "checks_passed": 0,
+    "checks_total": 0,
+    "category": "build_failure",
+    "prompt_tokens": 2414,
+    "reply_tokens": 1758,
+    "repeated_sketches": 0,
+    "seconds": 23.3,
+    "note": "the first generation did not compile and A0 does not repair",
+    "finished": "2026-11-23 11:40:50"
+  },
+  "A1": {
+    "status": "build_failed",
+    "build_attempts": 3,
+    "behaviour_attempts": 0,
+    "checks_passed": 0,
+    "checks_total": 0,
+    "category": "build_failure",
+    "prompt_tokens": 2414,
+    "reply_tokens": 1758,
+    "repeated_sketches": 0,
+    "seconds": 23.3,
+    "note": "the build budget ran out",
+    "finished": "2026-11-23 11:40:50"
+  },
+  "A2": {
+    "status": "build_failed",
+    "build_attempts": 3,
+    "behaviour_attempts": 0,
+    "checks_passed": 0,
+    "checks_total": 0,
+    "category": "build_failure",
+    "prompt_tokens": 2414,
+    "reply_tokens": 1758,
+    "repeated_sketches": 0,
+    "seconds": 23.3,
+    "note": "the build budget ran out",
+    "finished": "2026-11-23 11:40:50"
+  },
+  "A3": {
+    "status": "build_failed",
+    "build_attempts": 3,
+    "behaviour_attempts": 0,
+    "checks_passed": 0,
+    "checks_total": 0,
+    "category": "build_failure",
+    "prompt_tokens": 2414,
+    "reply_tokens": 1758,
+    "repeated_sketches": 0,
+    "seconds": 23.3,
+    "note": "the build budget ran out",
+    "finished": "2026-11-23 11:40:50"
+  },
+  "A4": {
+    "status": "build_failed",
+    "build_attempts": 3,
+    "behaviour_attempts": 0,
+    "checks_passed": 0,
+    "checks_total": 0,
+    "category": "build_failure",
+    "prompt_tokens": 2414,
+    "reply_tokens": 1758,
+    "repeated_sketches": 0,
+    "seconds": 23.3,
+    "note": "the build budget ran out",
+    "finished": "2026-11-23 11:40:50"
+  }
+}

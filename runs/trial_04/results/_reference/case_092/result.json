@@ -1,0 +1,36 @@
+{
+  "case_id": 92,
+  "checks": [
+    [
+      {
+        "part_id": "led1",
+        "kind": "duty",
+        "wanted": 255,
+        "got": 249.0,
+        "ok": true,
+        "detail": "D22 duty=249/255"
+      }
+    ],
+    [
+      {
+        "part_id": "led1",
+        "kind": "duty",
+        "wanted": 190,
+        "got": 189.0,
+        "ok": true,
+        "detail": "D22 duty=189/255"
+      }
+    ],
+    [
+      {
+        "part_id": "led1",
+        "kind": "duty",
+        "wanted": 0,
+        "got": 0.0,
+        "ok": true,
+        "detail": "D22 duty=0/255"
+      }
+    ]
+  ],
+  "notes": []
+}

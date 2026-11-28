@@ -1,0 +1,110 @@
+{
+  "case_id": 77,
+  "checks": [
+    [
+      {
+        "part_id": "sevseg1",
+        "kind": "digit",
+        "wanted": "0",
+        "got": "0",
+        "ok": true,
+        "detail": "segments ABCDEF"
+      },
+      {
+        "part_id": "servo1",
+        "kind": "angle",
+        "wanted": 0,
+        "got": null,
+        "ok": false,
+        "detail": "no control pulse present"
+      },
+      {
+        "part_id": "servo2",
+        "kind": "angle",
+        "wanted": 0,
+        "got": null,
+        "ok": false,
+        "detail": "no control pulse present"
+      }
+    ],
+    [
+      {
+        "part_id": "sevseg1",
+        "kind": "digit",
+        "wanted": "1",
+        "got": "1",
+        "ok": true,
+        "detail": "segments BC"
+      },
+      {
+        "part_id": "servo1",
+        "kind": "angle",
+        "wanted": 90,
+        "got": null,
+        "ok": false,
+        "detail": "no control pulse present"
+      },
+      {
+        "part_id": "servo2",
+        "kind": "angle",
+        "wanted": 90,
+        "got": null,
+        "ok": false,
+        "detail": "no control pulse present"
+      }
+    ],
+    [
+      {
+        "part_id": "sevseg1",
+        "kind": "digit",
+        "wanted": "2",
+        "got": "2",
+        "ok": true,
+        "detail": "segments ABDEG"
+      },
+      {
+        "part_id": "servo1",
+        "kind": "angle",
+        "wanted": 0,
+        "got": null,
+        "ok": false,
+        "detail": "no control pulse present"
+      },
+      {
+        "part_id": "servo2",
+        "kind": "angle",
+        "wanted": 0,
+        "got": null,
+        "ok": false,
+        "detail": "no control pulse present"
+      }
+    ],
+    [
+      {
+        "part_id": "sevseg1",
+        "kind": "digit",
+        "wanted": "3",
+        "got": "3",
+        "ok": true,
+        "detail": "segments ABCDG"
+      },
+      {
+        "part_id": "servo1",
+        "kind": "angle",
+        "wanted": 90,
+        "got": null,
+        "ok": false,
+        "detail": "no control pulse present"
+      },
+      {
+        "part_id": "servo2",
+        "kind": "angle",
+        "wanted": 90,
+        "got": null,
+        "ok": false,
+        "detail": "no control pulse present"
+      }
+    ]
+  ],
+  "notes": []
+}

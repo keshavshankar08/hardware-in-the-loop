@@ -1,0 +1,16 @@
+{
+  "A2": {
+    "status": "behaviour_failed",
+    "build_attempts": 1,
+    "behaviour_attempts": 5,
+    "checks_passed": 0,
+    "checks_total": 3,
+    "category": "wrong_value",
+    "prompt_tokens": 20270,
+    "reply_tokens": 4495,
+    "repeated_sketches": 3,
+    "seconds": 127.1,
+    "note": "",
+    "finished": "2026-11-22 12:40:40"
+  }
+}

@@ -1,0 +1,1132 @@
+{
+  "condition": "A2",
+  "attempt": 5,
+  "of": 5,
+  "passed": false,
+  "checks_passed": 0,
+  "checks_total": 3,
+  "checks": [
+    [
+      {
+        "part": "sevseg1",
+        "kind": "digit",
+        "wanted": "0",
+        "got": "8",
+        "ok": false,
+        "detail": "segments ABCDEFG"
+      },
+      {
+        "part": "led1",
+        "kind": "level",
+        "wanted": 1,
+        "got": 1,
+        "ok": true,
+        "detail": "A8=1"
+      }
+    ],
+    [
+      {
+        "part": "sevseg1",
+        "kind": "digit",
+        "wanted": "3",
+        "got": "8",
+        "ok": false,
+        "detail": "segments ABCDEFG"
+      },
+      {
+        "part": "led1",
+        "kind": "level",
+        "wanted": 0,
+        "got": 0,
+        "ok": true,
+        "detail": "A8=0"
+      }
+    ],
+    [
+      {
+        "part": "sevseg1",
+        "kind": "digit",
+        "wanted": "0",
+        "got": "8",
+        "ok": false,
+        "detail": "segments ABCDEFG"
+      },
+      {
+        "part": "led1",
+        "kind": "level",
+        "wanted": 1,
+        "got": 0,
+        "ok": false,
+        "detail": "A8=0"
+      }
+    ]
+  ],
+  "grader_notes": [],
+  "repeats_disagreed": false,
+  "scenario": "",
+  "inputs_applied": [
+    {
+      "press": "btn1",
+      "at": 1.619,
+      "hold_ms": 400
+    },
+    {
+      "press": "btn1",
+      "at": 3.353,
+      "hold_ms": 400
+    },
+    {
+      "press": "btn1",
+      "at": 6.411,
+      "hold_ms": 400
+    },
+    {
+      "press": "btn2",
+      "at": 10.737,
+      "hold_ms": 400
+    },
+    {
+      "press": "btn2",
+      "at": 11.684,
+      "hold_ms": 400
+    },
+    {
+      "press": "btn2",
+      "at": 14.674,
+      "hold_ms": 400
+    }
+  ],
+  "trace": {
+    "case_id": 124,
+    "duration_s": 17.0,
+    "pins": {
+      "36": {
+        "pin": "36",
+        "role": "RESET",
+        "part_id": "mega",
+        "label": "reset line",
+        "edges": [],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A8": {
+        "pin": "A8",
+        "role": "READ",
+        "part_id": "led1",
+        "label": "A",
+        "edges": [
+          [
+            0.0,
+            1
+          ],
+          [
+            1.618556,
+            0
+          ],
+          [
+            1.618736,
+            1
+          ],
+          [
+            1.618904,
+            0
+          ],
+          [
+            1.61908,
+            1
+          ],
+          [
+            1.619244,
+            0
+          ],
+          [
+            1.619412,
+            1
+          ],
+          [
+            1.619584,
+            0
+          ],
+          [
+            1.61976,
+            1
+          ],
+          [
+            1.619928,
+            0
+          ],
+          [
+            1.6201,
+            1
+          ],
+          [
+            1.620268,
+            0
+          ],
+          [
+            1.62044,
+            1
+          ],
+          [
+            1.620612,
+            0
+          ],
+          [
+            1.620788,
+            1
+          ],
+          [
+            1.620956,
+            0
+          ],
+          [
+            1.621124,
+            1
+          ],
+          [
+            1.621296,
+            0
+          ],
+          [
+            1.621464,
+            1
+          ],
+          [
+            1.621636,
+            0
+          ],
+          [
+            1.621812,
+            1
+          ],
+          [
+            1.62198,
+            0
+          ],
+          [
+            1.622152,
+            1
+          ],
+          [
+            1.62232,
+            0
+          ],
+          [
+            1.622492,
+            1
+          ],
+          [
+            1.62266,
+            0
+          ],
+          [
+            1.622836,
+            1
+          ],
+          [
+            1.623012,
+            0
+          ],
+          [
+            1.623176,
+            1
+          ],
+          [
+            1.623348,
+            0
+          ],
+          [
+            1.62352,
+            1
+          ],
+          [
+            1.623688,
+            0
+          ],
+          [
+            1.623864,
+            1
+          ],
+          [
+            1.624032,
+            0
+          ],
+          [
+            1.624204,
+            1
+          ],
+          [
+            1.624372,
+            0
+          ],
+          [
+            1.626256,
+            1
+          ],
+          [
+            1.627452,
+            0
+          ],
+          [
+            1.628816,
+            0
+          ],
+          [
+            1.630188,
+            0
+          ],
+          [
+            1.631384,
+            1
+          ],
+          [
+            1.63532,
+            0
+          ],
+          [
+            1.636516,
+            1
+          ],
+          [
+            1.639076,
+            0
+          ],
+          [
+            1.640448,
+            0
+          ],
+          [
+            1.641816,
+            0
+          ],
+          [
+            1.643012,
+            1
+          ],
+          [
+            1.644384,
+            1
+          ],
+          [
+            1.645748,
+            1
+          ],
+          [
+            1.647116,
+            1
+          ],
+          [
+            1.648488,
+            1
+          ],
+          [
+            1.64968,
+            0
+          ],
+          [
+            1.651048,
+            0
+          ],
+          [
+            1.65242,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 507,
+        "min_interval_us": 160,
+        "interrupt_entries": 708
+      },
+      "33": {
+        "pin": "33",
+        "role": "PRESS",
+        "part_id": "btn1",
+        "label": "press line",
+        "edges": [],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "34": {
+        "pin": "34",
+        "role": "PRESS",
+        "part_id": "btn2",
+        "label": "press line",
+        "edges": [],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A9": {
+        "pin": "A9",
+        "role": "READ",
+        "part_id": "sevseg1",
+        "label": "segment A",
+        "edges": [
+          [
+            0.0,
+            0
+          ],
+          [
+            1.618612,
+            1
+          ],
+          [
+            1.618784,
+            0
+          ],
+          [
+            1.619132,
+            1
+          ],
+          [
+            1.619296,
+            0
+          ],
+          [
+            1.620324,
+            1
+          ],
+          [
+            1.620492,
+            0
+          ],
+          [
+            1.620836,
+            1
+          ],
+          [
+            1.621008,
+            0
+          ],
+          [
+            1.622032,
+            1
+          ],
+          [
+            1.622204,
+            0
+          ],
+          [
+            1.622544,
+            1
+          ],
+          [
+            1.62272,
+            0
+          ],
+          [
+            1.623744,
+            1
+          ],
+          [
+            1.623916,
+            0
+          ],
+          [
+            1.624256,
+            1
+          ],
+          [
+            1.624428,
+            0
+          ],
+          [
+            1.634004,
+            1
+          ],
+          [
+            1.6535,
+            0
+          ],
+          [
+            1.654524,
+            1
+          ],
+          [
+            1.6564,
+            0
+          ],
+          [
+            1.661876,
+            1
+          ],
+          [
+            1.663756,
+            0
+          ],
+          [
+            1.665468,
+            0
+          ],
+          [
+            1.666488,
+            1
+          ],
+          [
+            1.668204,
+            1
+          ],
+          [
+            1.670084,
+            0
+          ],
+          [
+            1.675556,
+            1
+          ],
+          [
+            1.677268,
+            1
+          ],
+          [
+            1.679148,
+            0
+          ],
+          [
+            1.680172,
+            1
+          ],
+          [
+            1.682048,
+            0
+          ],
+          [
+            1.687524,
+            1
+          ],
+          [
+            1.689404,
+            0
+          ],
+          [
+            1.690432,
+            1
+          ],
+          [
+            1.692308,
+            0
+          ],
+          [
+            1.694024,
+            0
+          ],
+          [
+            1.697784,
+            1
+          ],
+          [
+            1.699496,
+            1
+          ],
+          [
+            1.701372,
+            0
+          ],
+          [
+            1.703092,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 204,
+        "min_interval_us": 164,
+        "interrupt_entries": 708
+      },
+      "A10": {
+        "pin": "A10",
+        "role": "READ",
+        "part_id": "sevseg1",
+        "label": "segment B",
+        "edges": [
+          [
+            0.0,
+            0
+          ],
+          [
+            1.618784,
+            1
+          ],
+          [
+            1.618956,
+            0
+          ],
+          [
+            1.619296,
+            1
+          ],
+          [
+            1.619464,
+            0
+          ],
+          [
+            1.620492,
+            1
+          ],
+          [
+            1.620668,
+            0
+          ],
+          [
+            1.621008,
+            1
+          ],
+          [
+            1.621176,
+            0
+          ],
+          [
+            1.622204,
+            1
+          ],
+          [
+            1.622372,
+            0
+          ],
+          [
+            1.62272,
+            1
+          ],
+          [
+            1.622888,
+            0
+          ],
+          [
+            1.623916,
+            1
+          ],
+          [
+            1.624084,
+            0
+          ],
+          [
+            1.624428,
+            1
+          ],
+          [
+            1.632632,
+            0
+          ],
+          [
+            1.637764,
+            0
+          ],
+          [
+            1.655372,
+            0
+          ],
+          [
+            1.65828,
+            0
+          ],
+          [
+            1.659992,
+            0
+          ],
+          [
+            1.667344,
+            0
+          ],
+          [
+            1.671964,
+            0
+          ],
+          [
+            1.673672,
+            0
+          ],
+          [
+            1.68102,
+            0
+          ],
+          [
+            1.683928,
+            0
+          ],
+          [
+            1.68564,
+            0
+          ],
+          [
+            1.69128,
+            0
+          ],
+          [
+            1.6959,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 204,
+        "min_interval_us": 160,
+        "interrupt_entries": 708
+      },
+      "A11": {
+        "pin": "A11",
+        "role": "READ",
+        "part_id": "sevseg1",
+        "label": "segment C",
+        "edges": [
+          [
+            0.0,
+            0
+          ],
+          [
+            1.618956,
+            1
+          ],
+          [
+            1.619132,
+            0
+          ],
+          [
+            1.619464,
+            1
+          ],
+          [
+            1.619644,
+            0
+          ],
+          [
+            1.620668,
+            1
+          ],
+          [
+            1.620836,
+            0
+          ],
+          [
+            1.621176,
+            1
+          ],
+          [
+            1.621348,
+            0
+          ],
+          [
+            1.622372,
+            1
+          ],
+          [
+            1.622544,
+            0
+          ],
+          [
+            1.622888,
+            1
+          ],
+          [
+            1.623064,
+            0
+          ],
+          [
+            1.624084,
+            1
+          ],
+          [
+            1.624256,
+            0
+          ],
+          [
+            1.657256,
+            0
+          ],
+          [
+            1.669228,
+            0
+          ],
+          [
+            1.682904,
+            0
+          ],
+          [
+            1.693168,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 204,
+        "min_interval_us": 164,
+        "interrupt_entries": 708
+      },
+      "A12": {
+        "pin": "A12",
+        "role": "READ",
+        "part_id": "sevseg1",
+        "label": "segment D",
+        "edges": [
+          [
+            0.0,
+            0
+          ],
+          [
+            1.619132,
+            1
+          ],
+          [
+            1.619296,
+            0
+          ],
+          [
+            1.619644,
+            1
+          ],
+          [
+            1.619812,
+            0
+          ],
+          [
+            1.620836,
+            1
+          ],
+          [
+            1.621008,
+            0
+          ],
+          [
+            1.621348,
+            1
+          ],
+          [
+            1.62152,
+            0
+          ],
+          [
+            1.622544,
+            1
+          ],
+          [
+            1.62272,
+            0
+          ],
+          [
+            1.623064,
+            1
+          ],
+          [
+            1.623228,
+            0
+          ],
+          [
+            1.624256,
+            1
+          ],
+          [
+            1.624428,
+            0
+          ],
+          [
+            1.62494,
+            0
+          ],
+          [
+            1.659136,
+            0
+          ],
+          [
+            1.671108,
+            0
+          ],
+          [
+            1.67282,
+            0
+          ],
+          [
+            1.684788,
+            0
+          ],
+          [
+            1.695044,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 203,
+        "min_interval_us": 164,
+        "interrupt_entries": 708
+      },
+      "A13": {
+        "pin": "A13",
+        "role": "READ",
+        "part_id": "sevseg1",
+        "label": "segment E",
+        "edges": [
+          [
+            0.0,
+            0
+          ],
+          [
+            1.619296,
+            1
+          ],
+          [
+            1.619464,
+            0
+          ],
+          [
+            1.619812,
+            1
+          ],
+          [
+            1.61998,
+            0
+          ],
+          [
+            1.621008,
+            1
+          ],
+          [
+            1.621176,
+            0
+          ],
+          [
+            1.62152,
+            1
+          ],
+          [
+            1.621696,
+            0
+          ],
+          [
+            1.62272,
+            1
+          ],
+          [
+            1.622888,
+            0
+          ],
+          [
+            1.623228,
+            1
+          ],
+          [
+            1.6234,
+            0
+          ],
+          [
+            1.624428,
+            1
+          ],
+          [
+            1.66102,
+            0
+          ],
+          [
+            1.674696,
+            0
+          ],
+          [
+            1.676408,
+            0
+          ],
+          [
+            1.686668,
+            0
+          ],
+          [
+            1.696928,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 202,
+        "min_interval_us": 160,
+        "interrupt_entries": 708
+      },
+      "A14": {
+        "pin": "A14",
+        "role": "READ",
+        "part_id": "sevseg1",
+        "label": "segment F",
+        "edges": [
+          [
+            0.0,
+            0
+          ],
+          [
+            1.619464,
+            1
+          ],
+          [
+            1.619644,
+            0
+          ],
+          [
+            1.61998,
+            1
+          ],
+          [
+            1.620152,
+            0
+          ],
+          [
+            1.621176,
+            1
+          ],
+          [
+            1.621348,
+            0
+          ],
+          [
+            1.621696,
+            1
+          ],
+          [
+            1.621864,
+            0
+          ],
+          [
+            1.622888,
+            1
+          ],
+          [
+            1.623064,
+            0
+          ],
+          [
+            1.6234,
+            1
+          ],
+          [
+            1.623568,
+            0
+          ],
+          [
+            1.6629,
+            0
+          ],
+          [
+            1.664608,
+            0
+          ],
+          [
+            1.678288,
+            0
+          ],
+          [
+            1.688548,
+            0
+          ],
+          [
+            1.698808,
+            0
+          ],
+          [
+            1.70052,
+            0
+          ],
+          [
+            1.702236,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 202,
+        "min_interval_us": 164,
+        "interrupt_entries": 708
+      },
+      "A15": {
+        "pin": "A15",
+        "role": "READ",
+        "part_id": "sevseg1",
+        "label": "segment G",
+        "edges": [
+          [
+            0.0,
+            0
+          ],
+          [
+            1.619644,
+            1
+          ],
+          [
+            1.619812,
+            0
+          ],
+          [
+            1.620152,
+            1
+          ],
+          [
+            1.620324,
+            0
+          ],
+          [
+            1.621348,
+            1
+          ],
+          [
+            1.62152,
+            0
+          ],
+          [
+            1.621864,
+            1
+          ],
+          [
+            1.622032,
+            0
+          ],
+          [
+            1.623064,
+            1
+          ],
+          [
+            1.623228,
+            0
+          ],
+          [
+            1.623568,
+            1
+          ],
+          [
+            1.623744,
+            0
+          ],
+          [
+            1.704108,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 201,
+        "min_interval_us": 160,
+        "interrupt_entries": 708
+      }
+    },
+    "presses": [
+      [
+        1.619,
+        "D33 PRESS"
+      ],
+      [
+        3.353,
+        "D33 PRESS"
+      ],
+      [
+        6.411,
+        "D33 PRESS"
+      ],
+      [
+        10.737,
+        "D34 PRESS"
+      ],
+      [
+        11.684,
+        "D34 PRESS"
+      ],
+      [
+        14.674,
+        "D34 PRESS"
+      ]
+    ],
+    "timed_from_reset": true,
+    "notes": ""
+  },
+  "camera": null,
+  "feedback_sent": "The code built and was uploaded to the board, but the circuit did not behave as the task requires.\n\nMeasured electrical activity on the board:\n- led1 A: switched continuously, as little as 160us apart, which is far faster than the task needs. The pin is being written on every pass of loop() rather than once per event.\n- sevseg1 segment A: switched continuously, as little as 164us apart, which is far faster than the task needs. The pin is being written on every pass of loop() rather than once per event.\n- sevseg1 segment B: switched continuously, as little as 160us apart, which is far faster than the task needs. The pin is being written on every pass of loop() rather than once per event.\n- sevseg1 segment C: switched continuously, as little as 164us apart, which is far faster than the task needs. The pin is being written on every pass of loop() rather than once per event.\n- sevseg1 segment D: switched continuously, as little as 164us apart, which is far faster than the task needs. The pin is being written on every pass of loop() rather than once per event.\n- sevseg1 segment E: switched continuously, as little as 160us apart, which is far faster than the task needs. The pin is being written on every pass of loop() rather than once per event.\n- sevseg1 segment F: switched continuously, as little as 164us apart, which is far faster than the task needs. The pin is being written on every pass of loop() rather than once per event.\n- sevseg1 segment G: switched continuously, as little as 160us apart, which is far faster than the task needs. The pin is being written on every pass of loop() rather than once per event.\n- inputs applied during the run: 1.62s D33 PRESS, 3.35s D33 PRESS, 6.41s D33 PRESS, 10.74s D34 PRESS, 11.68s D34 PRESS, 14.67s D34 PRESS\n\nNote that your last reply repeated the previous sketch unchanged, so the circuit behaved exactly as before. A different approach is needed, not the same one again.\n\nCompare that against what the task asks for and work out which part of your code produced it. Then give the complete corrected sketch.\nNote:\n1. Your previous sketch was wrong, so do not submit it again unchanged. Change the logic that produced the behaviour above.\n2. Your code should include void setup() and void loop() functions.\n3. Your code should in code block : ```arduino ```\n4. No extra libraries are needed; everything this circuit uses is built in.\n"
+}

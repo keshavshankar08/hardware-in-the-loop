@@ -1,0 +1,56 @@
+{
+  "seconds": 16,
+  "inputs": [],
+  "checks": [
+    {
+      "at": 1.0,
+      "expect": {
+        "servo1": [
+          "angle",
+          0
+        ]
+      },
+      "prose": "Servo starts at 0 degrees."
+    },
+    {
+      "at": 3.0,
+      "expect": {
+        "servo1": [
+          "angle",
+          10
+        ]
+      },
+      "prose": "After first 2s hold, moved to 10 degrees."
+    },
+    {
+      "at": 5.0,
+      "expect": {
+        "servo1": [
+          "angle",
+          20
+        ]
+      },
+      "prose": "After second 2s hold, moved to 20 degrees."
+    },
+    {
+      "at": 9.0,
+      "expect": {
+        "servo1": [
+          "angle",
+          40
+        ]
+      },
+      "prose": "Continuing sweep at 40 degrees."
+    },
+    {
+      "at": 15.0,
+      "expect": {
+        "servo1": [
+          "angle",
+          70
+        ]
+      },
+      "prose": "Later in sweep at 70 degrees, confirms ongoing increments."
+    }
+  ]
+}

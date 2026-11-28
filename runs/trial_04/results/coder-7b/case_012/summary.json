@@ -1,0 +1,72 @@
+{
+  "A0": {
+    "status": "behaviour_failed",
+    "build_attempts": 1,
+    "behaviour_attempts": 1,
+    "checks_passed": 0,
+    "checks_total": 5,
+    "category": "debounce",
+    "prompt_tokens": 1259,
+    "reply_tokens": 601,
+    "repeated_sketches": 0,
+    "seconds": 57.7,
+    "note": "",
+    "finished": "2026-11-24 12:17:30"
+  },
+  "A1": {
+    "status": "behaviour_failed",
+    "build_attempts": 1,
+    "behaviour_attempts": 1,
+    "checks_passed": 0,
+    "checks_total": 5,
+    "category": "debounce",
+    "prompt_tokens": 1259,
+    "reply_tokens": 601,
+    "repeated_sketches": 0,
+    "seconds": 32.0,
+    "note": "",
+    "finished": "2026-11-24 12:17:30"
+  },
+  "A2": {
+    "status": "behaviour_failed",
+    "build_attempts": 2,
+    "behaviour_attempts": 5,
+    "checks_passed": 0,
+    "checks_total": 5,
+    "category": "not_observed",
+    "prompt_tokens": 18863,
+    "reply_tokens": 2987,
+    "repeated_sketches": 2,
+    "seconds": 316.5,
+    "note": "",
+    "finished": "2026-11-24 12:22:14"
+  },
+  "A3": {
+    "status": "behaviour_failed",
+    "build_attempts": 1,
+    "behaviour_attempts": 5,
+    "checks_passed": 0,
+    "checks_total": 5,
+    "category": "not_observed",
+    "prompt_tokens": 14241,
+    "reply_tokens": 2769,
+    "repeated_sketches": 4,
+    "seconds": 319.4,
+    "note": "",
+    "finished": "2026-11-24 12:27:02"
+  },
+  "A4": {
+    "status": "behaviour_failed",
+    "build_attempts": 1,
+    "behaviour_attempts": 5,
+    "checks_passed": 0,
+    "checks_total": 5,
+    "category": "not_observed",
+    "prompt_tokens": 17994,
+    "reply_tokens": 2828,
+    "repeated_sketches": 3,
+    "seconds": 317.2,
+    "note": "",
+    "finished": "2026-11-24 12:31:49"
+  }
+}

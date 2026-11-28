@@ -1,0 +1,72 @@
+{
+  "A0": {
+    "status": "build_failed",
+    "build_attempts": 3,
+    "behaviour_attempts": 0,
+    "checks_passed": 0,
+    "checks_total": 0,
+    "category": "build_failure",
+    "prompt_tokens": 3894,
+    "reply_tokens": 17285,
+    "repeated_sketches": 0,
+    "seconds": 210.1,
+    "note": "the first generation did not compile and A0 does not repair",
+    "finished": "2026-11-24 12:35:59"
+  },
+  "A1": {
+    "status": "behaviour_failed",
+    "build_attempts": 3,
+    "behaviour_attempts": 1,
+    "checks_passed": 0,
+    "checks_total": 5,
+    "category": "not_observed",
+    "prompt_tokens": 3894,
+    "reply_tokens": 17285,
+    "repeated_sketches": 0,
+    "seconds": 235.8,
+    "note": "",
+    "finished": "2026-11-24 12:36:24"
+  },
+  "A2": {
+    "status": "behaviour_failed",
+    "build_attempts": 3,
+    "behaviour_attempts": 5,
+    "checks_passed": 0,
+    "checks_total": 5,
+    "category": "segment_encoding",
+    "prompt_tokens": 20895,
+    "reply_tokens": 21826,
+    "repeated_sketches": 3,
+    "seconds": 410.8,
+    "note": "",
+    "finished": "2026-11-24 12:39:45"
+  },
+  "A3": {
+    "status": "behaviour_failed",
+    "build_attempts": 3,
+    "behaviour_attempts": 5,
+    "checks_passed": 0,
+    "checks_total": 5,
+    "category": "segment_encoding",
+    "prompt_tokens": 19992,
+    "reply_tokens": 22026,
+    "repeated_sketches": 4,
+    "seconds": 424.7,
+    "note": "",
+    "finished": "2026-11-24 12:43:21"
+  },
+  "A4": {
+    "status": "behaviour_failed",
+    "build_attempts": 3,
+    "behaviour_attempts": 5,
+    "checks_passed": 0,
+    "checks_total": 5,
+    "category": "segment_encoding",
+    "prompt_tokens": 21195,
+    "reply_tokens": 20915,
+    "repeated_sketches": 3,
+    "seconds": 415.9,
+    "note": "",
+    "finished": "2026-11-24 12:46:48"
+  }
+}

@@ -119,9 +119,9 @@ For each tile in order, report the visible state of every component listed above
 # Rules
 - Report only what you can see. Never infer what the circuit is meant to do.
 - LED: say lit or not lit, and the colour if lit.
-- LED bar graph: say how many segments are lit, and which end they start from.
+- LED bar graph: inspect each LED position separately, numbered 1 through 10 strictly from right to left. Inspect all 10 positions independently. Report which individual positions are visibly lit. Do not infer a sequence from the timestamps. Do not infer states from the timestamp or neighboring LEDs Do not assume illuminated positions are contiguous. If an individual LED cannot be distinguished, say uncertain. Example format: bargraph1 [0,1,0,1,0,1,0,1,0,1]. 
 - Seven segment display: say which character is shown.
-- Servo: say roughly which direction the arm points.
+- Servo: When multiple servos are present, identify them right to left(servo1 is rightmost, servo2 is next, servo3 is leftmost). say roughly which direction the arm points.
 - RGB LED: say which colour it shows.
 - If a component is not visible in a tile, write "not visible".
 - Do not say whether the circuit is correct, working, or faulty.

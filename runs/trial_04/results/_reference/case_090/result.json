@@ -1,0 +1,132 @@
+{
+  "case_id": 90,
+  "checks": [
+    [
+      {
+        "part_id": "led1",
+        "kind": "level",
+        "wanted": 1,
+        "got": 1,
+        "ok": true,
+        "detail": "A8=1"
+      },
+      {
+        "part_id": "led2",
+        "kind": "level",
+        "wanted": 0,
+        "got": 0,
+        "ok": true,
+        "detail": "A9=0"
+      },
+      {
+        "part_id": "led3",
+        "kind": "level",
+        "wanted": 0,
+        "got": 0,
+        "ok": true,
+        "detail": "A10=0"
+      },
+      {
+        "part_id": "servo1",
+        "kind": "angle",
+        "wanted": 0,
+        "got": null,
+        "ok": false,
+        "detail": "no control pulse present"
+      },
+      {
+        "part_id": "servo2",
+        "kind": "angle",
+        "wanted": 180,
+        "got": null,
+        "ok": false,
+        "detail": "no control pulse present"
+      }
+    ],
+    [
+      {
+        "part_id": "led1",
+        "kind": "level",
+        "wanted": 0,
+        "got": 0,
+        "ok": true,
+        "detail": "A8=0"
+      },
+      {
+        "part_id": "led2",
+        "kind": "level",
+        "wanted": 1,
+        "got": 1,
+        "ok": true,
+        "detail": "A9=1"
+      },
+      {
+        "part_id": "led3",
+        "kind": "level",
+        "wanted": 0,
+        "got": 0,
+        "ok": true,
+        "detail": "A10=0"
+      },
+      {
+        "part_id": "servo1",
+        "kind": "angle",
+        "wanted": 180,
+        "got": null,
+        "ok": false,
+        "detail": "no control pulse present"
+      },
+      {
+        "part_id": "servo2",
+        "kind": "angle",
+        "wanted": 180,
+        "got": null,
+        "ok": false,
+        "detail": "no control pulse present"
+      }
+    ],
+    [
+      {
+        "part_id": "led1",
+        "kind": "level",
+        "wanted": 0,
+        "got": 0,
+        "ok": true,
+        "detail": "A8=0"
+      },
+      {
+        "part_id": "led2",
+        "kind": "level",
+        "wanted": 0,
+        "got": 0,
+        "ok": true,
+        "detail": "A9=0"
+      },
+      {
+        "part_id": "led3",
+        "kind": "level",
+        "wanted": 1,
+        "got": 1,
+        "ok": true,
+        "detail": "A10=1"
+      },
+      {
+        "part_id": "servo1",
+        "kind": "angle",
+        "wanted": 180,
+        "got": null,
+        "ok": false,
+        "detail": "no control pulse present"
+      },
+      {
+        "part_id": "servo2",
+        "kind": "angle",
+        "wanted": 0,
+        "got": null,
+        "ok": false,
+        "detail": "no control pulse present"
+      }
+    ]
+  ],
+  "notes": []
+}

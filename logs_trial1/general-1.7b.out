@@ -1,0 +1,49 @@
+[2026-11-21 16:29:32] case 1 (led×2) with general-1.7b
+[2026-11-21 16:29:32] build gate 1/3: generating
+[2026-11-21 16:30:18] build gate 1: compiling
+[2026-11-21 16:30:19] build gate passed on attempt 1
+[2026-11-21 16:30:19] condition A0: single generation, no repair
+[2026-11-21 16:30:19] A0 attempt 1/1: uploading
+[2026-11-21 16:30:21] A0 attempt 1: observing for 22s
+[2026-11-21 16:30:46] A0 attempt 1: confirming, run 2
+[2026-11-21 16:31:12] A0 solved on attempt 1
+[2026-11-21 16:31:12] condition A1: build gate only
+[2026-11-21 16:31:12] A1 reuses the observation from the identical gate sketch: 4/4 checks passed
+[2026-11-21 16:31:12] condition A2: build gate plus pin traces
+[2026-11-21 16:31:12] A2 attempt 1/5: uploading
+[2026-11-21 16:31:14] A2 attempt 1: observing for 22s
+[2026-11-21 16:31:39] A2 attempt 1: confirming, run 2
+[2026-11-21 16:32:05] A2 solved on attempt 1
+[2026-11-21 16:32:05] condition A3: build gate plus camera
+[2026-11-21 16:32:05] A3 attempt 1/5: uploading
+[2026-11-21 16:32:07] A3 attempt 1: observing for 22s
+[2026-11-21 16:32:39] camera: 3 event(s) from 586 frames
+[2026-11-21 16:32:39] A3 attempt 1: confirming, run 2
+[2026-11-21 16:33:09] camera: 3 event(s) from 585 frames
+[2026-11-21 16:33:09] A3 solved on attempt 1
+[2026-11-21 16:33:09] condition A4: build gate plus traces and camera
+[2026-11-21 16:33:09] A4 attempt 1/5: uploading
+[2026-11-21 16:33:11] A4 attempt 1: observing for 22s
+[2026-11-21 16:33:41] camera: 3 event(s) from 587 frames
+[2026-11-21 16:33:41] A4 attempt 1: confirming, run 2
+[2026-11-21 16:34:12] camera: 3 event(s) from 585 frames
+[2026-11-21 16:34:12] A4 solved on attempt 1
+[2026-11-21 16:34:38] case 1 already complete for general-1.7b
+[2026-11-22 12:06:11] case 8 (led-bar-graph, resistor×10) with general-1.7b
+[2026-11-22 12:06:11] build gate 1/3: generating
+[2026-11-22 12:07:53] build gate 1: the reply hit the token limit and was cut off, so the code may be incomplete
+[2026-11-22 12:07:53] build gate 2/3: generating
+[2026-11-22 12:08:00] build gate 2: compiling
+[2026-11-22 12:08:01] build gate 2: 11 compiler error(s)
+[2026-11-22 12:08:01] build gate 3/3: generating
+[2026-11-22 12:08:10] build gate 3: compiling
+[2026-11-22 12:08:11] build gate 3: 11 compiler error(s)
+[2026-11-22 12:08:11] build gate never compiled
+[2026-11-22 12:08:11] condition A0: single generation, no repair
+[2026-11-22 12:08:11] condition A1: build gate only
+[2026-11-22 12:08:11] condition A2: build gate plus pin traces
+[2026-11-22 12:08:11] condition A3: build gate plus camera
+[2026-11-22 12:08:11] condition A4: build gate plus traces and camera
+[2026-11-22 12:17:53] case 8 already complete for general-1.7b
+[2026-11-22 12:18:00] case 8 already complete for general-1.7b
+[2026-11-22 12:31:03] case 8 already complete for general-1.7b
