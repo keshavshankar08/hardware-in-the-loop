@@ -1,0 +1,255 @@
+{
+  "case_id": 103,
+  "mode": "keep",
+  "assignments": [
+    {
+      "part_id": "sr1",
+      "kind": "74hc595",
+      "component_pin": "DS",
+      "board_pin": "A0",
+      "original_pin": "A0"
+    },
+    {
+      "part_id": "sr1",
+      "kind": "74hc595",
+      "component_pin": "SHCP",
+      "board_pin": "A2",
+      "original_pin": "A2"
+    },
+    {
+      "part_id": "sr1",
+      "kind": "74hc595",
+      "component_pin": "STCP",
+      "board_pin": "A1",
+      "original_pin": "A1"
+    },
+    {
+      "part_id": "led1",
+      "kind": "led",
+      "component_pin": "A",
+      "board_pin": "2",
+      "original_pin": "2"
+    },
+    {
+      "part_id": "led2",
+      "kind": "led",
+      "component_pin": "A",
+      "board_pin": "3",
+      "original_pin": "3"
+    },
+    {
+      "part_id": "servo1",
+      "kind": "servo",
+      "component_pin": "PWM",
+      "board_pin": "4",
+      "original_pin": "4"
+    },
+    {
+      "part_id": "servo2",
+      "kind": "servo",
+      "component_pin": "PWM",
+      "board_pin": "5",
+      "original_pin": "5"
+    }
+  ],
+  "wires": [
+    {
+      "a": "mega:GND.1",
+      "b": "led1:C"
+    },
+    {
+      "a": "led1:A",
+      "b": "mega:2"
+    },
+    {
+      "a": "mega:GND.1",
+      "b": "led2:C"
+    },
+    {
+      "a": "led2:A",
+      "b": "mega:3"
+    },
+    {
+      "a": "mega:5V",
+      "b": "sr1:VCC"
+    },
+    {
+      "a": "mega:A2",
+      "b": "sr1:SHCP"
+    },
+    {
+      "a": "mega:A1",
+      "b": "sr1:STCP"
+    },
+    {
+      "a": "mega:A0",
+      "b": "sr1:DS"
+    },
+    {
+      "a": "sr1:VCC",
+      "b": "sr1:MR"
+    },
+    {
+      "a": "sr1:MR",
+      "b": "sevseg1:COM.1"
+    },
+    {
+      "a": "sr1:Q1",
+      "b": "sevseg1:B"
+    },
+    {
+      "a": "sr1:Q2",
+      "b": "sevseg1:C"
+    },
+    {
+      "a": "sr1:Q3",
+      "b": "sevseg1:D"
+    },
+    {
+      "a": "sr1:Q4",
+      "b": "sevseg1:E"
+    },
+    {
+      "a": "mega:GND.3",
+      "b": "sr1:GND"
+    },
+    {
+      "a": "sr1:GND",
+      "b": "sr1:OE"
+    },
+    {
+      "a": "sr1:Q0",
+      "b": "sevseg1:A"
+    },
+    {
+      "a": "sr1:Q5",
+      "b": "sevseg1:F"
+    },
+    {
+      "a": "sr1:Q6",
+      "b": "sevseg1:G"
+    },
+    {
+      "a": "mega:4",
+      "b": "servo1:PWM"
+    },
+    {
+      "a": "mega:5V",
+      "b": "servo1:V+"
+    },
+    {
+      "a": "mega:GND.1",
+      "b": "servo1:GND"
+    },
+    {
+      "a": "mega:5",
+      "b": "servo2:PWM"
+    },
+    {
+      "a": "mega:5V",
+      "b": "servo2:V+"
+    },
+    {
+      "a": "mega:GND.1",
+      "b": "servo2:GND"
+    }
+  ],
+  "probes": [
+    {
+      "sampler_pin": "36",
+      "role": "RESET",
+      "part_id": "mega",
+      "node": "mega:RESET",
+      "channel": 0,
+      "label": "reset line"
+    },
+    {
+      "sampler_pin": "A8",
+      "role": "READ",
+      "part_id": "led1",
+      "node": "mega:2",
+      "channel": 0,
+      "label": "A"
+    },
+    {
+      "sampler_pin": "A9",
+      "role": "READ",
+      "part_id": "led2",
+      "node": "mega:3",
+      "channel": 0,
+      "label": "A"
+    },
+    {
+      "sampler_pin": "A10",
+      "role": "READ",
+      "part_id": "sevseg1",
+      "node": "sr1:Q0",
+      "channel": 0,
+      "label": "segment A"
+    },
+    {
+      "sampler_pin": "A11",
+      "role": "READ",
+      "part_id": "sevseg1",
+      "node": "sr1:Q1",
+      "channel": 1,
+      "label": "segment B"
+    },
+    {
+      "sampler_pin": "A12",
+      "role": "READ",
+      "part_id": "sevseg1",
+      "node": "sr1:Q2",
+      "channel": 2,
+      "label": "segment C"
+    },
+    {
+      "sampler_pin": "A13",
+      "role": "READ",
+      "part_id": "sevseg1",
+      "node": "sr1:Q3",
+      "channel": 3,
+      "label": "segment D"
+    },
+    {
+      "sampler_pin": "A14",
+      "role": "READ",
+      "part_id": "sevseg1",
+      "node": "sr1:Q4",
+      "channel": 4,
+      "label": "segment E"
+    },
+    {
+      "sampler_pin": "A15",
+      "role": "READ",
+      "part_id": "sevseg1",
+      "node": "sr1:Q5",
+      "channel": 5,
+      "label": "segment F"
+    },
+    {
+      "sampler_pin": "53",
+      "role": "READ",
+      "part_id": "sevseg1",
+      "node": "sr1:Q6",
+      "channel": 6,
+      "label": "segment G"
+    },
+    {
+      "sampler_pin": "30",
+      "role": "PULSE",
+      "part_id": "servo1",
+      "node": "mega:4",
+      "channel": 0,
+      "label": "control pulse"
+    },
+    {
+      "sampler_pin": "31",
+      "role": "PULSE",
+      "part_id": "servo2",
+      "node": "mega:5",
+      "channel": 0,
+      "label": "control pulse"
+    }
+  ]
+}

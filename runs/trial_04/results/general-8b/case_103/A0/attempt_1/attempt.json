@@ -1,0 +1,1098 @@
+{
+  "condition": "A0",
+  "attempt": 1,
+  "of": 1,
+  "passed": false,
+  "checks_passed": 0,
+  "checks_total": 3,
+  "checks": [
+    [
+      {
+        "part": "sevseg1",
+        "kind": "digit",
+        "wanted": "2",
+        "got": " ",
+        "ok": false,
+        "detail": "segments none"
+      },
+      {
+        "part": "led1",
+        "kind": "level",
+        "wanted": 0,
+        "got": 0,
+        "ok": true,
+        "detail": "A8=0"
+      },
+      {
+        "part": "led2",
+        "kind": "level",
+        "wanted": 1,
+        "got": 0,
+        "ok": false,
+        "detail": "A9=0"
+      },
+      {
+        "part": "servo1",
+        "kind": "angle",
+        "wanted": 180,
+        "got": 2.521551724137931,
+        "ok": false,
+        "detail": "pulse=570us -> 3 deg"
+      },
+      {
+        "part": "servo2",
+        "kind": "angle",
+        "wanted": 0,
+        "got": 178.9331896551724,
+        "ok": false,
+        "detail": "pulse=2389us -> 179 deg"
+      }
+    ],
+    [
+      {
+        "part": "sevseg1",
+        "kind": "digit",
+        "wanted": "5",
+        "got": " ",
+        "ok": false,
+        "detail": "segments none"
+      },
+      {
+        "part": "led1",
+        "kind": "level",
+        "wanted": 1,
+        "got": 0,
+        "ok": false,
+        "detail": "A8=0"
+      },
+      {
+        "part": "led2",
+        "kind": "level",
+        "wanted": 0,
+        "got": 0,
+        "ok": true,
+        "detail": "A9=0"
+      },
+      {
+        "part": "servo1",
+        "kind": "angle",
+        "wanted": 0,
+        "got": 5.5280172413793105,
+        "ok": false,
+        "detail": "pulse=601us -> 6 deg"
+      },
+      {
+        "part": "servo2",
+        "kind": "angle",
+        "wanted": 180,
+        "got": 178.9331896551724,
+        "ok": true,
+        "detail": "pulse=2389us -> 179 deg"
+      }
+    ],
+    [
+      {
+        "part": "sevseg1",
+        "kind": "digit",
+        "wanted": "7",
+        "got": " ",
+        "ok": false,
+        "detail": "segments none"
+      },
+      {
+        "part": "led1",
+        "kind": "level",
+        "wanted": 1,
+        "got": 0,
+        "ok": false,
+        "detail": "A8=0"
+      },
+      {
+        "part": "led2",
+        "kind": "level",
+        "wanted": 0,
+        "got": 0,
+        "ok": true,
+        "detail": "A9=0"
+      },
+      {
+        "part": "servo1",
+        "kind": "angle",
+        "wanted": 180,
+        "got": 7.564655172413794,
+        "ok": false,
+        "detail": "pulse=622us -> 8 deg"
+      },
+      {
+        "part": "servo2",
+        "kind": "angle",
+        "wanted": 0,
+        "got": 178.9331896551724,
+        "ok": false,
+        "detail": "pulse=2389us -> 179 deg"
+      }
+    ]
+  ],
+  "grader_notes": [],
+  "repeats_disagreed": false,
+  "scenario": "",
+  "inputs_applied": [],
+  "trace": {
+    "case_id": 103,
+    "duration_s": 18.0,
+    "pins": {
+      "36": {
+        "pin": "36",
+        "role": "RESET",
+        "part_id": "mega",
+        "label": "reset line",
+        "edges": [],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A8": {
+        "pin": "A8",
+        "role": "READ",
+        "part_id": "led1",
+        "label": "A",
+        "edges": [
+          [
+            0.0,
+            0
+          ],
+          [
+            3.901092,
+            1
+          ],
+          [
+            3.901136,
+            0
+          ],
+          [
+            5.900692,
+            1
+          ],
+          [
+            5.900736,
+            0
+          ],
+          [
+            7.900288,
+            1
+          ],
+          [
+            7.900332,
+            0
+          ],
+          [
+            11.899484,
+            1
+          ],
+          [
+            11.899532,
+            0
+          ],
+          [
+            13.89908,
+            1
+          ],
+          [
+            13.899124,
+            0
+          ],
+          [
+            15.898676,
+            1
+          ],
+          [
+            15.898724,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A9": {
+        "pin": "A9",
+        "role": "READ",
+        "part_id": "led2",
+        "label": "A",
+        "edges": [
+          [
+            0.0,
+            0
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A10": {
+        "pin": "A10",
+        "role": "READ",
+        "part_id": "sevseg1",
+        "label": "segment A",
+        "edges": [
+          [
+            0.0,
+            1
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A11": {
+        "pin": "A11",
+        "role": "READ",
+        "part_id": "sevseg1",
+        "label": "segment B",
+        "edges": [
+          [
+            0.0,
+            1
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A12": {
+        "pin": "A12",
+        "role": "READ",
+        "part_id": "sevseg1",
+        "label": "segment C",
+        "edges": [
+          [
+            0.0,
+            1
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A13": {
+        "pin": "A13",
+        "role": "READ",
+        "part_id": "sevseg1",
+        "label": "segment D",
+        "edges": [
+          [
+            0.0,
+            1
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A14": {
+        "pin": "A14",
+        "role": "READ",
+        "part_id": "sevseg1",
+        "label": "segment E",
+        "edges": [
+          [
+            0.0,
+            1
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "A15": {
+        "pin": "A15",
+        "role": "READ",
+        "part_id": "sevseg1",
+        "label": "segment F",
+        "edges": [
+          [
+            0.0,
+            1
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "53": {
+        "pin": "53",
+        "role": "READ",
+        "part_id": "sevseg1",
+        "label": "segment G",
+        "edges": [
+          [
+            0.0,
+            1
+          ]
+        ],
+        "samples": [],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "30": {
+        "pin": "30",
+        "role": "PULSE",
+        "part_id": "servo1",
+        "label": "control pulse",
+        "edges": [],
+        "samples": [
+          [
+            0.0,
+            556.0
+          ],
+          [
+            0.2,
+            550.0
+          ],
+          [
+            0.4,
+            556.0
+          ],
+          [
+            0.6,
+            556.0
+          ],
+          [
+            0.8,
+            550.0
+          ],
+          [
+            1.0,
+            550.0
+          ],
+          [
+            1.2,
+            556.0
+          ],
+          [
+            1.4,
+            550.0
+          ],
+          [
+            1.6,
+            550.0
+          ],
+          [
+            1.8,
+            557.0
+          ],
+          [
+            2.0,
+            561.0
+          ],
+          [
+            2.2,
+            561.0
+          ],
+          [
+            2.4,
+            566.0
+          ],
+          [
+            2.6,
+            566.0
+          ],
+          [
+            2.8,
+            560.0
+          ],
+          [
+            3.0,
+            566.0
+          ],
+          [
+            3.2,
+            567.0
+          ],
+          [
+            3.4,
+            560.0
+          ],
+          [
+            3.6,
+            560.0
+          ],
+          [
+            3.8,
+            567.0
+          ],
+          [
+            4.0,
+            570.0
+          ],
+          [
+            4.2,
+            570.0
+          ],
+          [
+            4.4,
+            576.0
+          ],
+          [
+            4.6,
+            570.0
+          ],
+          [
+            4.8,
+            570.0
+          ],
+          [
+            5.0,
+            576.0
+          ],
+          [
+            5.2,
+            570.0
+          ],
+          [
+            5.4,
+            570.0
+          ],
+          [
+            5.6,
+            576.0
+          ],
+          [
+            5.8,
+            576.0
+          ],
+          [
+            6.0,
+            581.0
+          ],
+          [
+            6.2,
+            581.0
+          ],
+          [
+            6.4,
+            587.0
+          ],
+          [
+            6.6,
+            581.0
+          ],
+          [
+            6.8,
+            581.0
+          ],
+          [
+            7.0,
+            587.0
+          ],
+          [
+            7.2,
+            581.0
+          ],
+          [
+            7.4,
+            581.0
+          ],
+          [
+            7.6,
+            588.0
+          ],
+          [
+            7.8,
+            581.0
+          ],
+          [
+            8.0,
+            591.0
+          ],
+          [
+            8.2,
+            597.0
+          ],
+          [
+            8.4,
+            597.0
+          ],
+          [
+            8.6,
+            591.0
+          ],
+          [
+            8.8,
+            591.0
+          ],
+          [
+            9.0,
+            598.0
+          ],
+          [
+            9.2,
+            591.0
+          ],
+          [
+            9.4,
+            591.0
+          ],
+          [
+            9.6,
+            597.0
+          ],
+          [
+            9.8,
+            591.0
+          ],
+          [
+            10.0,
+            601.0
+          ],
+          [
+            10.2,
+            607.0
+          ],
+          [
+            10.4,
+            601.0
+          ],
+          [
+            10.6,
+            601.0
+          ],
+          [
+            10.8,
+            607.0
+          ],
+          [
+            11.0,
+            608.0
+          ],
+          [
+            11.2,
+            601.0
+          ],
+          [
+            11.4,
+            601.0
+          ],
+          [
+            11.6,
+            607.0
+          ],
+          [
+            11.8,
+            601.0
+          ],
+          [
+            12.0,
+            613.0
+          ],
+          [
+            12.2,
+            619.0
+          ],
+          [
+            12.4,
+            612.0
+          ],
+          [
+            12.6,
+            612.0
+          ],
+          [
+            12.8,
+            618.0
+          ],
+          [
+            13.0,
+            612.0
+          ],
+          [
+            13.2,
+            612.0
+          ],
+          [
+            13.4,
+            619.0
+          ],
+          [
+            13.6,
+            618.0
+          ],
+          [
+            13.8,
+            612.0
+          ],
+          [
+            14.0,
+            622.0
+          ],
+          [
+            14.2,
+            628.0
+          ],
+          [
+            14.4,
+            627.0
+          ],
+          [
+            14.6,
+            622.0
+          ],
+          [
+            14.8,
+            629.0
+          ],
+          [
+            15.0,
+            622.0
+          ],
+          [
+            15.2,
+            622.0
+          ],
+          [
+            15.4,
+            628.0
+          ],
+          [
+            15.6,
+            622.0
+          ],
+          [
+            15.8,
+            622.0
+          ],
+          [
+            16.0,
+            638.0
+          ],
+          [
+            16.2,
+            633.0
+          ],
+          [
+            16.4,
+            631.0
+          ],
+          [
+            16.6,
+            632.0
+          ],
+          [
+            16.8,
+            638.0
+          ],
+          [
+            17.0,
+            632.0
+          ],
+          [
+            17.2,
+            632.0
+          ],
+          [
+            17.4,
+            638.0
+          ],
+          [
+            17.6,
+            632.0
+          ],
+          [
+            17.8,
+            632.0
+          ]
+        ],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      },
+      "31": {
+        "pin": "31",
+        "role": "PULSE",
+        "part_id": "servo2",
+        "label": "control pulse",
+        "edges": [],
+        "samples": [
+          [
+            0.0,
+            2389.0
+          ],
+          [
+            0.256,
+            2383.0
+          ],
+          [
+            0.457,
+            2389.0
+          ],
+          [
+            0.657,
+            2389.0
+          ],
+          [
+            0.858,
+            2382.0
+          ],
+          [
+            1.058,
+            2389.0
+          ],
+          [
+            1.258,
+            2390.0
+          ],
+          [
+            1.458,
+            2383.0
+          ],
+          [
+            1.658,
+            2389.0
+          ],
+          [
+            1.858,
+            2389.0
+          ],
+          [
+            2.058,
+            2383.0
+          ],
+          [
+            2.258,
+            2383.0
+          ],
+          [
+            2.458,
+            2389.0
+          ],
+          [
+            2.658,
+            2389.0
+          ],
+          [
+            2.858,
+            2382.0
+          ],
+          [
+            3.058,
+            2390.0
+          ],
+          [
+            3.258,
+            2389.0
+          ],
+          [
+            3.458,
+            2383.0
+          ],
+          [
+            3.658,
+            2389.0
+          ],
+          [
+            3.858,
+            2389.0
+          ],
+          [
+            4.058,
+            2383.0
+          ],
+          [
+            4.258,
+            2389.0
+          ],
+          [
+            4.458,
+            2389.0
+          ],
+          [
+            4.658,
+            2383.0
+          ],
+          [
+            4.858,
+            2389.0
+          ],
+          [
+            5.058,
+            2389.0
+          ],
+          [
+            5.258,
+            2389.0
+          ],
+          [
+            5.458,
+            2384.0
+          ],
+          [
+            5.658,
+            2389.0
+          ],
+          [
+            5.858,
+            2389.0
+          ],
+          [
+            6.058,
+            2383.0
+          ],
+          [
+            6.258,
+            2389.0
+          ],
+          [
+            6.458,
+            2389.0
+          ],
+          [
+            6.658,
+            2383.0
+          ],
+          [
+            6.858,
+            2389.0
+          ],
+          [
+            7.058,
+            2389.0
+          ],
+          [
+            7.258,
+            2383.0
+          ],
+          [
+            7.458,
+            2390.0
+          ],
+          [
+            7.658,
+            2389.0
+          ],
+          [
+            7.858,
+            2389.0
+          ],
+          [
+            8.058,
+            2383.0
+          ],
+          [
+            8.258,
+            2389.0
+          ],
+          [
+            8.458,
+            2389.0
+          ],
+          [
+            8.658,
+            2383.0
+          ],
+          [
+            8.858,
+            2389.0
+          ],
+          [
+            9.058,
+            2390.0
+          ],
+          [
+            9.258,
+            2384.0
+          ],
+          [
+            9.458,
+            2389.0
+          ],
+          [
+            9.658,
+            2390.0
+          ],
+          [
+            9.858,
+            2383.0
+          ],
+          [
+            10.058,
+            2389.0
+          ],
+          [
+            10.258,
+            2389.0
+          ],
+          [
+            10.458,
+            2389.0
+          ],
+          [
+            10.658,
+            2383.0
+          ],
+          [
+            10.858,
+            2390.0
+          ],
+          [
+            11.058,
+            2389.0
+          ],
+          [
+            11.258,
+            2383.0
+          ],
+          [
+            11.458,
+            2389.0
+          ],
+          [
+            11.658,
+            2389.0
+          ],
+          [
+            11.858,
+            2383.0
+          ],
+          [
+            12.058,
+            2389.0
+          ],
+          [
+            12.258,
+            2389.0
+          ],
+          [
+            12.458,
+            2383.0
+          ],
+          [
+            12.658,
+            2389.0
+          ],
+          [
+            12.858,
+            2389.0
+          ],
+          [
+            13.058,
+            2383.0
+          ],
+          [
+            13.258,
+            2383.0
+          ],
+          [
+            13.458,
+            2389.0
+          ],
+          [
+            13.658,
+            2389.0
+          ],
+          [
+            13.858,
+            2383.0
+          ],
+          [
+            14.058,
+            2389.0
+          ],
+          [
+            14.258,
+            2389.0
+          ],
+          [
+            14.458,
+            2383.0
+          ],
+          [
+            14.658,
+            2389.0
+          ],
+          [
+            14.858,
+            2389.0
+          ],
+          [
+            15.058,
+            2383.0
+          ],
+          [
+            15.258,
+            2389.0
+          ],
+          [
+            15.458,
+            2390.0
+          ],
+          [
+            15.658,
+            2382.0
+          ],
+          [
+            15.858,
+            2383.0
+          ],
+          [
+            16.058,
+            2394.0
+          ],
+          [
+            16.258,
+            2390.0
+          ],
+          [
+            16.458,
+            2384.0
+          ],
+          [
+            16.658,
+            2389.0
+          ],
+          [
+            16.858,
+            2389.0
+          ],
+          [
+            17.058,
+            2383.0
+          ],
+          [
+            17.258,
+            2389.0
+          ],
+          [
+            17.458,
+            2390.0
+          ],
+          [
+            17.658,
+            2384.0
+          ],
+          [
+            17.858,
+            2389.0
+          ]
+        ],
+        "overflow_count": 0,
+        "min_interval_us": 0,
+        "interrupt_entries": 0
+      }
+    },
+    "presses": [],
+    "timed_from_reset": true,
+    "notes": ""
+  },
+  "camera": null,
+  "feedback_sent": "The code built and was uploaded to the board, but the circuit did not behave as the task requires.\n\nNo observation of the circuit was available for this attempt.\n\nCompare that against what the task asks for and work out which part of your code produced it. Then give the complete corrected sketch.\nNote:\n1. Your previous sketch was wrong, so do not submit it again unchanged. Change the logic that produced the behaviour above.\n2. Your code should include void setup() and void loop() functions.\n3. Your code should in code block : ```arduino ```\n4. The only library you need is \"Servo.h\".\n"
+}

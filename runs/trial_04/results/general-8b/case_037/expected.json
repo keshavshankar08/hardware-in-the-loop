@@ -1,0 +1,114 @@
+{
+  "seconds": 18,
+  "notes": "pot1 sets the digit (0-1023 -> 0-9), pot2 sets the servos (servo1 0-90, servo2 90-180; servo3 clamps to 180). The DUT runs on its regulator (~5.0 V) above the sampler (~4.8 V), so the simulated pots cannot reach a full-scale reading: no check needs pot at max, and the mid value 532 lands mid-band (digit 4, ~45/135 deg). servo3 follows the reference (180), not the prose tests (0).",
+  "inputs": [
+    {
+      "analog": "pot1",
+      "at": 2,
+      "value": 532
+    },
+    {
+      "analog": "pot2",
+      "at": 7,
+      "value": 532
+    },
+    {
+      "analog": "pot1",
+      "at": 12,
+      "value": 0
+    }
+  ],
+  "checks": [
+    {
+      "at": 1.0,
+      "expect": {
+        "sevseg1": [
+          "digit",
+          "0"
+        ],
+        "servo1": [
+          "angle",
+          0
+        ],
+        "servo2": [
+          "angle",
+          90
+        ],
+        "servo3": [
+          "angle",
+          180
+        ]
+      },
+      "prose": "Both pots at 0: display 0, servo1 0, servo2 90, servo3 180."
+    },
+    {
+      "after": 0,
+      "plus": 2.5,
+      "expect": {
+        "sevseg1": [
+          "digit",
+          "4"
+        ],
+        "servo1": [
+          "angle",
+          0
+        ],
+        "servo2": [
+          "angle",
+          90
+        ],
+        "servo3": [
+          "angle",
+          180
+        ]
+      },
+      "prose": "pot1 to mid: display 4, servos unchanged."
+    },
+    {
+      "after": 1,
+      "plus": 2.5,
+      "expect": {
+        "sevseg1": [
+          "digit",
+          "4"
+        ],
+        "servo1": [
+          "angle",
+          45
+        ],
+        "servo2": [
+          "angle",
+          135
+        ],
+        "servo3": [
+          "angle",
+          180
+        ]
+      },
+      "prose": "pot2 to mid: servo1 ~45, servo2 ~135, servo3 180; display stays 4."
+    },
+    {
+      "after": 2,
+      "plus": 2.5,
+      "expect": {
+        "sevseg1": [
+          "digit",
+          "0"
+        ],
+        "servo1": [
+          "angle",
+          45
+        ],
+        "servo2": [
+          "angle",
+          135
+        ],
+        "servo3": [
+          "angle",
+          180
+        ]
+      },
+      "prose": "pot1 back to 0: display 0, servos hold."
+    }
+  ]
+}

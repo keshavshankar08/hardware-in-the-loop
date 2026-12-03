@@ -1,0 +1,142 @@
+{
+  "case_id": 37,
+  "checks": [
+    [
+      {
+        "part_id": "sevseg1",
+        "kind": "digit",
+        "wanted": "0",
+        "got": "0",
+        "ok": true,
+        "detail": "segments ABCDEF"
+      },
+      {
+        "part_id": "servo1",
+        "kind": "angle",
+        "wanted": 0,
+        "got": 0.1939655172413793,
+        "ok": true,
+        "detail": "pulse=546us -> 0 deg"
+      },
+      {
+        "part_id": "servo2",
+        "kind": "angle",
+        "wanted": 90,
+        "got": 89.61206896551724,
+        "ok": true,
+        "detail": "pulse=1468us -> 90 deg"
+      },
+      {
+        "part_id": "servo3",
+        "kind": "angle",
+        "wanted": 180,
+        "got": 178.9331896551724,
+        "ok": true,
+        "detail": "pulse=2389us -> 179 deg"
+      }
+    ],
+    [
+      {
+        "part_id": "sevseg1",
+        "kind": "digit",
+        "wanted": "4",
+        "got": "4",
+        "ok": true,
+        "detail": "segments BCFG"
+      },
+      {
+        "part_id": "servo1",
+        "kind": "angle",
+        "wanted": 0,
+        "got": 0.1939655172413793,
+        "ok": true,
+        "detail": "pulse=546us -> 0 deg"
+      },
+      {
+        "part_id": "servo2",
+        "kind": "angle",
+        "wanted": 90,
+        "got": 89.32112068965517,
+        "ok": true,
+        "detail": "pulse=1465us -> 89 deg"
+      },
+      {
+        "part_id": "servo3",
+        "kind": "angle",
+        "wanted": 180,
+        "got": 179.0301724137931,
+        "ok": true,
+        "detail": "pulse=2390us -> 179 deg"
+      }
+    ],
+    [
+      {
+        "part_id": "sevseg1",
+        "kind": "digit",
+        "wanted": "4",
+        "got": "4",
+        "ok": true,
+        "detail": "segments BCFG"
+      },
+      {
+        "part_id": "servo1",
+        "kind": "angle",
+        "wanted": 45,
+        "got": 45.48491379310345,
+        "ok": true,
+        "detail": "pulse=1013us -> 45 deg"
+      },
+      {
+        "part_id": "servo2",
+        "kind": "angle",
+        "wanted": 135,
+        "got": 135.0,
+        "ok": true,
+        "detail": "pulse=1936us -> 135 deg"
+      },
+      {
+        "part_id": "servo3",
+        "kind": "angle",
+        "wanted": 180,
+        "got": 178.35129310344828,
+        "ok": true,
+        "detail": "pulse=2383us -> 178 deg"
+      }
+    ],
+    [
+      {
+        "part_id": "sevseg1",
+        "kind": "digit",
+        "wanted": "0",
+        "got": "0",
+        "ok": true,
+        "detail": "segments ABCDEF"
+      },
+      {
+        "part_id": "servo1",
+        "kind": "angle",
+        "wanted": 45,
+        "got": 45.58189655172414,
+        "ok": true,
+        "detail": "pulse=1014us -> 46 deg"
+      },
+      {
+        "part_id": "servo2",
+        "kind": "angle",
+        "wanted": 135,
+        "got": 135.0,
+        "ok": true,
+        "detail": "pulse=1936us -> 135 deg"
+      },
+      {
+        "part_id": "servo3",
+        "kind": "angle",
+        "wanted": 180,
+        "got": 178.9331896551724,
+        "ok": true,
+        "detail": "pulse=2389us -> 179 deg"
+      }
+    ]
+  ],
+  "notes": []
+}

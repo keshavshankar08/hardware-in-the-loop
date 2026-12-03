@@ -1,0 +1,98 @@
+{
+  "seconds": 18,
+  "notes": "Button press increments a counter 0-9 displayed on a seven-segment display via a 74HC595 shift register. Two servos move to 0 degrees when the counter is even and 90 degrees when odd. Three presses are tested: 0->1 (odd, 90), 1->2 (even, 0), 2->3 (odd, 90).",
+  "inputs": [
+    {
+      "press": "btn1",
+      "at": 3,
+      "hold_ms": 400
+    },
+    {
+      "press": "btn1",
+      "at": 7,
+      "hold_ms": 400
+    },
+    {
+      "press": "btn1",
+      "at": 11,
+      "hold_ms": 400
+    }
+  ],
+  "checks": [
+    {
+      "at": 1,
+      "expect": {
+        "sevseg1": [
+          "digit",
+          "0"
+        ],
+        "servo1": [
+          "angle",
+          0
+        ],
+        "servo2": [
+          "angle",
+          0
+        ]
+      },
+      "prose": "Init: display shows 0, both servos at 0 degrees (even)."
+    },
+    {
+      "after": 0,
+      "plus": 1.5,
+      "expect": {
+        "sevseg1": [
+          "digit",
+          "1"
+        ],
+        "servo1": [
+          "angle",
+          90
+        ],
+        "servo2": [
+          "angle",
+          90
+        ]
+      },
+      "prose": "First press: display shows 1, servos move to 90 degrees (odd)."
+    },
+    {
+      "after": 1,
+      "plus": 1.5,
+      "expect": {
+        "sevseg1": [
+          "digit",
+          "2"
+        ],
+        "servo1": [
+          "angle",
+          0
+        ],
+        "servo2": [
+          "angle",
+          0
+        ]
+      },
+      "prose": "Second press: display shows 2, servos return to 0 degrees (even)."
+    },
+    {
+      "after": 2,
+      "plus": 1.5,
+      "expect": {
+        "sevseg1": [
+          "digit",
+          "3"
+        ],
+        "servo1": [
+          "angle",
+          90
+        ],
+        "servo2": [
+          "angle",
+          90
+        ]
+      },
+      "prose": "Third press: display shows 3, servos move to 90 degrees (odd)."
+    }
+  ]
+}

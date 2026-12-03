@@ -1,0 +1,85 @@
+{
+  "seconds": 18,
+  "inputs": [],
+  "checks": [
+    {
+      "at": 4.6,
+      "expect": {
+        "sevseg1": [
+          "digit",
+          "2"
+        ],
+        "led1": [
+          "level",
+          0
+        ],
+        "led2": [
+          "level",
+          1
+        ],
+        "servo1": [
+          "angle",
+          180
+        ],
+        "servo2": [
+          "angle",
+          0
+        ]
+      },
+      "prose": "First pause: display 2, led2 on, servo1 at 180, servo2 at 0."
+    },
+    {
+      "at": 10.4,
+      "expect": {
+        "sevseg1": [
+          "digit",
+          "5"
+        ],
+        "led1": [
+          "level",
+          1
+        ],
+        "led2": [
+          "level",
+          0
+        ],
+        "servo1": [
+          "angle",
+          0
+        ],
+        "servo2": [
+          "angle",
+          180
+        ]
+      },
+      "prose": "Second pause: display 5, led1 on, servo1 back at 0, servo2 at 180."
+    },
+    {
+      "at": 15.3,
+      "expect": {
+        "sevseg1": [
+          "digit",
+          "7"
+        ],
+        "led1": [
+          "level",
+          1
+        ],
+        "led2": [
+          "level",
+          0
+        ],
+        "servo1": [
+          "angle",
+          180
+        ],
+        "servo2": [
+          "angle",
+          0
+        ]
+      },
+      "prose": "Third pause: display 7, led1 on, servo1 at 180, servo2 at 0."
+    }
+  ],
+  "scenario": ""
+}

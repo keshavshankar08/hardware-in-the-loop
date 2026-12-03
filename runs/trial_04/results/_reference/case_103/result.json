@@ -1,0 +1,132 @@
+{
+  "case_id": 103,
+  "checks": [
+    [
+      {
+        "part_id": "sevseg1",
+        "kind": "digit",
+        "wanted": "2",
+        "got": "2",
+        "ok": true,
+        "detail": "segments ABDEG"
+      },
+      {
+        "part_id": "led1",
+        "kind": "level",
+        "wanted": 0,
+        "got": 0,
+        "ok": true,
+        "detail": "A8=0"
+      },
+      {
+        "part_id": "led2",
+        "kind": "level",
+        "wanted": 1,
+        "got": 1,
+        "ok": true,
+        "detail": "A9=1"
+      },
+      {
+        "part_id": "servo1",
+        "kind": "angle",
+        "wanted": 180,
+        "got": 178.35129310344828,
+        "ok": true,
+        "detail": "pulse=2383us -> 178 deg"
+      },
+      {
+        "part_id": "servo2",
+        "kind": "angle",
+        "wanted": 0,
+        "got": 0.0,
+        "ok": true,
+        "detail": "pulse=540us -> 0 deg"
+      }
+    ],
+    [
+      {
+        "part_id": "sevseg1",
+        "kind": "digit",
+        "wanted": "5",
+        "got": "5",
+        "ok": true,
+        "detail": "segments ACDFG"
+      },
+      {
+        "part_id": "led1",
+        "kind": "level",
+        "wanted": 1,
+        "got": 1,
+        "ok": true,
+        "detail": "A8=1"
+      },
+      {
+        "part_id": "led2",
+        "kind": "level",
+        "wanted": 0,
+        "got": 0,
+        "ok": true,
+        "detail": "A9=0"
+      },
+      {
+        "part_id": "servo1",
+        "kind": "angle",
+        "wanted": 0,
+        "got": 0.0,
+        "ok": true,
+        "detail": "pulse=540us -> 0 deg"
+      },
+      {
+        "part_id": "servo2",
+        "kind": "angle",
+        "wanted": 180,
+        "got": 178.9331896551724,
+        "ok": true,
+        "detail": "pulse=2389us -> 179 deg"
+      }
+    ],
+    [
+      {
+        "part_id": "sevseg1",
+        "kind": "digit",
+        "wanted": "7",
+        "got": "7",
+        "ok": true,
+        "detail": "segments ABC"
+      },
+      {
+        "part_id": "led1",
+        "kind": "level",
+        "wanted": 1,
+        "got": 1,
+        "ok": true,
+        "detail": "A8=1"
+      },
+      {
+        "part_id": "led2",
+        "kind": "level",
+        "wanted": 0,
+        "got": 0,
+        "ok": true,
+        "detail": "A9=0"
+      },
+      {
+        "part_id": "servo1",
+        "kind": "angle",
+        "wanted": 180,
+        "got": 178.9331896551724,
+        "ok": true,
+        "detail": "pulse=2389us -> 179 deg"
+      },
+      {
+        "part_id": "servo2",
+        "kind": "angle",
+        "wanted": 0,
+        "got": 0.0,
+        "ok": true,
+        "detail": "pulse=540us -> 0 deg"
+      }
+    ]
+  ],
+  "notes": []
+}

@@ -377,6 +377,75 @@ CASES = {
              "prose": "After three btn2 decrements: display shows 0, even, LED on."},
         ],
     },
+    103: {
+        "seconds": 18,
+        "notes": (
+            "Two LEDs alternating every 2 s (led2 on first), a seven-segment display "
+            "via a 74HC595 counting 0-9 every 2 s, and two servos sweeping in "
+            "opposite directions (about 3.6 s per sweep) with a 2 s pause at each "
+            "end. Checks sit inside the servo pauses so the servos are still. "
+            "Follows the reference sketch; the benchmark's prose tests (e.g. display "
+            "0 at 4.2 s) do not match its own reference. Check times set from the "
+            "measured reference trace: each sits mid-way inside the overlap of a "
+            "servo pause and an LED/digit period."
+        ),
+        "inputs": [],
+        "checks": [
+            {"at": 4.6,
+             "expect": {"sevseg1": ("digit", "2"),
+                        "led1": ("level", 0), "led2": ("level", 1),
+                        "servo1": ("angle", 180), "servo2": ("angle", 0)},
+             "prose": "First pause: display 2, led2 on, servo1 at 180, servo2 at 0."},
+            {"at": 10.4,
+             "expect": {"sevseg1": ("digit", "5"),
+                        "led1": ("level", 1), "led2": ("level", 0),
+                        "servo1": ("angle", 0), "servo2": ("angle", 180)},
+             "prose": "Second pause: display 5, led1 on, servo1 back at 0, servo2 at 180."},
+            {"at": 15.3,
+             "expect": {"sevseg1": ("digit", "7"),
+                        "led1": ("level", 1), "led2": ("level", 0),
+                        "servo1": ("angle", 180), "servo2": ("angle", 0)},
+             "prose": "Third pause: display 7, led1 on, servo1 at 180, servo2 at 0."},
+        ],
+    },
+    37: {
+        "seconds": 18,
+        "notes": (
+            "pot1 sets the digit (0-1023 -> 0-9), pot2 sets the servos "
+            "(servo1 0-90, servo2 90-180; servo3 clamps to 180). The DUT runs on "
+            "its regulator (~5.0 V) above the sampler (~4.8 V), so the simulated "
+            "pots cannot reach a full-scale reading: no check needs pot at max, "
+            "and the mid value 532 lands mid-band (digit 4, ~45/135 deg). "
+            "servo3 follows the reference (180), not the prose tests (0)."
+        ),
+        "inputs": [
+            {"analog": "pot1", "at": 2, "value": 532},
+            {"analog": "pot2", "at": 7, "value": 532},
+            {"analog": "pot1", "at": 12, "value": 0},
+        ],
+        "checks": [
+            {"at": 1.0,
+             "expect": {"sevseg1": ("digit", "0"),
+                        "servo1": ("angle", 0), "servo2": ("angle", 90),
+                        "servo3": ("angle", 180)},
+             "prose": "Both pots at 0: display 0, servo1 0, servo2 90, servo3 180."},
+            {"after": 0, "plus": 2.5,
+             "expect": {"sevseg1": ("digit", "4"),
+                        "servo1": ("angle", 0), "servo2": ("angle", 90),
+                        "servo3": ("angle", 180)},
+             "prose": "pot1 to mid: display 4, servos unchanged."},
+            {"after": 1, "plus": 2.5,
+             "expect": {"sevseg1": ("digit", "4"),
+                        "servo1": ("angle", 45), "servo2": ("angle", 135),
+                        "servo3": ("angle", 180)},
+             "prose": "pot2 to mid: servo1 ~45, servo2 ~135, servo3 180; display stays 4."},
+            {"after": 2, "plus": 2.5,
+             "expect": {"sevseg1": ("digit", "0"),
+                        "servo1": ("angle", 45), "servo2": ("angle", 135),
+                        "servo3": ("angle", 180)},
+             "prose": "pot1 back to 0: display 0, servos hold."},
+        ],
+    },
 }
 
 
