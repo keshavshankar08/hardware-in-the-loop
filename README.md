@@ -1,114 +1,85 @@
-# HIL
+# MMHL: Multi-Modal Hardware-in-the-Loop Feedback for Agentic Embedded Firmware Generation
 
-Hardware-in-the-loop feedback for LLM firmware generation, built on EmbedBench
-(EmbedAgent, ICSE 2026).
+[![Paper](https://img.shields.io/badge/paper-PDF-b31b1b.svg)](docs/MMHL.pdf)
+[![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](https://www.python.org/downloads/)
 
-**Question.** Does independent physical observation of a real device improve an
-LLM's ability to repair firmware, and which observation modality catches which kind
-of bug? No simulator is involved anywhere.
+An LLM writes Arduino firmware, we flash it to a real board, and we watch what the board actually does through two independent channels: an interrupt-driven electrical probe on the pins, and a camera described by a vision model. Those observations are turned into plain text and handed back to the model so it can repair its own code. No simulator is involved anywhere. Evaluated on 15 **EmbedBench** circuits, 4 open-weight models, 5 feedback conditions, 297 runs.
 
-## Conditions
+![MMHL Pipeline](docs/pipeline.png)
 
-Compiling is a gate, not a feedback modality: nothing can be flashed or observed
-until the sketch builds. The gate is identical in every condition and runs once per
-case, so all five fork from the same compiling sketch.
+## Quick Start
 
-| | Feedback after flashing |
-|---|---|
-| A0 | none, single generation |
-| A1 | stops at the build gate |
-| A2 | pin traces |
-| A3 | camera, described by a vision model |
-| A4 | both |
+**Hardware:** Arduino Mega (device under test), Arduino Uno (probe and stimulus), powered USB hub, fixed webcam, breadboard fixture with two of each component, separate supply for servos, common ground between boards.
 
-A1 stands in for prior work: EmbedAgent's published numbers are one-shot with no
-loop, and its compiler-feedback variant was only evaluated on the cross-platform
-setting, never on Setting 1.
+1. Clone the repository
+2. Install dependencies:
+`pip install -r requirements.txt`
+3. Install the toolchain:
+`brew install arduino-cli && arduino-cli config init && arduino-cli core install arduino:avr && arduino-cli lib install Servo`
+4. Run the interface:
+`python app.py`
+5. Open the Boards page, copy both USB serial numbers into `DEVICE_SERIAL` and `SAMPLER_SERIAL` in `config.py`, reload, flash `sampler.ino`.
+6. Pick a case, follow the wiring checklist, pick a model and conditions, press Start.
 
-## Setup
+Start with case 5 (one LED, one button, three probe wires). It exercises the whole pipeline including input injection.
 
-    pip install -r requirements.txt
-    brew install arduino-cli
-    arduino-cli config init
-    arduino-cli core install arduino:avr
-    arduino-cli lib install Servo
-    python app.py
+## Directory Structure
+```
+.
+├── data/              # EmbedBench.json, the 126-case benchmark
+├── firmware/sampler/  # Probe firmware
+├── runs/              # Output, one directory per trial (logs, results, figures)
+├── templates/         # Web interface
+├── app.py             # The web interface, and the only thing you start
+├── config.py          # Every setting
+└── requirements.txt   # Python dependencies
+```
 
-Then, in order:
+## Feedback Conditions
+Compiling is a gate, not a feedback channel. It is identical in all five conditions, so every condition starts from the same compiling sketch. Only what the model is shown after an attempt varies.
 
-1. **Boards page** — plug both boards into the hub, copy the serial numbers into
-   `DEVICE_SERIAL` and `SAMPLER_SERIAL` in `config.py`, reload, flash `sampler.ino`.
-2. **Cases page** — pick a bring-up case.
-3. **Case page** — follow the wiring checklist, tick the boxes.
-4. **Run page** — pick a model and conditions, press Start, walk away.
-5. **Results page** — tables, and a CSV when you want one.
+| | Shown after each attempt | Tests |
+|---|---|---|
+| A0 | Nothing, one attempt | Baseline |
+| A1 | Compiler output | Prior work |
+| A2 | Measured pin traces | H1 |
+| A3 | Camera image, described by a VLM | H2 |
+| A4 | Pin traces and camera | H2 |
 
-## Files
+## Results
 
-| | |
-|---|---|
-| `app.py` | the web interface, and the only thing you start |
-| `config.py` | every setting |
-| `common.py` | shared types |
-| `embedbench.py` | loads the dataset, builds EmbedAgent's prompt |
-| `fixture.py` | pin map, sampler probe plan, wiring checklist |
-| `expected.py` | hand-written expected states |
-| `board.py` | arduino-cli and the sampler serial protocol |
-| `camera.py` | capture, temporal contrast, montage |
-| `measure.py` | trace to values to pass/fail, and the feedback text |
-| `model.py` | MLX model loading |
-| `experiment.py` | the two-stage loop, with resume |
-| `analyze.py` | results tables |
-| `firmware/sampler/sampler.ino` | sampler firmware |
+| A0 | A1 | A2 | A3 | A4 |
+|---|---|---|---|---|
+| 5/59 | 5/59 | 8/59 | 11/60 | 12/60 |
 
-## Things that are easy to get wrong
+Compiler feedback solved nothing a single blind attempt did not already solve. Physical feedback more than doubled the circuits solved. Clocked serial cases were never solved, and the smallest model gained nothing. See the paper for the full breakdown by signal class and failure category.
 
-**The benchmark's tests are prose, not executable.** Servo angles appear as `0`,
-`'0°'` and `'0 degrees'`; LEDs as `'on'`, `1` and `'brightness 255'`; a quarter of
-the timestamps are phrases like "after first button press". The executable test
-scripts are not in the public release, so `expected.py` is the missing half of the
-benchmark and has to be written by hand, about 52 assertions for the full set.
+## Pipeline
 
-**Potentiometer values are fractional in some cases.** Several rows write positions
-from 0 to 1 rather than raw 0-1023 counts, so `pot1_value: 1` means the wiper is at
-maximum.
+1. `embedbench.py` loads a case and builds the prompt, `fixture.py` remaps the schematic onto the fixed fixture pin map.
+2. `model.py` generates a sketch locally through MLX, `board.py` compiles and flashes it. Up to 5 build attempts.
+3. The probe pulses RESET at GO, then records pin edges by interrupt and times PWM and servo pins every 200 ms. `camera.py` differences consecutive frames and keeps one full frame once the scene settles.
+4. `measure.py` converts traces to component values, grades against `expected.py`, and writes the feedback text. Up to 5 repair attempts.
+5. `analyze.py` and `figures.py` produce the tables and plots.
 
-**Case 10's published tests contradict its task text.** The task says LEDs light
-from pin A10 upward; test 2 asserts A10 is off at a low position, and its
-description is truncated mid-sentence in the dataset. Only the unambiguous tests
-should be asserted until the team decides.
+Grading uses the electrical channel only, so a VLM that misreads the board can mislead the agent but cannot change a result. The model is told what the device did, never which check failed.
 
-**The reset line is not optional.** Uploading reboots the device, but the computer
-then has to close that port and talk to the sampler, so sampling would otherwise
-begin seconds into the device's run and every absolute timestamp would be measured
-at the wrong moment. The sampler pulses RESET at GO and starts its clock once the
-bootloader hands over.
+## Notes
 
-**Lock the camera's exposure.** With automatic exposure an LED turning on makes the
-camera re-expose the whole scene, every pixel shifts, and differencing stops
-meaning anything. `camera.open_camera` does this; it is the single thing most
-likely to break the camera path.
+1. Boards are matched by USB serial number, not port order, since two identical boards would swap on a replug.
+2. The camera must run with locked exposure. With auto exposure, an LED turning on re-exposes the whole scene and frame differencing stops meaning anything. `camera.open_camera` handles this.
+3. The benchmark's tests are prose, not executable code, and the test scripts are not in the public release. `expected.py` is the missing half, roughly 52 assertions written by hand.
 
-**Grading never uses the camera.** Verdicts come from the electrical trace alone,
-so a vision model that misreads the board can mislead the agent but cannot change a
-result. The feedback text is also kept clear of grading: the model is told what the
-device did, never which check failed.
+## Citing
 
-**Boards are matched by USB serial number.** Port order is not stable, and with two
-identical Megas a replug would swap the device under test and the sampler.
+This is an unpublished technical report, not a peer-reviewed paper. If it is useful to you:
 
-## Bring-up
-
-Start with the three LED-and-button cases, in this order:
-
-- **5** — LED plus button. Three sampler wires: reset, one drive line, one read
-  line. Exercises the whole pipeline including input injection.
-- **19** — one LED, open-loop timing.
-- **1** — two LEDs, absolute timestamps over 22 seconds.
-
-Use `PIN_MODE = "keep"` and an Uno sampler for these; the disjoint map puts buttons
-on Mega pin 40, which an Uno does not have.
-
-On LED-only circuits the camera can only see on and off, which the traces already
-resolve exactly, so A2 and A3 will tie. That is expected. Complementarity only
-appears on seven-segment digits, bar graph levels and servo angles.
+```bibtex
+@misc{shankar2026mmhl,
+  title  = {Multi-Modal Hardware-in-the-Loop Feedback for Agentic Embedded Firmware Generation},
+  author = {Shankar, Keshav and Kaiser, Tomas and Nayyar, Neil},
+  year   = {2026},
+  note   = {Technical report, University of Pittsburgh},
+  url    = {https://github.com/<user>/hardware-in-the-loop}
+}
+```
